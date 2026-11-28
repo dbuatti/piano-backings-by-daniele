@@ -412,6 +412,26 @@ const FormPage = () => {
     setSongErrors(songErrors);
   }, [showErrors, globalData, songs, user, minDeliveryDate, validateForm]);
 
+  // Move focus to the first invalid field so keyboard/screen-reader users
+  // aren't left at the submit button after a failed validation.
+  useEffect(() => {
+    if (!showErrors) return;
+    const globalKeys = Object.keys(formErrors);
+    if (globalKeys.length > 0) {
+      const el = document.getElementById(globalKeys[0]);
+      if (el) { el.focus(); return; }
+    }
+    const firstSongId = Object.keys(songErrors)[0];
+    if (firstSongId) {
+      const card = document.querySelector(`[data-song-id="${firstSongId}"]`) as HTMLElement | null;
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const firstInput = card.querySelector('input, select, textarea') as HTMLElement | null;
+        if (firstInput) firstInput.focus();
+      }
+    }
+  }, [showErrors, formErrors, songErrors]);
+
   // Reset promo discount if cart total changes after a code was applied
   useEffect(() => {
     if (promoDiscount > 0) {
@@ -724,6 +744,11 @@ const FormPage = () => {
           </Card>
         ) : (
           <form id="backing-request-form" onSubmit={handleSubmit} className="space-y-12">
+            <div aria-live="assertive" className="sr-only">
+              {showErrors && (Object.keys(formErrors).length + Object.keys(songErrors).length) > 0
+                ? `Please fix ${Object.keys(formErrors).length + Object.keys(songErrors).length} highlighted field${(Object.keys(formErrors).length + Object.keys(songErrors).length) === 1 ? '' : 's'} before submitting.`
+                : ''}
+            </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-3xl border-2 border-green-200 bg-green-50 p-6">
               <div className="h-12 w-12 shrink-0 rounded-2xl bg-green-600 flex items-center justify-center text-white">
                 <MessageCircle size={24} aria-hidden="true" />
