@@ -92,6 +92,7 @@ const SongRequestItem: React.FC<SongRequestItemProps> = ({
             variant="ghost"
             size="icon"
             onClick={() => onRemove(data.id)}
+            aria-label={`Remove ${data.songTitle || 'this song'} from request`}
             className="text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
           >
             <Trash2 size={18} />

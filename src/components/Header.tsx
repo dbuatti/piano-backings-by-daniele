@@ -99,7 +99,7 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
-            <Link to="/form-page">
+            <Link to="/form-page" aria-current={isActive("/form-page") ? "page" : undefined}>
               <Button
                 className={cn(
                   "px-6 py-2.5 rounded-full text-sm font-black transition-all duration-300 shadow-lg hover:-translate-y-0.5 active:translate-y-0",
@@ -114,7 +114,7 @@ const Header = () => {
               </Button>
             </Link>
             
-            <Link to="/shop">
+            <Link to="/shop" aria-current={isActive("/shop") ? "page" : undefined}>
               <Button 
                 variant="ghost" 
                 className={cn(
@@ -128,7 +128,7 @@ const Header = () => {
               </Button>
             </Link>
 
-            <Link to="/about">
+            <Link to="/about" aria-current={isActive("/about") ? "page" : undefined}>
               <Button 
                 variant="ghost" 
                 className={cn(
@@ -143,7 +143,7 @@ const Header = () => {
             </Link>
 
             {user && (
-              <Link to="/user-dashboard">
+              <Link to="/user-dashboard" aria-current={isActive("/user-dashboard") ? "page" : undefined}>
                 <Button 
                   variant="ghost" 
                   className={cn(
@@ -285,6 +285,7 @@ const Header = () => {
                 <nav className="space-y-4">
                   <Link
                     to="/form-page"
+                    aria-current={isActive("/form-page") ? "page" : undefined}
                     className={cn(
                       "flex items-center gap-4 p-4 rounded-2xl bg-accent text-white font-black text-lg shadow-xl active:scale-95 transition-all",
                       isActive('/form-page') && "ring-2 ring-white ring-offset-2 ring-offset-primary"
@@ -296,6 +297,7 @@ const Header = () => {
 
                   <Link 
                     to="/shop"
+                    aria-current={isActive("/shop") ? "page" : undefined}
                     className={cn(
                       "flex items-center gap-4 p-4 rounded-2xl font-bold text-lg transition-colors",
                       isActive('/shop') ? "bg-white/10" : "hover:bg-white/5"
@@ -307,6 +309,7 @@ const Header = () => {
 
                   <Link 
                     to="/about"
+                    aria-current={isActive("/about") ? "page" : undefined}
                     className={cn(
                       "flex items-center gap-4 p-4 rounded-2xl font-bold text-lg transition-colors",
                       isActive('/about') ? "bg-white/10" : "hover:bg-white/5"
