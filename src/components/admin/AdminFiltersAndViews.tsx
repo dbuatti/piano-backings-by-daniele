@@ -143,7 +143,7 @@ const AdminFiltersAndViews: React.FC<AdminFiltersAndViewsProps> = ({
 
       {/* Results Count */}
       <div className="text-sm text-gray-600 pt-2">
-        Showing <span className="font-semibold text-[#1C0357]">{filteredRequestsCount}</span> of <span className="font-semibold text-[#1C0357]">{totalRequests}</span> requests.
+        Showing <span className="font-semibold text-primary">{filteredRequestsCount}</span> of <span className="font-semibold text-primary">{totalRequests}</span> requests.
         {isFilterActive && (
           <span className="ml-2 text-xs text-red-500">(Filters Active)</span>
         )}

@@ -29,13 +29,13 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
             <li key={item.href} className="flex items-center gap-2">
               {i > 0 && <ChevronRight size={14} className="text-gray-300" aria-hidden="true" />}
               {isLast || isActive ? (
-                <span className="text-[#1C0357] font-black" aria-current="page">
+                <span className="text-primary font-black" aria-current="page">
                   {item.label}
                 </span>
               ) : (
                 <Link
                   to={item.href}
-                  className="text-gray-600 hover:text-[#F538BC] transition-colors"
+                  className="text-gray-600 hover:text-accent transition-colors"
                 >
                   {item.label}
                 </Link>

@@ -312,7 +312,7 @@ const TikTokComposer = ({ publicationId, onClose, onPosted }: TikTokComposerProp
     <Dialog open={!!publicationId} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-[#1C0357]">Post to TikTok</DialogTitle>
+          <DialogTitle className="text-primary">Post to TikTok</DialogTitle>
           <DialogDescription>
             Review the teaser, choose how it should appear, then publish.
           </DialogDescription>
@@ -333,16 +333,16 @@ const TikTokComposer = ({ publicationId, onClose, onPosted }: TikTokComposerProp
             <div className="flex items-center gap-3 rounded-xl bg-gray-50 px-3 py-2">
               {creator?.creator_avatar_url ? (
                 <img
-                  src={creator.creator_avatar_url}
+                  loading="lazy" decoding="async" src={creator.creator_avatar_url}
                   alt=""
                   className="h-9 w-9 rounded-full object-cover"
                 />
               ) : (
-                <div className="h-9 w-9 rounded-full bg-[#1C0357]/10" />
+                <div className="h-9 w-9 rounded-full bg-primary/10" />
               )}
               <div className="text-sm">
                 <p className="text-gray-500">Posting to</p>
-                <p className="font-semibold text-[#1C0357]">
+                <p className="font-semibold text-primary">
                   @{creator?.creator_username ?? 'your TikTok account'}
                 </p>
               </div>
@@ -545,7 +545,7 @@ const TikTokComposer = ({ publicationId, onClose, onPosted }: TikTokComposerProp
                     href={BRANDED_POLICY_HREF}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline text-[#1C0357]"
+                    className="underline text-primary"
                   >
                     Branded Content Policy
                   </a>{' '}
@@ -556,7 +556,7 @@ const TikTokComposer = ({ publicationId, onClose, onPosted }: TikTokComposerProp
                 href={MUSIC_NOTICE_HREF}
                 target="_blank"
                 rel="noreferrer"
-                className="underline text-[#1C0357]"
+                className="underline text-primary"
               >
                 Music Usage Confirmation
               </a>
@@ -572,7 +572,7 @@ const TikTokComposer = ({ publicationId, onClose, onPosted }: TikTokComposerProp
           <Button
             onClick={post}
             disabled={!canPost}
-            className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             {posting ? (
               <>

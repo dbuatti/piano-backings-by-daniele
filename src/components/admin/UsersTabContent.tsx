@@ -614,7 +614,7 @@ export const UsersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Total Users</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">{combinedUsers.length}</h3>
+              <h3 className="text-2xl font-bold text-primary">{combinedUsers.length}</h3>
               <p className="text-xs text-gray-400 mt-0.5">
                 {combinedUsers.filter(u => u.isRegistered).length} registered, {combinedUsers.filter(u => !u.isRegistered).length} guests
               </p>
@@ -629,7 +629,7 @@ export const UsersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Outstanding Credits</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">
+              <h3 className="text-2xl font-bold text-primary">
                 {credits.reduce((acc, curr) => acc + curr.balance, 0)}
               </h3>
               <p className="text-xs text-gray-400 mt-0.5">
@@ -646,7 +646,7 @@ export const UsersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Total Shop Orders</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">{orders.length}</h3>
+              <h3 className="text-2xl font-bold text-primary">{orders.length}</h3>
               <p className="text-xs text-gray-400 mt-0.5">
                 Total Revenue: ${orders.filter(o => o.status === 'completed' || o.status === 'paid').reduce((acc, curr) => acc + Number(curr.amount), 0).toFixed(2)}
               </p>
@@ -661,7 +661,7 @@ export const UsersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Backing Requests</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">{requests.length}</h3>
+              <h3 className="text-2xl font-bold text-primary">{requests.length}</h3>
               <p className="text-xs text-gray-400 mt-0.5">
                 {requests.filter(r => r.status === 'completed').length} completed, {requests.filter(r => r.status === 'in_progress' || r.status === 'in-progress').length} in progress
               </p>
@@ -677,7 +677,7 @@ export const UsersTabContent: React.FC = () => {
             <CardHeader className="pb-3">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <CardTitle className="text-xl font-bold text-[#1C0357]">User Directory</CardTitle>
+                  <CardTitle className="text-xl font-bold text-primary">User Directory</CardTitle>
                   <CardDescription>Manage registered clients, guest accounts, credits, and view activity.</CardDescription>
                 </div>
                 <Button 
@@ -738,7 +738,7 @@ export const UsersTabContent: React.FC = () => {
             <CardContent>
               {loading ? (
                 <div className="flex flex-col items-center justify-center py-12">
-                  <Loader2 className="h-8 w-8 animate-spin text-[#1C0357] mb-2" />
+                  <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
                   <p className="text-sm text-gray-500">Loading user directory...</p>
                 </div>
               ) : filteredUsers.length === 0 ? (
@@ -872,7 +872,7 @@ export const UsersTabContent: React.FC = () => {
           {/* Quick Grant Form */}
           <Card className="bg-white border-none shadow-sm rounded-2xl overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-[#1C0357] flex items-center">
+              <CardTitle className="text-xl font-bold text-primary flex items-center">
                 <Plus className="mr-2 h-5 w-5 text-green-600" />
                 Quick Grant Credits
               </CardTitle>
@@ -927,7 +927,7 @@ export const UsersTabContent: React.FC = () => {
                 <Button
                   type="submit"
                   disabled={quickGranting || !quickGrantUserId}
-                  className="w-full bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold rounded-xl py-6 shadow-sm mt-2"
+                  className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl py-6 shadow-sm mt-2"
                 >
                   {quickGranting ? (
                     <>
@@ -946,7 +946,7 @@ export const UsersTabContent: React.FC = () => {
           </Card>
 
           {/* Impersonation Help */}
-          <Card className="bg-gradient-to-br from-[#1C0357] to-[#2D0B7C] text-white border-none shadow-sm rounded-2xl overflow-hidden">
+          <Card className="bg-gradient-to-br from-primary to-[#2D0B7C] text-white border-none shadow-sm rounded-2xl overflow-hidden">
             <CardContent className="p-6 space-y-4">
               <h4 className="font-bold text-lg text-[#F1E14F] flex items-center gap-2">
                 <UserCheck className="h-5 w-5" />
@@ -983,7 +983,7 @@ export const UsersTabContent: React.FC = () => {
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <DialogTitle className="text-2xl font-bold text-[#1C0357] flex items-center gap-2">
+                    <DialogTitle className="text-2xl font-bold text-primary flex items-center gap-2">
                       {selectedUser.name}
                       {selectedUser.isAdmin && (
                         <Badge className="bg-red-50 text-red-700 border-red-100">Admin</Badge>
@@ -1097,7 +1097,7 @@ export const UsersTabContent: React.FC = () => {
                   <div className="flex gap-3">
                     {selectedUser.isRegistered && (
                       <Button 
-                        className="flex-1 bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold rounded-xl py-5"
+                        className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl py-5"
                         onClick={() => handleImpersonate(selectedUser)}
                       >
                         <UserCheck className="mr-2 h-4 w-4" /> Impersonate User
@@ -1208,7 +1208,7 @@ export const UsersTabContent: React.FC = () => {
       <Dialog open={editProfileDialogOpen} onOpenChange={setEditProfileDialogOpen}>
         <DialogContent className="rounded-2xl max-w-md bg-white">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#1C0357]">Edit User Profile</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-primary">Edit User Profile</DialogTitle>
             <DialogDescription>
               Update profile details for {selectedUser?.email}.
             </DialogDescription>
@@ -1249,7 +1249,7 @@ export const UsersTabContent: React.FC = () => {
             </Button>
             <Button
               onClick={handleSaveProfile}
-              className="rounded-xl bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold"
+              className="rounded-xl bg-primary hover:bg-primary/90 text-white font-bold"
               disabled={savingProfile}
             >
               {savingProfile ? 'Saving...' : 'Save Changes'}
@@ -1262,7 +1262,7 @@ export const UsersTabContent: React.FC = () => {
       <Dialog open={adjustCreditsDialogOpen} onOpenChange={setAdjustCreditsDialogOpen}>
         <DialogContent className="rounded-2xl max-w-md bg-white">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#1C0357]">Adjust Credits</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-primary">Adjust Credits</DialogTitle>
             <DialogDescription>
               Modify credit balance for {selectedUser?.name}.
             </DialogDescription>
@@ -1328,7 +1328,7 @@ export const UsersTabContent: React.FC = () => {
             </Button>
             <Button
               onClick={handleAdjustCredits}
-              className="rounded-xl bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold"
+              className="rounded-xl bg-primary hover:bg-primary/90 text-white font-bold"
               disabled={adjustingCredits}
             >
               {adjustingCredits ? 'Saving...' : 'Save Changes'}

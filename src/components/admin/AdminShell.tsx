@@ -151,8 +151,8 @@ const AdminShell = () => {
                 className={cn(
                   'flex items-center gap-2 px-4 h-11 rounded-xl font-bold text-sm whitespace-nowrap transition-colors border',
                   active
-                    ? 'bg-[#1C0357] text-white border-[#1C0357] shadow-sm'
-                    : 'bg-white text-[#1C0357] border-gray-200 hover:bg-gray-50'
+                    ? 'bg-primary text-white border-primary shadow-sm'
+                    : 'bg-white text-primary border-gray-200 hover:bg-gray-50'
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -164,7 +164,7 @@ const AdminShell = () => {
                         ? 'Nothing is queued — nothing will post until you queue a song.'
                         : `Posting runs out in ${runwayDays} days — queue another song.`
                     }
-                    className="ml-1 bg-amber-400 text-[#1C0357] text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center"
+                    className="ml-1 bg-amber-400 text-primary text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center"
                   >
                     {runwayBadge}
                   </span>

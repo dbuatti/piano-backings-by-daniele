@@ -12,7 +12,7 @@ const Terms = () => (
       <>
         These terms cover custom backing tracks ordered through this site and tracks bought from the shop.
         They're written in plain English. If anything is unclear, just{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#1C0357] font-bold underline">email me</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary font-bold underline">email me</a>.
       </>
     }
   >

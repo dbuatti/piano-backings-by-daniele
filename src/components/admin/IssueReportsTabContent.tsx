@@ -91,9 +91,9 @@ const IssueReportsTabContent: React.FC = () => {
       {isError && <ErrorDisplay error={fetchError} title="Failed to Load Reports" />}
 
       <Card className="shadow-lg border-none rounded-[40px] overflow-hidden">
-        <CardHeader className="bg-[#1C0357] text-white p-8">
+        <CardHeader className="bg-primary text-white p-8">
           <CardTitle className="text-3xl font-black flex items-center">
-            <MessageSquare className="mr-3 h-8 w-8 text-[#F538BC]" />
+            <MessageSquare className="mr-3 h-8 w-8 text-accent" />
             Client Feedback & Issues
           </CardTitle>
         </CardHeader>

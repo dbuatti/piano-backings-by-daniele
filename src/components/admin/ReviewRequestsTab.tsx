@@ -219,8 +219,8 @@ const ReviewRequestsTab: React.FC = () => {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <Card className="rounded-2xl">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-[#1C0357] font-black">
-            <Star className="h-5 w-5 text-[#F538BC]" /> Ask for a Google review
+          <CardTitle className="flex items-center gap-2 text-primary font-black">
+            <Star className="h-5 w-5 text-accent" /> Ask for a Google review
           </CardTitle>
           <CardDescription>
             Personalised emails from {CONTACT_EMAIL}. Placeholders: {'{firstName}'}, {'{song}'}, {'{reviewLink}'}, {'{businessLink}'}.
@@ -261,7 +261,7 @@ const ReviewRequestsTab: React.FC = () => {
             <div className="rounded-xl border bg-gray-50 p-4 text-sm">
               <p className="text-xs font-black uppercase tracking-widest text-gray-400">Preview for {previewClient.email}</p>
               <p className="mt-2 font-bold">{fill(settings.subject, previewClient, settings)}</p>
-              <div className="mt-2 space-y-2 [&_a]:underline [&_a]:text-[#1C0357]" dangerouslySetInnerHTML={{ __html: toHtml(fill(settings.message, previewClient, settings)) }} />
+              <div className="mt-2 space-y-2 [&_a]:underline [&_a]:text-primary" dangerouslySetInnerHTML={{ __html: toHtml(fill(settings.message, previewClient, settings)) }} />
             </div>
           )}
         </CardContent>
@@ -269,7 +269,7 @@ const ReviewRequestsTab: React.FC = () => {
 
       <Card className="rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-[#1C0357] font-black">Clients ({clients.length})</CardTitle>
+          <CardTitle className="text-primary font-black">Clients ({clients.length})</CardTitle>
           <CardDescription>People with a completed custom track or a paid shop order, most recent first.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -284,7 +284,7 @@ const ReviewRequestsTab: React.FC = () => {
             <Button variant="outline" size="sm" onClick={() => setSelected(new Set())}>Clear</Button>
             <Button
               size="sm"
-              className="ml-auto bg-[#1C0357] hover:bg-[#2D0B8C] font-black"
+              className="ml-auto bg-primary hover:bg-primary/90 font-black"
               disabled={!selected.size || isSending || reviewLinkMissing}
               onClick={send}
             >
@@ -292,7 +292,7 @@ const ReviewRequestsTab: React.FC = () => {
               Send to {selected.size}
             </Button>
           </div>
-          {reviewLinkMissing && <p className="mb-3 text-xs font-bold text-[#F538BC]">Add your Google review link to enable sending.</p>}
+          {reviewLinkMissing && <p className="mb-3 text-xs font-bold text-accent">Add your Google review link to enable sending.</p>}
 
           {isLoading && <p className="text-sm text-gray-500"><Loader2 className="inline h-4 w-4 animate-spin mr-2" />Loading clients…</p>}
           {error && <p className="text-sm text-red-600">Couldn't load clients: {getErrorMessage(error)}</p>}
@@ -302,12 +302,12 @@ const ReviewRequestsTab: React.FC = () => {
               <li key={client.email} className="flex items-center gap-3 py-3">
                 <Checkbox checked={selected.has(client.email)} onCheckedChange={() => toggle(client.email)} aria-label={`Select ${client.email}`} />
                 <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setPreviewEmail(client.email)}>
-                  <p className="font-bold text-[#1C0357] truncate">{client.name || client.email}</p>
+                  <p className="font-bold text-primary truncate">{client.name || client.email}</p>
                   <p className="text-xs text-gray-500 truncate">
                     {client.name && `${client.email} · `}{client.song || 'Order'} · {format(new Date(client.lastDate), 'd MMM yyyy')}
                   </p>
                   {asked[client.email] && (
-                    <p className="text-[11px] font-bold text-[#F538BC]">Asked {format(new Date(asked[client.email]), 'd MMM yyyy')}</p>
+                    <p className="text-[11px] font-bold text-accent">Asked {format(new Date(asked[client.email]), 'd MMM yyyy')}</p>
                   )}
                 </button>
                 <Button variant="ghost" size="icon" title="Copy message" onClick={() => copyForClient(client)}>

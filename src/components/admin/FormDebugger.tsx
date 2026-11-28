@@ -133,7 +133,7 @@ const FormDebugger: React.FC = () => {
   return (
     <Card className="shadow-lg border-2 border-orange-200 bg-orange-50/30 rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-xl text-[#1C0357] flex items-center">
+        <CardTitle className="text-xl text-primary flex items-center">
           <Bug className="mr-2 h-5 w-5 text-orange-500" />
           Form Debugger
         </CardTitle>
@@ -148,7 +148,7 @@ const FormDebugger: React.FC = () => {
           <Button 
             onClick={() => runSimulation('akansha')}
             disabled={isTesting}
-            className="w-full bg-[#F538BC] hover:bg-[#F538BC]/90 text-white h-12"
+            className="w-full bg-accent hover:bg-accent/90 text-white h-12"
           >
             {isTesting && step.includes('Akansha') ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -184,7 +184,7 @@ const FormDebugger: React.FC = () => {
 
           {result && (
             <div className="mt-4 p-4 bg-white border rounded-xl shadow-sm space-y-3">
-              <h4 className="font-bold text-[#1C0357] flex items-center">
+              <h4 className="font-bold text-primary flex items-center">
                 <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
                 Simulation Results
               </h4>

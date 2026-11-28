@@ -25,10 +25,10 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
         <div className="grid grid-cols-1 md:grid-cols-12 min-h-[550px]">
           
           {/* Left Column: Value Proposition Sidebar (Hidden on mobile) */}
-          <div className="hidden md:flex md:col-span-5 bg-[#1C0357] text-white p-8 flex-col justify-between relative overflow-hidden">
+          <div className="hidden md:flex md:col-span-5 bg-primary text-white p-8 flex-col justify-between relative overflow-hidden">
             {/* Decorative background pattern */}
             <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#ffffff33 1px, transparent 1px)', backgroundSize: '12px 12px' }}></div>
-            <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-[#F538BC]/10 blur-3xl rounded-full"></div>
+            <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-accent/10 blur-3xl rounded-full"></div>
             
             <div className="relative z-10 space-y-8">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold border border-white/10">
@@ -39,7 +39,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
               <div className="space-y-2">
                 <h2 className="text-3xl font-black tracking-tight leading-tight">
                   Track Your <br />
-                  <span className="text-[#F538BC]">Order Securely</span>
+                  <span className="text-accent">Order Securely</span>
                 </h2>
                 <p className="text-sm text-purple-200 font-medium">
                   Create an account in seconds to unlock full access to your custom tracks.
@@ -48,7 +48,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
 
               <div className="space-y-6 pt-4">
                 <div className="flex items-start space-x-3">
-                  <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-[#F538BC]">
+                  <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-accent">
                     <ShieldCheck size={18} />
                   </div>
                   <div>
@@ -57,7 +57,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-[#F538BC]">
+                  <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-accent">
                     <History size={18} />
                   </div>
                   <div>
@@ -66,7 +66,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-[#F538BC]">
+                  <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-accent">
                     <ClipboardList size={18} />
                   </div>
                   <div>
@@ -94,7 +94,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
 
             <div className="space-y-6 my-auto">
               <div className="space-y-1.5">
-                <h3 className="text-2xl md:text-3xl font-black text-[#1C0357] tracking-tight">
+                <h3 className="text-2xl md:text-3xl font-black text-primary tracking-tight">
                   Sign In or Sign Up
                 </h3>
                 <p className="text-sm text-gray-500 font-medium">

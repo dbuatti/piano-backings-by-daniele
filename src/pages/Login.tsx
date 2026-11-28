@@ -55,13 +55,13 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#D1AAF2] to-[#F1E14F]/30 flex flex-col justify-center">
+    <div className="min-h-screen bg-gradient-to-b from-secondary to-[#F1E14F]/30 flex flex-col justify-center">
       <Seo title="Log In | Piano Backings by Daniele" description="Log in to track your custom backing track orders and download your purchases." noindex />
       <Header />
       
       <div className="max-w-md w-full mx-auto px-4 sm:px-6 py-12">
         <Card className="shadow-2xl border-none rounded-[32px] overflow-hidden bg-white">
-          <CardHeader className="text-center pt-10 pb-6 bg-[#1C0357] text-white">
+          <CardHeader className="text-center pt-10 pb-6 bg-primary text-white">
             <CardTitle className="text-3xl font-black tracking-tight">Welcome Back</CardTitle>
             <CardDescription className="text-purple-200 font-medium mt-2">
               Sign in to access your backing tracks, requests, and credits

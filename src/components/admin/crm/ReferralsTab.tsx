@@ -115,7 +115,7 @@ const ReferralsTab: React.FC = () => {
     <div className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
       <Card className="rounded-2xl h-fit">
         <CardHeader>
-          <CardTitle className="text-[#1C0357] font-black">New referral code</CardTitle>
+          <CardTitle className="text-primary font-black">New referral code</CardTitle>
           <CardDescription>For a voice teacher to share with students. Works at checkout for shop orders and custom tracks.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -143,7 +143,7 @@ const ReferralsTab: React.FC = () => {
               <Label htmlFor="ref-code">Code</Label>
               <Input id="ref-code" required value={form.code} onChange={(e) => { setCodeEdited(true); setForm((f) => ({ ...f, code: e.target.value.toUpperCase() })); }} placeholder="LISA10" className="font-mono" />
             </div>
-            <Button type="submit" disabled={saving} className="w-full bg-[#1C0357] hover:bg-[#2D0B8C] font-black">
+            <Button type="submit" disabled={saving} className="w-full bg-primary hover:bg-primary/90 font-black">
               {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />} Create code
             </Button>
           </form>
@@ -161,9 +161,9 @@ const ReferralsTab: React.FC = () => {
             <CardContent className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="flex items-center gap-2 text-lg font-black text-[#1C0357]">
+                  <p className="flex items-center gap-2 text-lg font-black text-primary">
                     <span className="font-mono">{c.code}</span>
-                    <button type="button" onClick={() => copy(c.code)} aria-label={`Copy ${c.code}`} className="text-gray-400 hover:text-[#1C0357]"><Copy className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => copy(c.code)} aria-label={`Copy ${c.code}`} className="text-gray-400 hover:text-primary"><Copy className="h-4 w-4" /></button>
                     {!c.is_active && <Badge variant="secondary">Paused</Badge>}
                   </p>
                   <p className="text-sm text-gray-600">
@@ -176,16 +176,16 @@ const ReferralsTab: React.FC = () => {
               </div>
 
               <dl className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Uses</dt><dd className="text-xl font-black text-[#1C0357]">{c.uses}</dd></div>
-                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Revenue</dt><dd className="text-xl font-black text-[#1C0357]">{aud(c.revenue)}</dd></div>
-                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Free tracks earned</dt><dd className="text-xl font-black text-[#1C0357]">{c.rewards_earned}</dd><dd className="text-[11px] text-gray-500">1 per {c.reward_every} orders · {c.rewards_given} given</dd></div>
-                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Next free track</dt><dd className="text-xl font-black text-[#1C0357]">{c.reward_every - (c.uses % c.reward_every)}</dd><dd className="text-[11px] text-gray-500">more order{c.reward_every - (c.uses % c.reward_every) === 1 ? '' : 's'}</dd></div>
+                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Uses</dt><dd className="text-xl font-black text-primary">{c.uses}</dd></div>
+                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Revenue</dt><dd className="text-xl font-black text-primary">{aud(c.revenue)}</dd></div>
+                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Free tracks earned</dt><dd className="text-xl font-black text-primary">{c.rewards_earned}</dd><dd className="text-[11px] text-gray-500">1 per {c.reward_every} orders · {c.rewards_given} given</dd></div>
+                <div className="rounded-xl bg-[#FDFCF7] p-3"><dt className="text-[10px] font-black uppercase tracking-widest text-gray-400">Next free track</dt><dd className="text-xl font-black text-primary">{c.reward_every - (c.uses % c.reward_every)}</dd><dd className="text-[11px] text-gray-500">more order{c.reward_every - (c.uses % c.reward_every) === 1 ? '' : 's'}</dd></div>
               </dl>
 
               <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
                 {c.rewards_owed > 0 ? (
                   <>
-                    <Badge className="bg-[#F538BC] text-white"><Gift className="mr-1 h-3 w-3" />{c.rewards_owed} free track{c.rewards_owed === 1 ? '' : 's'} owed</Badge>
+                    <Badge className="bg-accent text-white"><Gift className="mr-1 h-3 w-3" />{c.rewards_owed} free track{c.rewards_owed === 1 ? '' : 's'} owed</Badge>
                     <Button size="sm" variant="outline" onClick={() => updateCode(c.id, { rewards_given: c.rewards_given + 1 }, `Recorded a free track for ${c.referrer_name}`)}>
                       Mark one given
                     </Button>

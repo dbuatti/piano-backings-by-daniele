@@ -21,7 +21,7 @@ import {
 
 const PageFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#FDFCF7]" role="status" aria-live="polite">
-    <div className="h-12 w-12 border-4 border-[#1C0357]/20 border-t-[#1C0357] rounded-full animate-spin" aria-hidden="true" />
+    <div className="h-12 w-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" aria-hidden="true" />
     <span className="sr-only">Loading…</span>
   </div>
 );
@@ -56,10 +56,11 @@ function App() {
       <CartProvider>
       <ScrollToTop />
       <CanonicalLink />
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
       <div className="flex flex-col min-h-screen">
         <ImpersonationBanner />
         <UnreadIssueReportsNotice />
-        <div className="flex-grow">
+        <div id="main-content" tabIndex={-1} className="flex-grow outline-none">
           <RouteErrorBoundary>
             <Suspense fallback={<PageFallback />}>
               <Routes>

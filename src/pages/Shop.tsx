@@ -358,7 +358,7 @@ const Shop = () => {
               onClick={() => updateSearchParam('category', cat.value)}
               className={cn(
                 "justify-start h-10 px-3 rounded-lg font-bold text-sm transition-all",
-                currentCategory === cat.value ? "bg-[#1C0357] text-white hover:bg-[#1C0357]" : "text-gray-600 hover:bg-gray-100"
+                currentCategory === cat.value ? "bg-primary text-white hover:bg-primary" : "text-gray-600 hover:bg-gray-100"
               )}
             >
               {cat.label}
@@ -380,7 +380,7 @@ const Shop = () => {
               onClick={() => updateSearchParam('voice', voice.value)}
               className={cn(
                 "justify-start h-10 px-3 rounded-lg font-bold text-sm transition-all",
-                currentVoice === voice.value ? "bg-[#1C0357] text-white hover:bg-[#1C0357]" : "text-gray-600 hover:bg-gray-100"
+                currentVoice === voice.value ? "bg-primary text-white hover:bg-primary" : "text-gray-600 hover:bg-gray-100"
               )}
             >
               {voice.label}
@@ -422,7 +422,7 @@ const Shop = () => {
               aria-label="Minimum price"
               value={currentMinPrice}
               onChange={(e) => updateSearchParam('min_price', e.target.value)}
-              className="pl-7 h-11 bg-gray-50 border-none rounded-xl font-bold text-sm focus-visible:ring-[#1C0357]"
+              className="pl-7 h-11 bg-gray-50 border-none rounded-xl font-bold text-sm focus-visible:ring-primary"
             />
           </div>
           <span className="text-gray-300 font-bold flex-shrink-0">—</span>
@@ -436,7 +436,7 @@ const Shop = () => {
               aria-label="Maximum price"
               value={currentMaxPrice}
               onChange={(e) => updateSearchParam('max_price', e.target.value)}
-              className="pl-7 h-11 bg-gray-50 border-none rounded-xl font-bold text-sm focus-visible:ring-[#1C0357]"
+              className="pl-7 h-11 bg-gray-50 border-none rounded-xl font-bold text-sm focus-visible:ring-primary"
             />
           </div>
         </div>
@@ -448,7 +448,7 @@ const Shop = () => {
         <div className="flex items-center gap-2">
           <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Production Quality</Label>
           <details className="relative">
-            <summary className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 cursor-pointer hover:text-[#F538BC] list-none flex items-center gap-1">
+            <summary className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 cursor-pointer hover:text-accent list-none flex items-center gap-1">
               <HelpCircle size={12} />
             </summary>
             <div className="absolute z-30 top-6 left-0 w-72 bg-white rounded-xl border border-gray-100 shadow-xl p-4 space-y-3">
@@ -460,7 +460,7 @@ const Shop = () => {
                 <div key={t.value} className="flex items-start gap-2">
                   <span className={cn("h-2 w-2 rounded-full mt-1 flex-shrink-0", t.dotClass)} />
                   <div>
-                    <p className="text-xs font-black text-[#1C0357]">{t.label}</p>
+                    <p className="text-xs font-black text-primary">{t.label}</p>
                     <p className="text-[11px] text-gray-500 leading-snug">{t.desc}</p>
                   </div>
                 </div>
@@ -476,7 +476,7 @@ const Shop = () => {
               onClick={() => updateSearchParam('track_type', type.value)}
               className={cn(
                 "justify-start h-10 px-3 rounded-lg font-bold text-sm transition-all",
-                currentTrackType === type.value ? "bg-[#F538BC] text-white hover:bg-[#F538BC]" : "text-gray-600 hover:bg-gray-100"
+                currentTrackType === type.value ? "bg-accent text-white hover:bg-accent" : "text-gray-600 hover:bg-gray-100"
               )}
             >
               {type.label}
@@ -521,20 +521,20 @@ const Shop = () => {
           { label: 'Backing track library', href: '/shop' },
         ]} />
         <header className="mb-10">
-          <h1 className="text-3xl md:text-5xl font-black text-[#1C0357] tracking-tighter">Musical Theatre Backing Tracks</h1>
+          <h1 className="text-3xl md:text-5xl font-black text-primary tracking-tighter">Musical Theatre Backing Tracks</h1>
           <p className="mt-3 text-gray-600 font-medium max-w-2xl">
             Instant-download piano backing tracks for auditions and performances, recorded in Melbourne by Daniele Buatti.
-            Preview any track, or <Link to="/form-page" className="font-bold text-[#1C0357] underline">order one in your key</Link>.
+            Preview any track, or <Link to="/form-page" className="font-bold text-primary underline">order one in your key</Link>.
           </p>
         </header>
 
         {featuredProducts.length > 0 && !hasActiveFilters && (
           <section className="mb-12">
             <div className="flex items-center gap-2.5 mb-6">
-              <div className="h-8 w-8 rounded-lg bg-[#F538BC]/10 flex items-center justify-center text-[#F538BC]">
+              <div className="h-8 w-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
                 <Star size={16} fill="currentColor" />
               </div>
-              <h2 className="text-xl font-black text-[#1C0357] tracking-tighter uppercase">
+              <h2 className="text-xl font-black text-primary tracking-tighter uppercase">
                 {featuredProducts.length === 1 ? 'Featured Offer' : 'Featured Offers'}
               </h2>
             </div>
@@ -544,12 +544,12 @@ const Shop = () => {
                 const quality = TRACK_TYPES[product.track_type] || TRACK_TYPES.standard;
                 const isNew = isWithinInterval(new Date(product.created_at), { start: subDays(new Date(), 14), end: new Date() });
                 return (
-                  <Card key={product.id} className="relative bg-[#1C0357] text-white rounded-2xl overflow-hidden border-none shadow-lg">
+                  <Card key={product.id} className="relative bg-primary text-white rounded-2xl overflow-hidden border-none shadow-lg">
                     <div className="p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
                       <div className="flex-1 min-w-0 space-y-3">
                         <div className="flex items-center gap-2">
                           {isNew && (
-                            <Badge className="bg-[#F538BC] text-white border-none font-black px-2.5 py-0.5 text-[10px] tracking-widest">NEW</Badge>
+                            <Badge className="bg-accent text-white border-none font-black px-2.5 py-0.5 text-[10px] tracking-widest">NEW</Badge>
                           )}
                           <Badge variant="outline" className="text-white border-white/30 font-bold px-2.5 py-0.5 text-[10px] tracking-widest">{quality.label}</Badge>
                         </div>
@@ -568,7 +568,7 @@ const Shop = () => {
                         </div>
                         <Button 
                           onClick={() => cart.isInCart(product.id) ? cart.setOpen(true) : handleAddToCart(product)}
-                          className="bg-white text-[#1C0357] hover:bg-gray-100 h-12 px-8 rounded-xl font-black text-base shadow-xl active:scale-95 transition-all w-full sm:w-auto"
+                          className="bg-white text-primary hover:bg-gray-100 h-12 px-8 rounded-xl font-black text-base shadow-xl active:scale-95 transition-all w-full sm:w-auto"
                         >
                           {cart.isInCart(product.id)
                             ? <><Check className="mr-2.5" /> In cart · View</>
@@ -598,12 +598,12 @@ const Shop = () => {
           <Sheet open={isFilterSheetOpen} onOpenChange={setIsFilterSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" aria-label="Open filters" className="h-14 w-14 p-0 rounded-2xl border-gray-200 bg-white shadow-sm">
-                <Filter size={24} className="text-[#1C0357]" />
+                <Filter size={24} className="text-primary" />
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[320px] sm:w-[400px] rounded-r-[40px] border-none">
               <SheetHeader className="text-left mb-10">
-                <SheetTitle className="text-3xl font-black text-[#1C0357] tracking-tighter">Filters</SheetTitle>
+                <SheetTitle className="text-3xl font-black text-primary tracking-tighter">Filters</SheetTitle>
               </SheetHeader>
               <ScrollArea className="h-[calc(100vh-140px)] pr-4">
                 {filterContent}
@@ -616,7 +616,7 @@ const Shop = () => {
           <div className="flex flex-wrap items-center gap-2 mr-auto">
             {hasActiveFilters ? (
               <>
-                <p className="text-xs font-bold text-[#1C0357] uppercase tracking-[0.2em] mr-2">
+                <p className="text-xs font-bold text-primary uppercase tracking-[0.2em] mr-2">
                   {currentView === 'list' ? tableRows.length : clientFilteredProducts.length} {currentView === 'list' ? 'Song' : 'Track'}{(currentView === 'list' ? tableRows.length : clientFilteredProducts.length) === 1 ? '' : 's'} Found
                 </p>
                 {activeFilters.map(f => (
@@ -624,7 +624,7 @@ const Shop = () => {
                     key={f.key}
                     onClick={() => updateSearchParam(f.param, null)}
                     aria-label={`Remove filter ${f.label}`}
-                    className="inline-flex items-center gap-1.5 px-3 h-7 rounded-full bg-[#1C0357] text-white text-[11px] font-bold hover:bg-[#2D0B8C] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-primary text-white text-[11px] font-bold hover:bg-primary/90 transition-colors"
                   >
                     {f.label}
                     <X className="h-3 w-3" />
@@ -632,7 +632,7 @@ const Shop = () => {
                 ))}
                 <button
                   onClick={() => setSearchParams(new URLSearchParams())}
-                  className="text-[11px] font-black uppercase tracking-wider text-[#F538BC] hover:text-[#F538BC]/70 transition-colors"
+                  className="text-[11px] font-black uppercase tracking-wider text-accent hover:text-accent/70 transition-colors"
                 >
                   Clear all
                 </button>
@@ -650,8 +650,8 @@ const Shop = () => {
                 aria-label="Grid view"
                 title="Grid view"
                 className={cn(
-                  "h-7 w-8 flex items-center justify-center rounded-lg transition-colors",
-                  currentView === 'grid' ? "bg-white text-[#1C0357] shadow-sm" : "text-gray-400 hover:text-[#1C0357]"
+                  "h-9 w-10 flex items-center justify-center rounded-lg transition-colors",
+                  currentView === 'grid' ? "bg-white text-primary shadow-sm" : "text-gray-400 hover:text-primary"
                 )}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -661,8 +661,8 @@ const Shop = () => {
                 aria-label="List view"
                 title="List view"
                 className={cn(
-                  "h-7 w-8 flex items-center justify-center rounded-lg transition-colors",
-                  currentView === 'list' ? "bg-white text-[#1C0357] shadow-sm" : "text-gray-400 hover:text-[#1C0357]"
+                  "h-9 w-10 flex items-center justify-center rounded-lg transition-colors",
+                  currentView === 'list' ? "bg-white text-primary shadow-sm" : "text-gray-400 hover:text-primary"
                 )}
               >
                 <List className="h-4 w-4" />
@@ -689,8 +689,8 @@ const Shop = () => {
             <aside className="hidden lg:block w-64 flex-shrink-0">
               <div className="sticky top-32">
                 <div className="flex items-center gap-3 mb-8">
-                  <SlidersHorizontal size={20} className="text-[#1C0357]" />
-                  <h3 className="font-black text-[#1C0357] uppercase tracking-[0.2em] text-xs">Library Filters</h3>
+                  <SlidersHorizontal size={20} className="text-primary" />
+                  <h3 className="font-black text-primary uppercase tracking-[0.2em] text-xs">Library Filters</h3>
                 </div>
                 {filterContent}
               </div>
@@ -712,7 +712,7 @@ const Shop = () => {
                 <div className="h-24 w-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-8">
                   <Music className="h-12 w-12 text-gray-300" />
                 </div>
-                <h3 className="text-3xl font-black text-[#1C0357] mb-3 tracking-tighter">No tracks found</h3>
+                <h3 className="text-3xl font-black text-primary mb-3 tracking-tighter">No tracks found</h3>
                 <p className="text-gray-500 font-medium mb-10 text-lg max-w-md mx-auto">
                   Try adjusting your filters or search keywords. Can't find what you're looking for? Request a custom backing track instead.
                 </p>
@@ -725,7 +725,7 @@ const Shop = () => {
                     Clear all filters
                   </Button>
                   <Link to="/form-page">
-                    <Button className="rounded-2xl font-black px-10 py-6 bg-[#F538BC] hover:bg-[#F538BC]/90 shadow-xl shadow-[#F538BC]/20 active:scale-95 transition-all">
+                    <Button className="rounded-2xl font-black px-10 py-6 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20 active:scale-95 transition-all">
                       <Mic2 className="mr-2 h-5 w-5" /> Request this song
                     </Button>
                   </Link>
@@ -741,7 +741,7 @@ const Shop = () => {
                       <a
                         key={section.id}
                         href={`#section-${section.id}`}
-                        className="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-black text-[#1C0357] hover:bg-[#1C0357] hover:text-white transition-colors"
+                        className="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-black text-primary hover:bg-primary hover:text-white transition-colors"
                       >
                         {section.label} ({section.totalCount})
                       </a>
@@ -752,7 +752,7 @@ const Shop = () => {
                   <section key={section.id} id={`section-${section.id}`} className="space-y-10 scroll-mt-40">
                     <div className="flex items-center justify-between border-b-2 border-gray-100 pb-6">
                       <div className="space-y-2">
-                        <h2 className="text-3xl font-black text-[#1C0357] tracking-tighter uppercase">{section.label}</h2>
+                        <h2 className="text-3xl font-black text-primary tracking-tighter uppercase">{section.label}</h2>
                         <p className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">{section.totalCount} Track{section.totalCount === 1 ? '' : 's'} Available</p>
                         {CATEGORY_DESCRIPTIONS[section.id] && (
                           <p className="text-sm text-gray-500 font-medium">{CATEGORY_DESCRIPTIONS[section.id]}</p>

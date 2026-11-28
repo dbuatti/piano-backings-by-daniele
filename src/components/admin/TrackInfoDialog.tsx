@@ -113,7 +113,7 @@ export default function TrackInfoDialog({ track, open, onOpenChange, onKeySaved 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[92vh] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
         <DialogHeader className="border-b px-6 py-4 text-left">
-          <DialogTitle className="text-[#1C0357]">{track?.song ?? 'Song'}</DialogTitle>
+          <DialogTitle className="text-primary">{track?.song ?? 'Song'}</DialogTitle>
           <DialogDescription>
             {[track?.show, track?.client && `for ${track.client}`].filter(Boolean).join(' · ') || '\u00a0'}
           </DialogDescription>
@@ -146,7 +146,7 @@ export default function TrackInfoDialog({ track, open, onOpenChange, onKeySaved 
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <p className="text-lg font-semibold text-[#1C0357]">{keyForDisplay(currentKey ?? '') || '—'}</p>
+                    <p className="text-lg font-semibold text-primary">{keyForDisplay(currentKey ?? '') || '—'}</p>
                     <KeyPicker value={currentKey ?? ''} disabled={saving} onChange={saveKey} />
                   </div>
                 )}
@@ -200,7 +200,7 @@ export default function TrackInfoDialog({ track, open, onOpenChange, onKeySaved 
                     {memos.map((m) => (
                       <li key={m.url} className="flex items-center gap-2 text-sm">
                         <Music2 className="h-3.5 w-3.5 shrink-0 text-gray-400" />
-                        <a href={m.url} target="_blank" rel="noreferrer" className="truncate text-[#1C0357] hover:underline">
+                        <a href={m.url} target="_blank" rel="noreferrer" className="truncate text-primary hover:underline">
                           {m.label}
                         </a>
                       </li>

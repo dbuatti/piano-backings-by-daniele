@@ -93,8 +93,8 @@ function StepCrumbs({ index }: { index: number }) {
             <span
               className={cn(
                 'flex items-center gap-2',
-                state === 'active' && 'text-[#F538BC]',
-                state === 'done' && 'text-[#1C0357]',
+                state === 'active' && 'text-accent',
+                state === 'done' && 'text-primary',
                 state === 'todo' && 'text-gray-400'
               )}
               aria-current={state === 'active' ? 'step' : undefined}
@@ -102,8 +102,8 @@ function StepCrumbs({ index }: { index: number }) {
               <span
                 className={cn(
                   'flex h-6 w-6 items-center justify-center rounded-full text-[11px]',
-                  state === 'active' && 'bg-[#F538BC] text-white',
-                  state === 'done' && 'bg-[#1C0357] text-white',
+                  state === 'active' && 'bg-accent text-white',
+                  state === 'done' && 'bg-primary text-white',
                   state === 'todo' && 'bg-gray-100 text-gray-400'
                 )}
               >
@@ -161,7 +161,7 @@ function StepShell({
           <CardTitle
             ref={headingRef}
             tabIndex={-1}
-            className="text-2xl font-bold text-[#1C0357] outline-none sm:text-3xl"
+            className="text-2xl font-bold text-primary outline-none sm:text-3xl"
           >
             {title}
           </CardTitle>
@@ -621,7 +621,7 @@ export function ReleaseWizard({
                   onClick={makeIt}
                   disabled={!title.trim() || !key}
                   title={!key ? 'Pick the key first — it goes on the card.' : undefined}
-                  className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                  className="bg-primary hover:bg-primary/90"
                 >
                   Looks right — make the videos <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -693,17 +693,17 @@ export function ReleaseWizard({
                 <span
                   className={cn(
                     'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
-                    state === 'done' && 'bg-[#1C0357] text-white',
-                    state === 'active' && 'bg-[#F538BC] text-white',
+                    state === 'done' && 'bg-primary text-white',
+                    state === 'active' && 'bg-accent text-white',
                     state === 'todo' && 'bg-gray-100 text-gray-400'
                   )}
                 >
                   {state === 'done' ? <Check className="h-3.5 w-3.5" /> : i + 1}
                 </span>
-                <span className={cn(state === 'todo' ? 'text-gray-400' : 'font-medium text-[#1C0357]')}>
+                <span className={cn(state === 'todo' ? 'text-gray-400' : 'font-medium text-primary')}>
                   {p.label}
                 </span>
-                {state === 'active' && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F538BC]" />}
+                {state === 'active' && <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />}
               </li>
             );
           })}
@@ -784,7 +784,7 @@ export function ReleaseWizard({
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={approveCaptions} disabled={busy !== false} className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+          <Button onClick={approveCaptions} disabled={busy !== false} className="bg-primary hover:bg-primary/90">
             {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Captions look good <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
@@ -824,11 +824,11 @@ export function ReleaseWizard({
             )}
           >
             <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-sm font-medium text-[#1C0357]">
+              <p className="flex items-center gap-1.5 text-sm font-medium text-primary">
                 {shopState === 'live' ? (
                   <CheckCircle2 className="h-4 w-4 text-green-600" />
                 ) : (
-                  <Store className="h-4 w-4 text-[#F538BC]" />
+                  <Store className="h-4 w-4 text-accent" />
                 )}
                 {shopState === 'live'
                   ? 'In the shop'
@@ -849,7 +849,7 @@ export function ReleaseWizard({
                 href={shopListingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 text-xs font-medium text-[#1C0357] underline"
+                className="shrink-0 text-xs font-medium text-primary underline"
               >
                 View listing
               </a>
@@ -877,7 +877,7 @@ export function ReleaseWizard({
                 size="lg"
                 onClick={() => send('now')}
                 disabled={busy !== false}
-                className="w-full bg-[#F538BC] hover:bg-[#F538BC]/90"
+                className="w-full bg-accent hover:bg-accent/90"
               >
                 {busy === 'now' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Zap className="mr-2 h-4 w-4" />}
                 {busy === 'now' ? 'Sending…' : 'Send now'}
@@ -893,7 +893,7 @@ export function ReleaseWizard({
                 variant="outline"
                 onClick={() => (bookedFor ? onClose() : send('schedule'))}
                 disabled={busy !== false || ytLive}
-                className="w-full border-[#1C0357] text-[#1C0357]"
+                className="w-full border-primary text-primary"
               >
                 {busy === 'schedule' ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -957,7 +957,7 @@ export function ReleaseWizard({
             <Check className="h-5 w-5 text-green-700" />
           </span>
           <div>
-            <p className="text-lg font-bold text-[#1C0357]">
+            <p className="text-lg font-bold text-primary">
               {sent?.song ?? 'Song'} is in the shop and{' '}
               {sent?.mode === 'now' ? 'going out now' : 'scheduled'}
             </p>
@@ -971,7 +971,7 @@ export function ReleaseWizard({
         {sent?.summary ? (
           <p className="rounded-xl bg-gray-50 p-3 text-xs text-gray-600">{sent.summary}</p>
         ) : null}
-        <Button size="lg" onClick={onClose} className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+        <Button size="lg" onClick={onClose} className="bg-primary hover:bg-primary/90">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to all songs
         </Button>
       </CardContent>
@@ -1043,7 +1043,7 @@ function TitleCardThumb({
   return (
     <div className="h-20 w-20 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
       {url ? (
-        <img src={url} alt="" className="h-full w-full object-cover" />
+        <img loading="lazy" decoding="async" src={url} alt="" className="h-full w-full object-cover" />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
           <Loader2 className="h-3.5 w-3.5 animate-spin text-gray-300" />
@@ -1112,7 +1112,7 @@ function CopyEditor({
               maxLength={LIMITS.ytDescription}
               onChange={(e) => onChange({ description: e.target.value })}
               rows={6}
-              className="w-full rounded-lg border border-gray-200 p-3 text-sm leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+              className="w-full rounded-lg border border-gray-200 p-3 text-sm leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
           </div>
         </>
@@ -1129,7 +1129,7 @@ function CopyEditor({
             onChange={(e) => onChange({ caption: e.target.value })}
             rows={5}
             placeholder="Write the caption that goes with the post…"
-            className="w-full rounded-lg border border-gray-200 p-3 text-sm leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+            className="w-full rounded-lg border border-gray-200 p-3 text-sm leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
       )}

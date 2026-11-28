@@ -56,7 +56,7 @@ export const ShareButton: React.FC<ShareButtonProps> = ({ url, title, descriptio
                 navigator.clipboard.writeText(url);
               }}
               className={cn(
-                "flex items-center justify-center w-10 h-10 rounded-full border border-[#1C0357]/20 bg-white hover:bg-[#1C0357]/5 transition-colors",
+                "flex items-center justify-center w-10 h-10 rounded-full border border-primary/20 bg-white hover:bg-primary/5 transition-colors",
                 share.color
               )}
               aria-label={`Copy link to ${title}`}
@@ -73,7 +73,7 @@ export const ShareButton: React.FC<ShareButtonProps> = ({ url, title, descriptio
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "flex items-center justify-center w-10 h-10 rounded-full border border-[#1C0357]/20 bg-white hover:bg-[#F538BC]/10 transition-colors",
+              "flex items-center justify-center w-10 h-10 rounded-full border border-primary/20 bg-white hover:bg-accent/10 transition-colors",
               share.color
             )}
             aria-label={`Share on ${share.label}`}

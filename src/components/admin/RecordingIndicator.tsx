@@ -43,7 +43,7 @@ const RecordingIndicator = () => {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
         </span>
-        <span className="text-sm font-bold text-[#1C0357]">Recording</span>
+        <span className="text-sm font-bold text-primary">Recording</span>
         <span className="ml-auto text-xs tabular-nums text-gray-500">{pct}%</span>
       </div>
       {label && <div className="mt-1 text-xs text-gray-600 truncate">{label}</div>}

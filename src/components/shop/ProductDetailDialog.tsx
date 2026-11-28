@@ -90,14 +90,14 @@ const PreviewPlayer: React.FC<{ url: string; title: string }> = ({ url, title })
         aria-label={`${isPlaying ? 'Pause' : 'Play'} preview of ${title}`}
         className={cn(
           "rounded-full h-10 w-10 flex-shrink-0 transition-all shadow-sm",
-          isPlaying ? "bg-[#F538BC] text-white" : "bg-white text-[#F538BC] hover:bg-[#F538BC] hover:text-white"
+          isPlaying ? "bg-accent text-white" : "bg-white text-accent hover:bg-accent hover:text-white"
         )}
       >
         {isPlaying ? <Pause className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current ml-0.5" />}
       </Button>
       <div className="overflow-hidden flex-1">
         <p className="text-[9px] font-bold uppercase tracking-wider text-gray-400">Preview Quality</p>
-        <p className="text-xs font-bold text-[#1C0357] truncate">{isPlaying ? 'Playing sample' : 'Short preview'}</p>
+        <p className="text-xs font-bold text-primary truncate">{isPlaying ? 'Playing sample' : 'Short preview'}</p>
       </div>
       <audio ref={audioRef} src={url} onEnded={handleEnded} preload="none" />
     </div>
@@ -184,18 +184,18 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="relative flex-shrink-0 h-48 md:h-64 overflow-hidden bg-[#1C0357]">
+        <div className="relative flex-shrink-0 h-48 md:h-64 overflow-hidden bg-primary">
           {selected.image_url ? (
             <>
               <img
-                src={selected.image_url}
+                loading="lazy" decoding="async" src={selected.image_url}
                 alt={selected.title}
                 className="w-full h-full object-cover opacity-60"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1C0357] via-[#1C0357]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
             </>
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#1C0357] to-[#F538BC]/20 relative">
+            <div className="w-full h-full bg-gradient-to-br from-primary to-accent/20 relative">
               <Music className="absolute -right-8 -bottom-6 h-48 w-48 text-white/5" />
               <Music className="absolute right-28 -top-4 h-32 w-32 text-white/5" />
             </div>
@@ -218,7 +218,7 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
             </h2>
             {selected.artist_name && (
               <p className="text-sm md:text-base text-white/90 mt-1 font-medium flex items-center gap-1.5">
-                <Theater className="h-4 w-4 text-[#F538BC]" />
+                <Theater className="h-4 w-4 text-accent" />
                 {selected.artist_name}
               </p>
             )}
@@ -289,8 +289,8 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
                           className={cn(
                             "px-3 h-8 rounded-full text-[11px] font-black uppercase border transition-colors",
                             active
-                              ? "bg-[#1C0357] text-white border-[#1C0357] shadow-sm"
-                              : "bg-white text-gray-600 border-gray-200 hover:border-[#1C0357]/40 hover:text-[#1C0357]"
+                              ? "bg-primary text-white border-primary shadow-sm"
+                              : "bg-white text-gray-600 border-gray-200 hover:border-primary/40 hover:text-primary"
                           )}
                         >
                           {variantLabel(v)}
@@ -323,20 +323,20 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div className="flex items-center gap-3 text-gray-600 bg-gray-50/50 p-3 rounded-lg border border-gray-100">
-                    <ShieldCheck className="h-4 w-4 text-[#F538BC] flex-shrink-0" />
+                    <ShieldCheck className="h-4 w-4 text-accent flex-shrink-0" />
                     <span className="text-xs font-bold">Stripe-Secure Payment</span>
                   </div>
                   <div className="flex items-center gap-3 text-gray-600 bg-gray-50/50 p-3 rounded-lg border border-gray-100">
-                    <Zap className="h-4 w-4 text-[#F538BC] flex-shrink-0" />
+                    <Zap className="h-4 w-4 text-accent flex-shrink-0" />
                     <span className="text-xs font-bold">Instant Download</span>
                   </div>
                   <div className="flex items-center gap-3 text-gray-600 bg-gray-50/50 p-3 rounded-lg border border-gray-100">
-                    <FileAudio className="h-4 w-4 text-[#F538BC] flex-shrink-0" />
+                    <FileAudio className="h-4 w-4 text-accent flex-shrink-0" />
                     <span className="text-xs font-bold">High-Fidelity Audio</span>
                   </div>
                   {offersSheetMusic && (
                     <div className="flex items-center gap-3 text-gray-600 bg-gray-50/50 p-3 rounded-lg border border-gray-100">
-                      <FileText className="h-4 w-4 text-[#F538BC] flex-shrink-0" />
+                      <FileText className="h-4 w-4 text-accent flex-shrink-0" />
                       <span className="text-xs font-bold">Custom sheet music available</span>
                     </div>
                   )}
@@ -346,33 +346,33 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
 
             <div className="md:col-span-4 space-y-4">
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-                <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1C0357] mb-4">Specifications</h3>
+                <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-4">Specifications</h3>
                 
                 <div className="space-y-4">
                   {selected.show_key_signature && selected.key_signature && (
                     <div className="flex items-center justify-between">
                       <span className="text-gray-500 text-xs flex items-center gap-2"><Key size={14} /> Key</span>
-                      <span className="font-bold text-[#1C0357] text-sm">{selected.key_signature}</span>
+                      <span className="font-bold text-primary text-sm">{selected.key_signature}</span>
                     </div>
                   )}
 
                   {selected.cut_description && (
                     <div className="flex items-center justify-between gap-4">
                       <span className="text-gray-500 text-xs flex items-center gap-2 flex-shrink-0"><Scissors size={14} /> Cut</span>
-                      <span className="font-bold text-[#1C0357] text-sm text-right">{selected.cut_description}</span>
+                      <span className="font-bold text-primary text-sm text-right">{selected.cut_description}</span>
                     </div>
                   )}
 
                   {selected.duration_seconds ? (
                     <div className="flex items-center justify-between">
                       <span className="text-gray-500 text-xs flex items-center gap-2"><Clock size={14} /> Duration</span>
-                      <span className="font-bold text-[#1C0357] text-sm">{formatDuration(selected.duration_seconds)}</span>
+                      <span className="font-bold text-primary text-sm">{formatDuration(selected.duration_seconds)}</span>
                     </div>
                   ) : null}
                   
                   <div className="flex items-center justify-between">
                     <span className="text-gray-500 text-xs flex items-center gap-2"><FileAudio size={14} /> Format</span>
-                    <span className="font-bold text-[#1C0357] text-sm">{typeInfo.label}</span>
+                    <span className="font-bold text-primary text-sm">{typeInfo.label}</span>
                   </div>
 
                   {selected.vocal_ranges && selected.vocal_ranges.length > 0 && (
@@ -420,9 +420,9 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
                     key={r.id}
                     type="button"
                     onClick={() => onOpenProduct(r)}
-                    className="group text-left rounded-xl border border-gray-100 bg-gray-50/50 p-3 transition-all hover:border-[#F538BC]/40 hover:bg-white hover:shadow-md"
+                    className="group text-left rounded-xl border border-gray-100 bg-gray-50/50 p-3 transition-all hover:border-accent/40 hover:bg-white hover:shadow-md"
                   >
-                    <p className="text-sm font-black text-[#1C0357] leading-snug line-clamp-2 group-hover:text-[#F538BC] transition-colors">
+                    <p className="text-sm font-black text-primary leading-snug line-clamp-2 group-hover:text-accent transition-colors">
                       {r.title}
                     </p>
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-1.5 truncate">
@@ -444,7 +444,7 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto">
               {offersSheetMusic && (
-                <label className="flex items-start gap-2.5 cursor-pointer rounded-xl border border-gray-100 bg-gray-50/60 px-3 py-2 hover:border-[#F538BC]/40">
+                <label className="flex items-start gap-2.5 cursor-pointer rounded-xl border border-gray-100 bg-gray-50/60 px-3 py-2 hover:border-accent/40">
                   <Checkbox
                     checked={wantsSheetMusic}
                     onCheckedChange={(v) => setWantsSheetMusic(v === true)}
@@ -452,7 +452,7 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
                     aria-label="Add custom sheet music"
                   />
                   <span className="text-xs leading-snug">
-                    <span className="font-black text-[#1C0357] block">+ Custom sheet music ${SHOP_SHEET_MUSIC_PRICE.toFixed(0)}</span>
+                    <span className="font-black text-primary block">+ Custom sheet music ${SHOP_SHEET_MUSIC_PRICE.toFixed(0)}</span>
                     <span className="text-gray-500">Clean engraved score of this cut</span>
                   </span>
                 </label>
@@ -461,7 +461,7 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
               <div className="flex items-center gap-3">
                 <div className="text-right">
                   <p className="text-[9px] font-bold uppercase tracking-wider text-gray-400">Total</p>
-                  <div className="text-2xl font-black text-[#1C0357] whitespace-nowrap">
+                  <div className="text-2xl font-black text-primary whitespace-nowrap">
                     ${displayPrice.toFixed(2)}
                     <span className="ml-1 text-[10px] font-bold text-gray-400">{selected.currency}</span>
                   </div>
@@ -474,14 +474,14 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
                       onViewCart();
                     }}
                     variant="outline"
-                    className="h-12 px-6 text-base font-black rounded-xl border-[#1C0357]/30 text-[#1C0357] flex-1 md:flex-none"
+                    className="h-12 px-6 text-base font-black rounded-xl border-primary/30 text-primary flex-1 md:flex-none"
                   >
                     <Check className="mr-2 h-5 w-5" /> In cart · View
                   </Button>
                 ) : (
                   <Button
                     onClick={() => onAddToCart(selected, includeSheetMusic)}
-                    className="h-12 px-6 text-base font-black bg-[#1C0357] hover:bg-[#1C0357]/90 rounded-xl shadow-lg shadow-[#1C0357]/10 flex-1 md:flex-none"
+                    className="h-12 px-6 text-base font-black bg-primary hover:bg-primary/90 rounded-xl shadow-lg shadow-primary/10 flex-1 md:flex-none"
                   >
                     <ShoppingCart className="mr-2 h-5 w-5" /> Add to Cart
                   </Button>

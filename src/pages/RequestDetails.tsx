@@ -406,10 +406,10 @@ const RequestDetails = () => {
       <div className="w-full">
         <div className="w-full">
           {/* Action Bar */}
-          <Card className="shadow-lg mb-6 border-2 border-[#F538BC]">
+          <Card className="shadow-lg mb-6 border-2 border-accent">
             <CardContent className="p-4 flex flex-wrap gap-3 justify-between items-center">
               <div className="flex flex-wrap gap-3">
-                <Button onClick={() => navigate(`/admin/request/${id}?mode=edit`)} className="bg-[#1C0357] hover:bg-[#1C0357]/90"><Edit className="mr-2 h-4 w-4" /> Edit Request</Button>
+                <Button onClick={() => navigate(`/admin/request/${id}?mode=edit`)} className="bg-primary hover:bg-primary/90"><Edit className="mr-2 h-4 w-4" /> Edit Request</Button>
                 <Link to={`/track/${id}`}><Button variant="outline"><Eye className="w-4 h-4 mr-2" /> Client View</Button></Link>
                 <Button onClick={() => navigate(`/admin/request/${id}?mode=email`)} variant="outline"><Mail className="mr-2 h-4 w-4" /> Email Client</Button>
                 <Button onClick={handleCopyRequestDetails} variant="outline"><Copy className="mr-2 h-4 w-4" /> Copy Details</Button>
@@ -428,8 +428,8 @@ const RequestDetails = () => {
 
           {/* Quick Status and Payment Update */}
           <Card className="shadow-lg mb-6">
-            <CardHeader className="bg-[#D1AAF2]/20">
-              <CardTitle className="text-2xl text-[#1C0357] flex items-center"><CreditCard className="mr-2 h-5 w-5" /> Quick Status Update</CardTitle>
+            <CardHeader className="bg-secondary/20">
+              <CardTitle className="text-2xl text-primary flex items-center"><CreditCard className="mr-2 h-5 w-5" /> Quick Status Update</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
@@ -467,23 +467,23 @@ const RequestDetails = () => {
           <Card 
             className={cn(
               "shadow-lg mb-6 border-2 transition-all duration-200 relative overflow-hidden",
-              isDragging ? "border-[#F538BC] bg-[#F538BC]/5" : "border-[#1C0357]/20"
+              isDragging ? "border-accent bg-accent/5" : "border-primary/20"
             )}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
           >
             {isDragging && (
-              <div className="absolute inset-0 bg-[#1C0357]/80 backdrop-blur-sm flex flex-col items-center justify-center text-white z-50 pointer-events-none">
-                <UploadCloud className="h-16 w-16 animate-bounce mb-4 text-[#F538BC]" />
+              <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm flex flex-col items-center justify-center text-white z-50 pointer-events-none">
+                <UploadCloud className="h-16 w-16 animate-bounce mb-4 text-accent" />
                 <p className="text-2xl font-black">Drop to Upload Track</p>
                 <p className="text-sm text-white/70 mt-1">Instantly upload and link this audio file</p>
               </div>
             )}
 
-            <CardHeader className="bg-[#1C0357]/5">
-              <CardTitle className="text-2xl text-[#1C0357] flex items-center">
-                <FileAudio className="mr-2 h-5 w-5 text-[#F538BC]" /> Completed Tracks & Uploads
+            <CardHeader className="bg-primary/5">
+              <CardTitle className="text-2xl text-primary flex items-center">
+                <FileAudio className="mr-2 h-5 w-5 text-accent" /> Completed Tracks & Uploads
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-6">
@@ -502,7 +502,7 @@ const RequestDetails = () => {
                             aria-label={playingTrackUrl === track.url ? `Pause ${track.caption || 'track'}` : `Play ${track.caption || 'track'}`}
                             className={cn(
                               "h-10 w-10 rounded-full flex-shrink-0",
-                              playingTrackUrl === track.url ? "bg-red-50 text-red-600" : "bg-purple-50 text-[#1C0357]"
+                              playingTrackUrl === track.url ? "bg-red-50 text-red-600" : "bg-purple-50 text-primary"
                             )}
                           >
                             {playingTrackUrl === track.url ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current ml-0.5" />}
@@ -525,7 +525,7 @@ const RequestDetails = () => {
                             </div>
                           ) : (
                             <div className="min-w-0">
-                              <p className="font-bold text-sm text-[#1C0357] truncate">{track.caption || `Track ${index + 1}`}</p>
+                              <p className="font-bold text-sm text-primary truncate">{track.caption || `Track ${index + 1}`}</p>
                               <p className="text-xs text-gray-400 truncate">{track.url}</p>
                             </div>
                           )}
@@ -556,8 +556,8 @@ const RequestDetails = () => {
 
               {/* Upload New Track Form */}
               <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 space-y-4">
-                <h3 className="font-bold text-sm text-[#1C0357] flex items-center gap-2">
-                  <UploadCloud className="h-4 w-4 text-[#F538BC]" /> Upload New Track
+                <h3 className="font-bold text-sm text-primary flex items-center gap-2">
+                  <UploadCloud className="h-4 w-4 text-accent" /> Upload New Track
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
@@ -586,7 +586,7 @@ const RequestDetails = () => {
                   <Button 
                     onClick={handleUploadTrack} 
                     disabled={!uploadFile || isUploading}
-                    className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                    className="bg-primary hover:bg-primary/90"
                   >
                     {isUploading ? (
                       <>
@@ -604,7 +604,7 @@ const RequestDetails = () => {
           </Card>
 
           {/* Pricing Breakdown */}
-          <Card className="shadow-lg mb-6 bg-[#1C0357] text-white">
+          <Card className="shadow-lg mb-6 bg-primary text-white">
             <CardHeader>
               <CardTitle className="text-xl flex items-center"><DollarSign className="mr-2 h-5 w-5" /> Pricing Breakdown</CardTitle>
             </CardHeader>
@@ -625,7 +625,7 @@ const RequestDetails = () => {
                 <Separator className="bg-white/20 my-4" />
                 <div className="flex justify-between items-center text-2xl font-black">
                   <span>Total</span>
-                  <span className="text-[#F538BC]">${costBreakdown.totalCost.toFixed(2)}</span>
+                  <span className="text-accent">${costBreakdown.totalCost.toFixed(2)}</span>
                 </div>
               </div>
             </CardContent>
@@ -633,13 +633,13 @@ const RequestDetails = () => {
 
           {/* Materials Card */}
           <Card className="shadow-lg mb-6">
-            <CardHeader className="bg-[#D1AAF2]/20">
-              <CardTitle className="text-2xl text-[#1C0357] flex items-center"><Files className="mr-2 h-5 w-5" /> Client Materials</CardTitle>
+            <CardHeader className="bg-secondary/20">
+              <CardTitle className="text-2xl text-primary flex items-center"><Files className="mr-2 h-5 w-5" /> Client Materials</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="font-semibold text-lg mb-4 text-[#1C0357] flex items-center"><FileText className="mr-2 h-5 w-5" /> Sheet Music</h3>
+                  <h3 className="font-semibold text-lg mb-4 text-primary flex items-center"><FileText className="mr-2 h-5 w-5" /> Sheet Music</h3>
                   <div className="space-y-2">
                     {request.sheet_music_urls && request.sheet_music_urls.length > 0 ? (
                       request.sheet_music_urls.map((file, i) => (
@@ -657,7 +657,7 @@ const RequestDetails = () => {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-4 text-[#1C0357] flex items-center"><Mic className="mr-2 h-5 w-5" /> Voice Memos</h3>
+                  <h3 className="font-semibold text-lg mb-4 text-primary flex items-center"><Mic className="mr-2 h-5 w-5" /> Voice Memos</h3>
                   <div className="space-y-2">
                     {request.voice_memo_urls && request.voice_memo_urls.length > 0 ? (
                       request.voice_memo_urls.map((file, i) => (
@@ -694,7 +694,7 @@ const RequestDetails = () => {
           {/* Internal Notes */}
           <Card className="shadow-lg mb-6 border-2 border-yellow-200 bg-yellow-50/30">
             <CardHeader>
-              <CardTitle className="text-xl flex items-center text-[#1C0357]"><StickyNote className="mr-2 h-5 w-5 text-yellow-600" /> Internal Notes</CardTitle>
+              <CardTitle className="text-xl flex items-center text-primary"><StickyNote className="mr-2 h-5 w-5 text-yellow-600" /> Internal Notes</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               <Textarea 
@@ -710,8 +710,8 @@ const RequestDetails = () => {
 
           {/* Request Information Card */}
           <Card className="shadow-lg mb-6">
-            <CardHeader className="bg-[#D1AAF2]/20">
-              <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+            <CardHeader className="bg-secondary/20">
+              <CardTitle className="text-2xl text-primary flex items-center">
                 <Music className="mr-2 h-5 w-5" /> Request Information
               </CardTitle>
             </CardHeader>
@@ -725,16 +725,16 @@ const RequestDetails = () => {
                   <div className="space-y-3 text-sm">
                     <div>
                       <p className="text-xs text-gray-500">Full Name</p>
-                      <p className="font-semibold text-[#1C0357]">{request.name || 'N/A'}</p>
+                      <p className="font-semibold text-primary">{request.name || 'N/A'}</p>
                     </div>
                     <div>
                       <p className="text-xs text-gray-500">Email Address</p>
-                      <p className="font-semibold text-[#1C0357]">{request.email}</p>
+                      <p className="font-semibold text-primary">{request.email}</p>
                     </div>
                     {request.phone && (
                       <div>
                         <p className="text-xs text-gray-500">Phone Number</p>
-                        <p className="font-semibold text-[#1C0357]">{request.phone}</p>
+                        <p className="font-semibold text-primary">{request.phone}</p>
                       </div>
                     )}
                     <div>
@@ -752,20 +752,20 @@ const RequestDetails = () => {
                   <div className="space-y-3 text-sm">
                     <div>
                       <p className="text-xs text-gray-500">Song Title</p>
-                      <p className="font-semibold text-[#1C0357]">{request.song_title}</p>
+                      <p className="font-semibold text-primary">{request.song_title}</p>
                     </div>
                     <div>
                       <p className="text-xs text-gray-500">Musical or Artist</p>
-                      <p className="font-semibold text-[#1C0357]">{request.musical_or_artist}</p>
+                      <p className="font-semibold text-primary">{request.musical_or_artist}</p>
                     </div>
                     <div>
                       <p className="text-xs text-gray-500">Key Signature</p>
-                      <p className="font-semibold text-[#1C0357]">{request.song_key || 'N/A'}</p>
+                      <p className="font-semibold text-primary">{request.song_key || 'N/A'}</p>
                     </div>
                     {request.different_key === 'Yes' && (
                       <div>
                         <p className="text-xs text-gray-500">Requested Transposition Key</p>
-                        <Badge className="bg-[#F538BC] text-white font-bold mt-0.5">
+                        <Badge className="bg-accent text-white font-bold mt-0.5">
                           {request.key_for_track || 'N/A'}
                         </Badge>
                       </div>
@@ -781,19 +781,19 @@ const RequestDetails = () => {
                   <div className="space-y-3 text-sm">
                     <div>
                       <p className="text-xs text-gray-500">Pricing Tier</p>
-                      <Badge className="capitalize bg-[#1C0357] mt-0.5">{request.track_type?.replace('-', ' ')}</Badge>
+                      <Badge className="capitalize bg-primary mt-0.5">{request.track_type?.replace('-', ' ')}</Badge>
                     </div>
                     <div>
                       <p className="text-xs text-gray-500">Track Purpose</p>
-                      <p className="font-semibold text-[#1C0357] capitalize">{request.track_purpose?.replace('-', ' ') || 'N/A'}</p>
+                      <p className="font-semibold text-primary capitalize">{request.track_purpose?.replace('-', ' ') || 'N/A'}</p>
                     </div>
                     <div>
                       <p className="text-xs text-gray-500">Category</p>
-                      <p className="font-semibold text-[#1C0357]">{request.category || 'N/A'}</p>
+                      <p className="font-semibold text-primary">{request.category || 'N/A'}</p>
                     </div>
                     <div>
                       <p className="text-xs text-gray-500">Delivery Date</p>
-                      <p className="font-semibold text-[#1C0357]">
+                      <p className="font-semibold text-primary">
                         {request.delivery_date ? format(new Date(request.delivery_date), 'MMMM dd, yyyy') : 'Not specified'}
                       </p>
                     </div>
@@ -833,7 +833,7 @@ const RequestDetails = () => {
           {/* System & Payment Metadata */}
           <Card className="shadow-lg mb-6 border border-gray-200">
             <CardHeader className="bg-gray-50">
-              <CardTitle className="text-lg text-[#1C0357] flex items-center">
+              <CardTitle className="text-lg text-primary flex items-center">
                 <Folder className="mr-2 h-5 w-5 text-gray-500" /> System & Payment Metadata
               </CardTitle>
             </CardHeader>
@@ -886,7 +886,7 @@ const RequestDetails = () => {
           
           <div className="flex justify-end gap-4">
             <Button onClick={() => navigate('/admin')} variant="outline">Back to Requests</Button>
-            <Button onClick={() => navigate(`/admin/request/${id}?mode=edit`)} className="bg-[#1C0357] hover:bg-[#1C0357]/90">Edit Request</Button>
+            <Button onClick={() => navigate(`/admin/request/${id}?mode=edit`)} className="bg-primary hover:bg-primary/90">Edit Request</Button>
           </div>
         </div>
       </div>

@@ -125,7 +125,7 @@ export function ShopListingDialog({
     <Dialog open={open} onOpenChange={(v) => !busy && onOpenChange(v)}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-[#1C0357]">
+          <DialogTitle className="flex items-center gap-2 text-primary">
             <ShoppingBag className="h-5 w-5" /> Review the shop listing
           </DialogTitle>
           <DialogDescription>
@@ -138,7 +138,7 @@ export function ShopListingDialog({
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Cover</p>
             <div className="overflow-hidden rounded-xl border border-gray-100 bg-gray-50">
               {cover ? (
-                <img src={cover} alt={`${title} cover`} className="block w-full" />
+                <img loading="lazy" decoding="async" src={cover} alt={`${title} cover`} className="block w-full" />
               ) : (
                 <div className="aspect-square w-full animate-pulse bg-gray-100" />
               )}
@@ -148,16 +148,16 @@ export function ShopListingDialog({
 
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="shop-title" className="text-sm font-medium text-[#1C0357]">Title</Label>
+              <Label htmlFor="shop-title" className="text-sm font-medium text-primary">Title</Label>
               <Input id="shop-title" value={title} onChange={(e) => setTitle(e.target.value)} />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="shop-artist" className="text-sm font-medium text-[#1C0357]">Show / artist</Label>
+                <Label htmlFor="shop-artist" className="text-sm font-medium text-primary">Show / artist</Label>
                 <Input id="shop-artist" value={artist} onChange={(e) => setArtist(e.target.value)} />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="shop-price" className="text-sm font-medium text-[#1C0357]">Price (AUD)</Label>
+                <Label htmlFor="shop-price" className="text-sm font-medium text-primary">Price (AUD)</Label>
                 <Input
                   id="shop-price"
                   type="number"
@@ -169,7 +169,7 @@ export function ShopListingDialog({
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="shop-desc" className="text-sm font-medium text-[#1C0357]">Description</Label>
+              <Label htmlFor="shop-desc" className="text-sm font-medium text-primary">Description</Label>
               <Textarea
                 id="shop-desc"
                 rows={5}
@@ -180,7 +180,7 @@ export function ShopListingDialog({
             </div>
             <div className="flex items-center justify-between rounded-xl border border-gray-100 p-3">
               <div className="space-y-0.5">
-                <p className="text-sm font-medium text-[#1C0357]">{live ? 'Go live now' : 'Save as a draft'}</p>
+                <p className="text-sm font-medium text-primary">{live ? 'Go live now' : 'Save as a draft'}</p>
                 <p className="text-xs text-gray-500">
                   {live
                     ? 'Shoppers can buy it as soon as it is added.'
@@ -196,7 +196,7 @@ export function ShopListingDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>
             Cancel
           </Button>
-          <Button onClick={submit} disabled={busy} className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+          <Button onClick={submit} disabled={busy} className="bg-primary hover:bg-primary/90">
             {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ShoppingBag className="mr-2 h-4 w-4" />}
             {live ? 'Add and make live' : 'Save as draft'}
           </Button>

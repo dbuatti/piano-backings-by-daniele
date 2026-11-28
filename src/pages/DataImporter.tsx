@@ -343,14 +343,14 @@ const DataImporter = () => {
     <>
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+          <CardTitle className="text-2xl text-primary flex items-center">
             <Upload className="mr-2 h-5 w-5" />
             Import Backing Requests
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <h3 className="font-bold text-[#1C0357] mb-2 flex items-center">
+            <h3 className="font-bold text-primary mb-2 flex items-center">
               <FileText className="mr-2 h-5 w-5" />
               How to Import Data
             </h3>
@@ -384,7 +384,7 @@ const DataImporter = () => {
             placeholder="Paste your comma-separated Google Sheet data here, including headers..."
             className={cn(
               "mt-2 font-mono text-sm",
-              rawData.trim() === '' ? "border-gray-300" : "border-[#1C0357]",
+              rawData.trim() === '' ? "border-gray-300" : "border-primary",
               isImporting && "opacity-70 cursor-not-allowed"
             )}
             disabled={isImporting}
@@ -393,7 +393,7 @@ const DataImporter = () => {
           <Button 
             onClick={handleImport}
             disabled={isImporting || !rawData.trim()}
-            className="mt-4 bg-[#1C0357] hover:bg-[#1C0357]/90 text-white h-12 px-6 w-full"
+            className="mt-4 bg-primary hover:bg-primary/90 text-white h-12 px-6 w-full"
           >
             {isImporting ? (
               <>
@@ -416,7 +416,7 @@ const DataImporter = () => {
 
           {importResults.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-2 text-[#1C0357] flex items-center">
+              <h3 className="text-xl font-semibold mb-2 text-primary flex items-center">
                 <CheckCircle className="mr-2 h-5 w-5 text-green-600" />
                 Successfully Imported ({importResults.length})
               </h3>
@@ -434,7 +434,7 @@ const DataImporter = () => {
 
           {importErrors.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-2 text-[#1C0357] flex items-center">
+              <h3 className="text-xl font-semibold mb-2 text-primary flex items-center">
                 <XCircle className="mr-2 h-5 w-5 text-red-600" />
                 Failed to Import ({importErrors.length})
               </h3>

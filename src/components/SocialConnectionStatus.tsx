@@ -131,7 +131,7 @@ const SocialConnectionStatus = () => {
                   type="button"
                   onClick={() => test(key, label)}
                   disabled={testing === key}
-                  className="ml-auto inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-[#1C0357] hover:bg-gray-50 disabled:opacity-50"
+                  className="ml-auto inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-primary hover:bg-gray-50 disabled:opacity-50"
                   title="Ask the platform if this account can post right now (posts nothing)."
                 >
                   {testing === key && <Loader2 className="h-3 w-3 animate-spin" />}

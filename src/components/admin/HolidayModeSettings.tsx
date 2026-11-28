@@ -99,13 +99,13 @@ const HolidayModeSettings: React.FC = () => {
     return (
       <Card className="shadow-lg bg-white rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+          <CardTitle className="text-2xl text-primary flex items-center">
             <Plane className="mr-2 h-5 w-5" />
             Holiday Mode Settings
           </CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-48">
-          <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
           <p className="ml-3 text-gray-600">Loading settings...</p>
         </CardContent>
       </Card>
@@ -116,7 +116,7 @@ const HolidayModeSettings: React.FC = () => {
     return (
       <Card className="shadow-lg bg-white rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+          <CardTitle className="text-2xl text-primary flex items-center">
             <Plane className="mr-2 h-5 w-5" />
             Holiday Mode Settings
           </CardTitle>
@@ -131,7 +131,7 @@ const HolidayModeSettings: React.FC = () => {
   return (
     <Card className="shadow-lg bg-white rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+        <CardTitle className="text-2xl text-primary flex items-center">
           <Plane className="mr-2 h-5 w-5" />
           Holiday Mode Settings
         </CardTitle>
@@ -147,7 +147,7 @@ const HolidayModeSettings: React.FC = () => {
         <div className="space-y-6">
           <div className="flex items-center justify-between p-4 border rounded-md bg-gray-50">
             <Label htmlFor="holiday-mode-switch" className="text-base font-medium flex items-center">
-              <Plane className="mr-2 h-5 w-5 text-[#1C0357]" />
+              <Plane className="mr-2 h-5 w-5 text-primary" />
               Activate Holiday Mode
             </Label>
             <Switch
@@ -160,7 +160,7 @@ const HolidayModeSettings: React.FC = () => {
 
           <div className="p-4 border rounded-md bg-gray-50">
             <Label htmlFor="return-date" className="text-base font-medium flex items-center mb-3">
-              <CalendarIcon className="mr-2 h-5 w-5 text-[#1C0357]" />
+              <CalendarIcon className="mr-2 h-5 w-5 text-primary" />
               Expected Return Date
             </Label>
             <Popover>

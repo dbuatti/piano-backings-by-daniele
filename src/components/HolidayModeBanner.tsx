@@ -51,9 +51,9 @@ const HolidayModeBanner: React.FC = () => {
   // Rendered inside the fixed Header and hung just below it, so it stays visible
   // without pushing page content (pages already pad for the header).
   return (
-    <div role="status" className="absolute top-full left-0 right-0 bg-[#1C0357] text-white shadow-md">
+    <div role="status" className="absolute top-full left-0 right-0 bg-primary text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-2 text-xs sm:text-sm">
-        <Plane className="h-4 w-4 flex-shrink-0 text-[#F538BC]" aria-hidden="true" />
+        <Plane className="h-4 w-4 flex-shrink-0 text-accent" aria-hidden="true" />
         <p className="flex-1 font-medium truncate sm:whitespace-normal">
           <span className="sm:hidden">
             {dateShort ? `Away until ${dateShort}. ` : 'Away for now. '}
@@ -67,7 +67,7 @@ const HolidayModeBanner: React.FC = () => {
             {!onShop && !onForm && (
               <>
                 {' '}
-                <Link to="/form-page" className="underline underline-offset-2 font-bold hover:text-[#F538BC]">
+                <Link to="/form-page" className="underline underline-offset-2 font-bold hover:text-accent">
                   Request a track
                 </Link>
               </>

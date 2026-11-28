@@ -75,13 +75,13 @@ export const EMAIL_SIGNATURE_HTML = `
         <p style="margin: 0;"><a href="https://www.facebook.com/PianoBackingsbyDaniele/" target="_blank" style="color: #007bff; text-decoration: none;">www.facebook.com/PianoBackingsbyDaniele/</a></p>
         <div style="margin-top: 15px;">
           <a href="https://www.facebook.com/PianoBackingsbyDaniele/" target="_blank" style="display: inline-block; margin-right: 8px;">
-            <img src="https://img.icons8.com/color/48/facebook-new.png" alt="Facebook" width="24" height="24" style="vertical-align: middle; border: 0;">
+            <img loading="lazy" decoding="async" src="https://img.icons8.com/color/48/facebook-new.png" alt="Facebook" width="24" height="24" style="vertical-align: middle; border: 0;">
           </a>
           <a href="https://www.youtube.com/@pianobackingsbydaniele" target="_blank" style="display: inline-block; margin-right: 8px;">
-            <img src="https://img.icons8.com/color/48/youtube-play.png" alt="YouTube" width="24" height="24" style="vertical-align: middle; border: 0;">
+            <img loading="lazy" decoding="async" src="https://img.icons8.com/color/48/youtube-play.png" alt="YouTube" width="24" height="24" style="vertical-align: middle; border: 0;">
           </a>
           <a href="https://www.instagram.com/pianobackingsbydaniele/" target="_blank" style="display: inline-block;">
-            <img src="https://img.icons8.com/color/48/instagram-new.png" alt="Instagram" width="24" height="24" style="vertical-align: middle; border: 0;">
+            <img loading="lazy" decoding="async" src="https://img.icons8.com/color/48/instagram-new.png" alt="Instagram" width="24" height="24" style="vertical-align: middle; border: 0;">
           </a>
         </div>
       </td>

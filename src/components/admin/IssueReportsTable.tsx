@@ -48,8 +48,8 @@ const IssueReportsTable: React.FC<IssueReportsTableProps> = ({
   return (
     <div className="border rounded-xl overflow-hidden bg-white">
       <Table>
-        <TableHeader className="bg-[#1C0357] text-white">
-          <TableRow className="hover:bg-[#1C0357]">
+        <TableHeader className="bg-primary text-white">
+          <TableRow className="hover:bg-primary">
             <TableHead className="text-white w-[120px]">Date</TableHead>
             <TableHead className="text-white">User Email</TableHead>
             <TableHead className="text-white">Description</TableHead>
@@ -62,7 +62,7 @@ const IssueReportsTable: React.FC<IssueReportsTableProps> = ({
           {isLoading ? (
             <TableRow>
               <TableCell colSpan={6} className="text-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin mx-auto text-[#1C0357]" />
+                <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
               </TableCell>
             </TableRow>
           ) : reports.length === 0 ? (
@@ -75,7 +75,7 @@ const IssueReportsTable: React.FC<IssueReportsTableProps> = ({
                 <TableCell className="text-xs font-medium">
                   {format(new Date(report.created_at), 'MMM dd, HH:mm')}
                 </TableCell>
-                <TableCell className="font-bold text-[#1C0357]">{report.email}</TableCell>
+                <TableCell className="font-bold text-primary">{report.email}</TableCell>
                 <TableCell className="max-w-[300px]">
                   <p className="text-sm line-clamp-2">{report.issue_description}</p>
                 </TableCell>

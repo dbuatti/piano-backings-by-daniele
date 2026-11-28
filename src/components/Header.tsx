@@ -22,6 +22,7 @@ import HolidayModeBanner from '@/components/HolidayModeBanner';
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const mobileMenuRef = React.useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -35,6 +36,21 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Lock body scroll + close on Escape when mobile menu is open
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [mobileMenuOpen]);
 
   const handleLogout = async () => {
     try {
@@ -62,7 +78,7 @@ const Header = () => {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
         isScrolled 
           ? "bg-white/80 backdrop-blur-lg shadow-md py-2" 
-          : "bg-[#F538BC] py-4"
+          : "bg-accent py-4"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,7 +87,7 @@ const Header = () => {
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center group">
               <img 
-                className={cn(
+                loading="eager" decoding="async" fetchPriority="high" className={cn(
                   "h-10 md:h-14 w-auto rounded-xl shadow-md transition-all duration-500",
                   isScrolled ? "scale-90" : "scale-100"
                 )} 
@@ -88,9 +104,9 @@ const Header = () => {
                 className={cn(
                   "px-6 py-2.5 rounded-full text-sm font-black transition-all duration-300 shadow-lg hover:-translate-y-0.5 active:translate-y-0",
                   isScrolled
-                    ? "bg-[#1C0357] text-white hover:bg-[#2D0B8C]"
-                    : "bg-white text-[#F538BC] hover:bg-gray-100",
-                  isActive('/form-page') && "ring-2 ring-white ring-offset-2 ring-offset-[#F538BC]"
+                    ? "bg-primary text-white hover:bg-primary/90"
+                    : "bg-white text-accent hover:bg-gray-100",
+                  isActive('/form-page') && "ring-2 ring-white ring-offset-2 ring-offset-accent"
                 )}
               >
                 <Music className="mr-2 h-4 w-4" />
@@ -103,8 +119,8 @@ const Header = () => {
                 variant="ghost" 
                 className={cn(
                   "px-4 rounded-full font-bold transition-colors",
-                  isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20",
-                  isActive('/shop') && (isScrolled ? "bg-[#1C0357]/10" : "bg-white/20")
+                  isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20",
+                  isActive('/shop') && (isScrolled ? "bg-primary/10" : "bg-white/20")
                 )}
               >
                 <ShoppingCart className="mr-2 h-4 w-4" />
@@ -117,8 +133,8 @@ const Header = () => {
                 variant="ghost" 
                 className={cn(
                   "px-4 rounded-full font-bold transition-colors",
-                  isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20",
-                  isActive('/about') && (isScrolled ? "bg-[#1C0357]/10" : "bg-white/20")
+                  isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20",
+                  isActive('/about') && (isScrolled ? "bg-primary/10" : "bg-white/20")
                 )}
               >
                 <HelpCircle className="mr-2 h-4 w-4" />
@@ -132,8 +148,8 @@ const Header = () => {
                   variant="ghost" 
                   className={cn(
                     "px-4 rounded-full font-bold transition-colors",
-                    isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20",
-                    isActive('/user-dashboard') && (isScrolled ? "bg-[#1C0357]/10" : "bg-white/20")
+                    isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20",
+                    isActive('/user-dashboard') && (isScrolled ? "bg-primary/10" : "bg-white/20")
                   )}
                 >
                   <User className="mr-2 h-4 w-4" />
@@ -149,8 +165,8 @@ const Header = () => {
                     variant="ghost" 
                     className={cn(
                       "px-4 rounded-full font-bold transition-colors",
-                      isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20",
-                      location.pathname.startsWith('/admin') && (isScrolled ? "bg-[#1C0357]/10" : "bg-white/20")
+                      isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20",
+                      location.pathname.startsWith('/admin') && (isScrolled ? "bg-primary/10" : "bg-white/20")
                     )}
                   >
                     <Shield className="mr-2 h-4 w-4" />
@@ -179,7 +195,7 @@ const Header = () => {
               </DropdownMenu>
             )}
             
-            <CartButton className={isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20"} />
+            <CartButton className={isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20"} />
 
             <div className="pl-2 border-l border-white/20 ml-2">
               {user ? (
@@ -189,7 +205,7 @@ const Header = () => {
                   size="icon"
                   className={cn(
                     "rounded-full transition-colors",
-                    isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20"
+                    isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20"
                   )}
                   title="Logout"
                   aria-label="Logout"
@@ -202,7 +218,7 @@ const Header = () => {
                     variant="ghost" 
                     className={cn(
                       "px-4 rounded-full font-bold transition-colors",
-                      isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20"
+                      isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20"
                     )}
                   >
                     <LogIn className="mr-2 h-4 w-4" />
@@ -215,16 +231,18 @@ const Header = () => {
 
           {/* Mobile menu button */}
           <div className="md:hidden flex items-center gap-1">
-            <CartButton className={isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20"} />
+            <CartButton className={isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20"} />
             <Button
               variant="ghost"
               size="icon"
               className={cn(
                 "rounded-full transition-colors",
-                isScrolled ? "text-[#1C0357] hover:bg-[#1C0357]/5" : "text-white hover:bg-white/20"
+                isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20"
               )}
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
             >
               <Menu className="h-6 w-6" />
             </Button>
@@ -235,21 +253,29 @@ const Header = () => {
       {/* Mobile Navigation Overlay */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-[100]">
-          <div 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300" 
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
             onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
           />
-          
-          <div className="fixed inset-y-0 right-0 w-full max-w-xs transform transition-transform duration-300 ease-in-out">
-            <div className="h-full flex flex-col bg-[#1C0357] text-white shadow-2xl">
+
+          <div
+            id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="fixed inset-y-0 right-0 w-full max-w-xs transform transition-transform duration-300 ease-in-out"
+          >
+            <div className="h-full flex flex-col bg-primary text-white shadow-2xl">
               <div className="px-6 py-8 flex items-center justify-between border-b border-white/10">
-                <img className="h-10 w-auto rounded-xl" src="/pasted-image-2025-09-19T05-15-20-729Z.png" alt="Piano Backings by Daniele" />
+                <img loading="lazy" decoding="async" className="h-10 w-auto rounded-xl" src="/pasted-image-2025-09-19T05-15-20-729Z.png" alt="Piano Backings by Daniele" />
                 <Button
                   variant="ghost"
                   size="icon"
                   className="text-white hover:bg-white/10 rounded-full"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close menu"
+                  autoFocus
                 >
                   <X className="h-6 w-6" />
                 </Button>
@@ -260,8 +286,8 @@ const Header = () => {
                   <Link
                     to="/form-page"
                     className={cn(
-                      "flex items-center gap-4 p-4 rounded-2xl bg-[#F538BC] text-white font-black text-lg shadow-xl active:scale-95 transition-all",
-                      isActive('/form-page') && "ring-2 ring-white ring-offset-2 ring-offset-[#1C0357]"
+                      "flex items-center gap-4 p-4 rounded-2xl bg-accent text-white font-black text-lg shadow-xl active:scale-95 transition-all",
+                      isActive('/form-page') && "ring-2 ring-white ring-offset-2 ring-offset-primary"
                     )}
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -326,7 +352,7 @@ const Header = () => {
                   </Button>
                 ) : (
                   <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full justify-center py-6 rounded-2xl bg-white text-[#1C0357] hover:bg-gray-100 font-bold">
+                    <Button className="w-full justify-center py-6 rounded-2xl bg-white text-primary hover:bg-gray-100 font-bold">
                       <LogIn className="mr-2 h-5 w-5" /> Login
                     </Button>
                   </Link>

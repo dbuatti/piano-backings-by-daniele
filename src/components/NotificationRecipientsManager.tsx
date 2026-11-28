@@ -121,7 +121,7 @@ const NotificationRecipientsManager: React.FC = () => {
   return (
     <Card className="shadow-lg bg-white">
       <CardHeader>
-        <CardTitle className="text-xl text-[#1C0357] flex items-center">
+        <CardTitle className="text-xl text-primary flex items-center">
           <Mail className="mr-2 h-5 w-5" />
           Notification Recipients
         </CardTitle>
@@ -166,10 +166,10 @@ const NotificationRecipientsManager: React.FC = () => {
             </div>
           </div>
 
-          <h3 className="font-semibold text-md text-[#1C0357] mt-6">Current Recipients:</h3>
+          <h3 className="font-semibold text-md text-primary mt-6">Current Recipients:</h3>
           {loading ? (
             <div className="flex items-center justify-center h-24">
-              <Loader2 className="h-6 w-6 animate-spin text-[#1C0357]" />
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
               <p className="ml-2 text-gray-600">Loading recipients...</p>
             </div>
           ) : recipients.length === 0 ? (

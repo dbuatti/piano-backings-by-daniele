@@ -61,8 +61,8 @@ class AppErrorBoundary extends React.Component<Props, State> {
         className="min-h-[70vh] flex items-center justify-center px-4 pt-24 pb-12 bg-[#FDFCF7]"
       >
         <div className="text-center max-w-md">
-          <AlertTriangle className="mx-auto h-12 w-12 text-[#F538BC] mb-4" aria-hidden="true" />
-          <h1 className="text-2xl font-black text-[#1C0357] mb-3">Something went wrong</h1>
+          <AlertTriangle className="mx-auto h-12 w-12 text-accent mb-4" aria-hidden="true" />
+          <h1 className="text-2xl font-black text-primary mb-3">Something went wrong</h1>
           <p className="text-gray-600 mb-8">
             This page hit an unexpected error. Reloading usually fixes it. If it keeps
             happening, please use the "Report an Issue" button so Daniele can take a look.
@@ -70,7 +70,7 @@ class AppErrorBoundary extends React.Component<Props, State> {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
               onClick={() => window.location.reload()}
-              className="bg-[#1C0357] hover:bg-[#2D0B8C] text-white font-bold rounded-full"
+              className="bg-primary hover:bg-primary/90 text-white font-bold rounded-full"
             >
               <RefreshCw className="mr-2 h-4 w-4" />
               Reload page

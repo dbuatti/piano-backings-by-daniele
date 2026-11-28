@@ -244,7 +244,7 @@ const EditRequest: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="h-12 w-12 animate-spin text-[#1C0357]" />
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
         <p className="ml-4 text-lg text-gray-600">Loading request for editing...</p>
       </div>
     );
@@ -271,8 +271,8 @@ const EditRequest: React.FC = () => {
     <div className="w-full">
       <div className="w-full">
         <Card className="shadow-lg mb-6">
-          <CardHeader className="bg-[#D1AAF2]/20">
-            <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+          <CardHeader className="bg-secondary/20">
+            <CardTitle className="text-2xl text-primary flex items-center">
               <Music className="mr-2 h-5 w-5" />
               Request Form
             </CardTitle>
@@ -280,8 +280,8 @@ const EditRequest: React.FC = () => {
           <CardContent className="p-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
-                <h2 className="text-base font-semibold mb-3 text-[#1C0357] flex items-center">
-                  <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">1</span>
+                <h2 className="text-base font-semibold mb-3 text-primary flex items-center">
+                  <span className="bg-secondary text-primary rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">1</span>
                   Basic Information
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -318,8 +318,8 @@ const EditRequest: React.FC = () => {
               </div>
 
               <div className="border-b border-gray-200 pb-4">
-                <h2 className="text-base font-semibold mb-3 text-[#1C0357] flex items-center">
-                  <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">2</span>
+                <h2 className="text-base font-semibold mb-3 text-primary flex items-center">
+                  <span className="bg-secondary text-primary rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">2</span>
                   Pricing Tier
                 </h2>
                 <Select onValueChange={(value) => handleSelectChange('track_type', value)} value={request.track_type || ''}>
@@ -336,8 +336,8 @@ const EditRequest: React.FC = () => {
               </div>
 
               <div className="border-b border-gray-200 pb-4">
-                <h2 className="text-base font-semibold mb-3 text-[#1C0357] flex items-center">
-                  <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">3</span>
+                <h2 className="text-base font-semibold mb-3 text-primary flex items-center">
+                  <span className="bg-secondary text-primary rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">3</span>
                   Musical Details
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -386,8 +386,8 @@ const EditRequest: React.FC = () => {
               </div>
 
               <div className="border-b border-gray-200 pb-4">
-                <h2 className="text-base font-semibold mb-3 text-[#1C0357] flex items-center">
-                  <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">4</span>
+                <h2 className="text-base font-semibold mb-3 text-primary flex items-center">
+                  <span className="bg-secondary text-primary rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">4</span>
                   Materials
                 </h2>
                 <div className="space-y-4">
@@ -459,8 +459,8 @@ const EditRequest: React.FC = () => {
               </div>
 
               <div className="border-b border-gray-200 pb-4">
-                <h2 className="text-base font-semibold mb-3 text-[#1C0357] flex items-center">
-                  <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">5</span>
+                <h2 className="text-base font-semibold mb-3 text-primary flex items-center">
+                  <span className="bg-secondary text-primary rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">5</span>
                   Timeline & Add-ons
                 </h2>
                 <div className="space-y-4">
@@ -491,8 +491,8 @@ const EditRequest: React.FC = () => {
               </div>
 
               <div className="pb-4">
-                <h2 className="text-base font-semibold mb-3 text-[#1C0357] flex items-center">
-                  <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">6</span>
+                <h2 className="text-base font-semibold mb-3 text-primary flex items-center">
+                  <span className="bg-secondary text-primary rounded-full w-6 h-6 flex items-center justify-center mr-2 text-xs">6</span>
                   Status, Payment & Notes
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -566,7 +566,7 @@ const EditRequest: React.FC = () => {
                 <Button type="button" variant="outline" onClick={() => navigate(`/admin/request/${id}`)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isUpdating} className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+                <Button type="submit" disabled={isUpdating} className="bg-primary hover:bg-primary/90">
                   {isUpdating ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />

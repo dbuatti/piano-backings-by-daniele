@@ -678,7 +678,7 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
   return (
     <Card className="bg-white border-none shadow-sm rounded-2xl">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg font-bold text-[#1C0357] flex items-center gap-2">
+        <CardTitle className="text-lg font-bold text-primary flex items-center gap-2">
           <Music className="h-5 w-5" />
           Repurpose a request
         </CardTitle>
@@ -689,8 +689,8 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
       <CardContent>
 
         <div className="mb-6 border-b pb-6">
-          <h3 className="font-semibold text-md text-[#1C0357] mb-2 flex items-center">
-            <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">1</span>
+          <h3 className="font-semibold text-md text-primary mb-2 flex items-center">
+            <span className="bg-secondary text-primary rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">1</span>
             Select Completed Request(s)
           </h3>
           
@@ -718,7 +718,7 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
 
           {isLoadingRequests || isLoadingShopProducts ? (
             <div className="flex items-center justify-center h-24">
-              <Loader2 className="h-6 w-6 animate-spin text-[#1C0357]" />
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
               <p className="ml-2 text-gray-600">Loading requests...</p>
             </div>
           ) : filteredRequests.length === 0 ? (
@@ -735,7 +735,7 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
                       key={req.id}
                       className={cn(
                         "flex items-center justify-between p-3 border rounded-md transition-colors cursor-pointer",
-                        isSelected ? 'bg-[#D1AAF2]/20 border-[#1C0357]' : 'bg-gray-50 hover:bg-gray-100'
+                        isSelected ? 'bg-secondary/20 border-primary' : 'bg-gray-50 hover:bg-gray-100'
                       )}
                       onClick={() => handleToggleRequestSelection(req.id)}
                     >
@@ -788,7 +788,7 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
               <Button 
                 onClick={preFillForm}
                 disabled={selectedRequestIds.length === 0 || isFormPreFilled}
-                className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                className="bg-primary hover:bg-primary/90"
               >
                 <PlusCircle className="mr-2 h-4 w-4" />
                 {selectedRequestIds.length > 1 ? 'Create Bundle' : 'Define Product'}
@@ -801,8 +801,8 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
       {isFormPreFilled ? (
         <CardContent>
           <div>
-            <h3 className="font-semibold text-md text-[#1C0357] mb-2 flex items-center">
-              <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">2</span>
+            <h3 className="font-semibold text-md text-primary mb-2 flex items-center">
+              <span className="bg-secondary text-primary rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">2</span>
               Define Product Details
             </h3>
             <div className="space-y-4">
@@ -1122,7 +1122,7 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
                 {productForm.image_url && (
                   <div className="mt-2">
                     <Label className="text-xs text-gray-500">Image Preview:</Label>
-                    <img src={productForm.image_url} alt="Product Preview" className="mt-1 h-24 w-auto object-cover rounded-md border" />
+                    <img loading="lazy" decoding="async" src={productForm.image_url} alt="Product Preview" className="mt-1 h-24 w-auto object-cover rounded-md border" />
                   </div>
                 )}
                 {formErrors.image_url && <p className="text-red-500 text-xs mt-1">{formErrors.image_url}</p>}
@@ -1141,7 +1141,7 @@ const RepurposeTrackToShop: React.FC<{ onCreated?: () => void }> = ({ onCreated 
               <Button
                 onClick={handleCreateProduct}
                 disabled={createProductMutation.isPending}
-                className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                className="bg-primary hover:bg-primary/90"
               >
                 {createProductMutation.isPending ? (
                   <>

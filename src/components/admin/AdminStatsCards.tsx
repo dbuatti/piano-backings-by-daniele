@@ -50,7 +50,7 @@ const StatCard: React.FC<{
     'shadow-lg border-l-4 bg-white rounded-2xl',
     border,
     onClick && 'transition hover:shadow-xl hover:-translate-y-0.5',
-    active && 'ring-2 ring-offset-1 ring-[#1C0357]/30'
+    active && 'ring-2 ring-offset-1 ring-primary/30'
   );
 
   if (!onClick) return <Card className={cardClass}>{body}</Card>;
@@ -88,9 +88,9 @@ const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
         label="Total Requests"
         value={totalRequests}
         icon={FileAudio}
-        border="border-[#1C0357]"
-        valueClass="text-[#1C0357]"
-        iconClass="bg-[#1C0357]/5 text-[#1C0357]"
+        border="border-primary"
+        valueClass="text-primary"
+        iconClass="bg-primary/5 text-primary"
         onClick={onFilterStatus ? () => onFilterStatus('all') : undefined}
         active={!!onFilterStatus && (!activeStatus || activeStatus === 'all')}
         title={onFilterStatus ? 'Show every request' : undefined}

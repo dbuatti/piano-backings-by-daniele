@@ -111,10 +111,10 @@ const SheetMusicDeliveryCard: React.FC<Props> = ({ orders, onDelivered }) => {
 
   return (
     <>
-      <Card className="border-2 border-[#F538BC]/30 shadow-sm rounded-2xl">
+      <Card className="border-2 border-accent/30 shadow-sm rounded-2xl">
         <CardHeader className="pb-3">
-          <CardTitle className="text-lg font-black text-[#1C0357] flex items-center gap-2">
-            <FileText className="h-5 w-5 text-[#F538BC]" /> Sheet music to deliver ({orders.length})
+          <CardTitle className="text-lg font-black text-primary flex items-center gap-2">
+            <FileText className="h-5 w-5 text-accent" /> Sheet music to deliver ({orders.length})
           </CardTitle>
           <CardDescription>Customers who added custom sheet music to a shop purchase.</CardDescription>
         </CardHeader>
@@ -122,12 +122,12 @@ const SheetMusicDeliveryCard: React.FC<Props> = ({ orders, onDelivered }) => {
           {orders.map(order => (
             <div key={order.id} className="flex items-center justify-between gap-4 rounded-xl bg-gray-50 px-4 py-3">
               <div className="min-w-0">
-                <p className="font-bold text-sm text-[#1C0357] truncate">{order.products?.title || 'Shop product'}</p>
+                <p className="font-bold text-sm text-primary truncate">{order.products?.title || 'Shop product'}</p>
                 <p className="text-xs text-gray-500 truncate">
                   {order.customer_email} · {format(new Date(order.created_at), 'd MMM yyyy')}
                 </p>
               </div>
-              <Button size="sm" onClick={() => open(order)} className="bg-[#1C0357] hover:bg-[#2D0B8C] font-bold rounded-lg">
+              <Button size="sm" onClick={() => open(order)} className="bg-primary hover:bg-primary/90 font-bold rounded-lg">
                 <Send className="mr-1.5 h-3.5 w-3.5" /> Deliver
               </Button>
             </div>
@@ -161,7 +161,7 @@ const SheetMusicDeliveryCard: React.FC<Props> = ({ orders, onDelivered }) => {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setActive(null)} disabled={isSaving}>Cancel</Button>
-            <Button onClick={deliver} disabled={isSaving || (!file && !link.trim())} className="bg-[#1C0357] hover:bg-[#2D0B8C]">
+            <Button onClick={deliver} disabled={isSaving || (!file && !link.trim())} className="bg-primary hover:bg-primary/90">
               {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Deliver & email customer'}
             </Button>
           </DialogFooter>

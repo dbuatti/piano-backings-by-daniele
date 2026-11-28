@@ -74,7 +74,7 @@ const RequestsCalendar: React.FC<RequestsCalendarProps> = ({
             className={`w-2 h-2 rounded-full ${
               request.status === 'completed' ? 'bg-green-500' :
               request.status === 'in-progress' ? 'bg-yellow-500' :
-              request.status === 'cancelled' ? 'bg-red-500' : 'bg-[#1C0357]'
+              request.status === 'cancelled' ? 'bg-red-500' : 'bg-primary'
             }`}
           />
         ))}
@@ -94,13 +94,13 @@ const RequestsCalendar: React.FC<RequestsCalendarProps> = ({
     
     if (requestsForDate.length === 0) return '';
     
-    return 'bg-[#D1AAF2]/30 hover:bg-[#D1AAF2]/50';
+    return 'bg-secondary/30 hover:bg-secondary/50';
   };
 
   return (
     <Card className="shadow-lg mb-6 bg-white rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-2xl text-[#1C0357] flex items-center justify-between">
+        <CardTitle className="text-2xl text-primary flex items-center justify-between">
           <span className="flex items-center">
             <Calendar className="mr-2 h-5 w-5" />
             Delivery Calendar
@@ -131,7 +131,7 @@ const RequestsCalendar: React.FC<RequestsCalendarProps> = ({
           <div className="lg:w-1/3">
             <Card className="bg-white rounded-2xl">
               <CardHeader>
-                <CardTitle className="text-lg text-[#1C0357]">
+                <CardTitle className="text-lg text-primary">
                   {selectedDate 
                     ? `Requests for ${format(selectedDate, 'MMMM d, yyyy')}` 
                     : 'Select a date to view requests'}
@@ -147,7 +147,7 @@ const RequestsCalendar: React.FC<RequestsCalendarProps> = ({
                         return (
                           <div 
                             key={request.id} 
-                            className="border rounded-lg p-4 hover:bg-[#D1AAF2]/20 transition-colors"
+                            className="border rounded-lg p-4 hover:bg-secondary/20 transition-colors"
                           >
                             <div className="flex justify-between items-start">
                               <div>

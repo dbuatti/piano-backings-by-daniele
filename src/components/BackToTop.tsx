@@ -41,7 +41,7 @@ const BackToTop = () => {
           <Button
             onClick={scrollToTop}
             size="icon"
-            className="h-12 w-12 rounded-full bg-[#1C0357] hover:bg-[#F538BC] text-white shadow-2xl transition-colors duration-300"
+            className="h-12 w-12 rounded-full bg-primary hover:bg-accent text-white shadow-2xl transition-colors duration-300"
             aria-label="Back to top"
           >
             <ArrowUp size={24} />

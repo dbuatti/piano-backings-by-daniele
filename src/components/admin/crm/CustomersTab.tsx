@@ -45,9 +45,9 @@ const Stat: React.FC<{ icon: React.ElementType; label: string; value: React.Reac
   <Card className="rounded-2xl">
     <CardContent className="p-4">
       <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-gray-400">
-        <Icon className="h-3.5 w-3.5 text-[#F538BC]" /> {label}
+        <Icon className="h-3.5 w-3.5 text-accent" /> {label}
       </p>
-      <p className="mt-1 text-2xl font-black text-[#1C0357]">{value}</p>
+      <p className="mt-1 text-2xl font-black text-primary">{value}</p>
       {hint && <p className="text-xs text-gray-500">{hint}</p>}
     </CardContent>
   </Card>
@@ -135,7 +135,7 @@ const CustomersTab: React.FC = () => {
             onClick={() => setFilter(f.id)}
             className={cn(
               'h-8 px-3 rounded-full text-xs font-bold border transition-colors',
-              filter === f.id ? 'bg-[#1C0357] text-white border-[#1C0357]' : 'bg-white text-[#1C0357] border-gray-200 hover:bg-gray-50',
+              filter === f.id ? 'bg-primary text-white border-primary' : 'bg-white text-primary border-gray-200 hover:bg-gray-50',
             )}
           >
             {f.label}
@@ -150,7 +150,7 @@ const CustomersTab: React.FC = () => {
             onClick={() => setTag(tag === t ? null : t)}
             className={cn(
               'h-8 px-3 rounded-full text-xs font-bold border transition-colors',
-              tag === t ? 'bg-[#F538BC] text-white border-[#F538BC]' : 'bg-white text-[#F538BC] border-[#F538BC]/30 hover:bg-[#F538BC]/5',
+              tag === t ? 'bg-accent text-white border-accent' : 'bg-white text-accent border-accent/30 hover:bg-accent/5',
             )}
           >
             #{t}
@@ -168,7 +168,7 @@ const CustomersTab: React.FC = () => {
               <tr>
                 {COLUMNS.map((col) => (
                   <th key={col.key} className={cn('px-4 py-3 text-left', col.className)}>
-                    <button type="button" onClick={() => toggleSort(col.key)} className="inline-flex items-center gap-1 hover:text-[#1C0357]">
+                    <button type="button" onClick={() => toggleSort(col.key)} className="inline-flex items-center gap-1 hover:text-primary">
                       {col.label}
                       {sort.key === col.key ? (sort.dir === 'asc' ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />) : <ArrowUpDown className="h-3 w-3 opacity-40" />}
                     </button>
@@ -184,11 +184,11 @@ const CustomersTab: React.FC = () => {
                 return (
                   <tr key={c.email} onClick={() => setOpenEmail(c.email)} className="cursor-pointer hover:bg-[#FDFCF7] align-top">
                     <td className="px-4 py-3 min-w-[200px]">
-                      <p className="font-bold text-[#1C0357]">{c.name || c.email}</p>
+                      <p className="font-bold text-primary">{c.name || c.email}</p>
                       {c.name && <p className="text-xs text-gray-500">{c.email}</p>}
                       {c.tags.length > 0 && (
                         <div className="mt-1 flex flex-wrap gap-1">
-                          {c.tags.map((t) => <Badge key={t} variant="secondary" className="bg-[#F538BC]/10 text-[#F538BC] text-[10px]">#{t}</Badge>)}
+                          {c.tags.map((t) => <Badge key={t} variant="secondary" className="bg-accent/10 text-accent text-[10px]">#{t}</Badge>)}
                         </div>
                       )}
                     </td>
@@ -202,7 +202,7 @@ const CustomersTab: React.FC = () => {
                     </td>
                     <td className="px-4 py-3 min-w-[170px]">
                       {due.map((r) => (
-                        <Badge key={r} className="mr-1 mb-1 bg-[#F538BC] text-white text-[10px]">{DUE_LABELS[r]}</Badge>
+                        <Badge key={r} className="mr-1 mb-1 bg-accent text-white text-[10px]">{DUE_LABELS[r]}</Badge>
                       ))}
                       <p className="text-[11px] text-gray-500">
                         {c.review_left ? 'Review left ✓' : c.review_requested_at ? `Review asked ${d(c.review_requested_at)}` : 'Review not asked'}

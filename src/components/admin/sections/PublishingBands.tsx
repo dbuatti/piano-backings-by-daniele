@@ -98,13 +98,13 @@ export function TrackPipelineRow({
           type="button"
           onClick={() => onOpen(group)}
           title="Open the song page — everything about this song in one place"
-          className="flex min-w-[150px] flex-1 items-center gap-1.5 truncate text-left text-sm font-medium text-[#1C0357] hover:text-[#F538BC] hover:underline"
+          className="flex min-w-[150px] flex-1 items-center gap-1.5 truncate text-left text-sm font-medium text-primary hover:text-accent hover:underline"
         >
           <Library className="h-3.5 w-3.5 shrink-0 text-gray-300" />
           <span className="truncate">{group.label}</span>
         </button>
       ) : (
-        <span className="min-w-[150px] flex-1 truncate text-sm font-medium text-[#1C0357]">
+        <span className="min-w-[150px] flex-1 truncate text-sm font-medium text-primary">
           {group.label}
         </span>
       )}
@@ -166,7 +166,7 @@ export function Disclosure({
         <ChevronRight
           className={cn('h-4 w-4 shrink-0 text-gray-400 transition-transform', open && 'rotate-90')}
         />
-        <span className="text-sm font-semibold text-[#1C0357]">{title}</span>
+        <span className="text-sm font-semibold text-primary">{title}</span>
         {hint ? <span className="ml-auto truncate pl-3 text-xs text-gray-400">{hint}</span> : null}
       </button>
       {open && <div className="border-t border-gray-100 p-4">{children}</div>}

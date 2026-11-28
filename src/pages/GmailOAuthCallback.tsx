@@ -125,27 +125,27 @@ const GmailOAuthCallback = () => {
   }, [searchParams, navigate, toast, isAdmin, isAuthLoading, user]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#D1AAF2] to-[#F1E14F]/30">
+    <div className="min-h-screen bg-gradient-to-b from-secondary to-[#F1E14F]/30">
       <Seo title="Connecting account | Piano Backings by Daniele" description="Finishing the Google connection." noindex />
       <Header />
       
       <div className="max-w-2xl mx-auto py-12 px-4 sm:px-6">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-[#1C0357]">
+          <h1 className="text-3xl font-bold text-primary">
             {isYouTubeFlow ? 'Connect YouTube Channel' : 'Gmail OAuth Callback'}
           </h1>
-          <p className="text-lg text-[#1C0357]/90">
+          <p className="text-lg text-primary/90">
             {isYouTubeFlow ? 'Completing YouTube authorization' : 'Completing Gmail authorization'}
           </p>
         </div>
         
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle className="text-2xl text-[#1C0357]">Processing Authorization</CardTitle>
+            <CardTitle className="text-2xl text-primary">Processing Authorization</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1C0357] mb-4"></div>
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mb-4"></div>
               <p className="text-lg">{status}</p>
             </div>
             
@@ -161,7 +161,7 @@ const GmailOAuthCallback = () => {
           <Button 
             onClick={() => navigate('/admin')}
             variant="outline"
-            className="border-[#1C0357] text-[#1C0357] hover:bg-[#1C0357]/10"
+            className="border-primary text-primary hover:bg-primary/10"
           >
             Return to Admin Dashboard
           </Button>

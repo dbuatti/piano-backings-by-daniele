@@ -74,7 +74,7 @@ const AccountPromptCard: React.FC<AccountPromptCardProps> = ({ onDismiss, isHoli
   }
 
   return (
-    <Card className="shadow-lg mb-6 bg-[#1C0357] text-white border-[#1C0357] relative">
+    <Card className="shadow-lg mb-6 bg-primary text-white border-primary relative">
       {onDismiss && (
         <Button 
           variant="ghost" 
@@ -113,17 +113,17 @@ const AccountPromptCard: React.FC<AccountPromptCardProps> = ({ onDismiss, isHoli
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="flex flex-col items-center">
-            <Eye className="h-10 w-10 mb-3 text-[#F538BC]" />
+            <Eye className="h-10 w-10 mb-3 text-accent" />
             <h4 className="text-lg font-semibold mb-1">View Status</h4>
             <p className="text-sm opacity-80">Always know if your request went through and its progress.</p>
           </div>
           <div className="flex flex-col items-center">
-            <Lock className="h-10 w-10 mb-3 text-[#F538BC]" />
+            <Lock className="h-10 w-10 mb-3 text-accent" />
             <h4 className="text-lg font-semibold mb-1">Manage Orders</h4>
             <p className="text-sm opacity-80">View and download all past and current orders in your "My Tracks."</p>
           </div>
           <div className="flex flex-col items-center">
-            <UserPlus className="h-10 w-10 mb-3 text-[#F538BC]" />
+            <UserPlus className="h-10 w-10 mb-3 text-accent" />
             <h4 className="text-lg font-semibold mb-1">Pre-fill Forms</h4>
             <p className="text-sm opacity-80">Save your name and email for future quick requests.</p>
           </div>
@@ -131,7 +131,7 @@ const AccountPromptCard: React.FC<AccountPromptCardProps> = ({ onDismiss, isHoli
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           {/* Changed button text */}
           <Link to="/login">
-            <Button size="lg" className="bg-white text-[#1C0357] hover:bg-gray-200 text-base px-6 py-3">
+            <Button size="lg" className="bg-white text-primary hover:bg-gray-200 text-base px-6 py-3">
               Sign In with Email
             </Button>
           </Link>

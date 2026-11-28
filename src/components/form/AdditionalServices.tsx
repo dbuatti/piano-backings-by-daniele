@@ -30,7 +30,7 @@ const AdditionalServices: React.FC<AdditionalServicesProps> = ({
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-[#1C0357] flex items-center gap-2">
+        <h2 className="text-xl font-bold text-primary flex items-center gap-2">
           <Zap size={20} /> Additional Services
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -42,7 +42,7 @@ const AdditionalServices: React.FC<AdditionalServicesProps> = ({
                 className={cn(
                   "flex items-center justify-between p-4 rounded-2xl border-2 cursor-pointer transition-all",
                   isSelected 
-                    ? "border-[#1C0357] bg-[#1C0357]/5" 
+                    ? "border-primary bg-primary/5" 
                     : "border-gray-100 hover:border-gray-200 bg-white"
                 )}
               >
@@ -58,7 +58,7 @@ const AdditionalServices: React.FC<AdditionalServicesProps> = ({
                     )}
                   </span>
                 </div>
-                <span className="text-xs font-black text-[#F538BC]">{service.price}</span>
+                <span className="text-xs font-black text-accent">{service.price}</span>
               </label>
             );
           })}
@@ -76,7 +76,7 @@ const AdditionalServices: React.FC<AdditionalServicesProps> = ({
                 className={cn(
                   "flex items-center justify-between p-4 rounded-2xl border-2 border-dashed cursor-pointer transition-all",
                   isSelected 
-                    ? "border-[#1C0357] bg-[#1C0357]/5" 
+                    ? "border-primary bg-primary/5" 
                     : "border-gray-200 hover:border-gray-300 bg-gray-50"
                 )}
               >

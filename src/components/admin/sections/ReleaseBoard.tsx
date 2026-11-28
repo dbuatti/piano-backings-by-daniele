@@ -366,7 +366,7 @@ export default function ReleaseBoard({
     <Card className="bg-white border-none shadow-sm rounded-2xl">
       <CardHeader className="space-y-3">
         <div className="min-w-0 space-y-0.5">
-          <CardTitle className="text-lg font-bold text-[#1C0357]">Songs</CardTitle>
+          <CardTitle className="text-lg font-bold text-primary">Songs</CardTitle>
           <p className="text-xs text-gray-500">
             Every delivered song, filed under the step it’s on. Press the button on a song to move
             it to the next step.
@@ -389,10 +389,10 @@ export default function ReleaseBoard({
                   className={cn(
                     'flex min-w-[118px] flex-1 flex-col items-start rounded-xl border px-3 py-2 text-left transition-colors',
                     active
-                      ? 'border-[#1C0357] bg-[#1C0357] text-white'
+                      ? 'border-primary bg-primary text-white'
                       : st.key === 'fix'
                         ? 'border-red-200 bg-red-50 text-red-700 hover:border-red-300'
-                        : 'border-gray-200 bg-white text-[#1C0357] hover:border-gray-300'
+                        : 'border-gray-200 bg-white text-primary hover:border-gray-300'
                   )}
                 >
                   <span className={cn('text-[10px] font-semibold uppercase tracking-wide', active ? 'text-white/70' : 'text-gray-400')}>
@@ -459,7 +459,7 @@ export default function ReleaseBoard({
               sections.map((section) => (
                 <div key={section.key} className="border-t border-gray-100 pt-3 pb-3 first:border-t-0 first:pt-0">
                   <div className="mb-2 flex flex-wrap items-baseline gap-x-2 px-1">
-                    <h3 className="text-sm font-bold text-[#1C0357]">
+                    <h3 className="text-sm font-bold text-primary">
                       {section.step ? `Step ${section.step} · ` : ''}
                       {section.label}
                     </h3>
@@ -492,7 +492,7 @@ export default function ReleaseBoard({
                       <div key={t.requestId} className="rounded-xl border border-gray-100 p-3">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[#1C0357]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-primary">
                       <span className="truncate">{t.song}</span>
                       {t.isExclusive && (
                         <Badge
@@ -574,7 +574,7 @@ export default function ReleaseBoard({
                       shopProduct ? (
                         <Button
                           size="sm"
-                          className={stage === 'shop' ? 'bg-[#1C0357] hover:bg-[#1C0357]/90' : undefined}
+                          className={stage === 'shop' ? 'bg-primary hover:bg-primary/90' : undefined}
                           variant={stage === 'shop' ? 'default' : 'outline'}
                           onClick={() => activateProduct(shopProduct.id, t.song)}
                           disabled={activating === shopProduct.id}
@@ -586,7 +586,7 @@ export default function ReleaseBoard({
                       ) : (
                         <Button
                           size="sm"
-                          className={stage === 'shop' ? 'bg-[#1C0357] hover:bg-[#1C0357]/90' : undefined}
+                          className={stage === 'shop' ? 'bg-primary hover:bg-primary/90' : undefined}
                           variant={stage === 'shop' ? 'default' : 'outline'}
                           onClick={() => setShopReview(t)}
                           title="Review and create the shop listing — price, copy and cover."
@@ -598,7 +598,7 @@ export default function ReleaseBoard({
                     {stage === 'make' && (
                       <Button
                         size="sm"
-                        className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                        className="bg-primary hover:bg-primary/90"
                         onClick={() => onOpenSong(t.requestId)}
                       >
                         <Clapperboard className="h-3.5 w-3.5" /> Make videos
@@ -607,7 +607,7 @@ export default function ReleaseBoard({
                     {(stage === 'send' || stage === 'fix') && (
                       <Button
                         size="sm"
-                        className={stage === 'fix' ? 'bg-red-600 hover:bg-red-600/90' : 'bg-[#F538BC] hover:bg-[#F538BC]/90'}
+                        className={stage === 'fix' ? 'bg-red-600 hover:bg-red-600/90' : 'bg-accent hover:bg-accent/90'}
                         onClick={() => onOpenSong(t.requestId)}
                       >
                         <Send className="h-3.5 w-3.5" /> {stage === 'fix' ? 'Fix & resend' : 'Review & send'}
@@ -623,7 +623,7 @@ export default function ReleaseBoard({
                         </Button>
                         <Button
                           size="sm"
-                          className="bg-[#F538BC] hover:bg-[#F538BC]/90"
+                          className="bg-accent hover:bg-accent/90"
                           onClick={() => onSendNow(t.requestId)}
                           disabled={!shopProduct?.is_active || sendingId === t.requestId}
                           title={
@@ -706,7 +706,7 @@ export default function ReleaseBoard({
                       href={`https://youtu.be/${yt.platform_post_id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-[#1C0357] hover:underline"
+                      className="inline-flex items-center gap-1 hover:text-primary hover:underline"
                     >
                       <ExternalLink className="h-3 w-3" /> Open on YouTube
                     </a>
@@ -918,7 +918,7 @@ function CardThumb({
   }, [song, show, key, client, aspect, dims.w, dims.h]);
   const ratio = aspect === '16:9' ? '16 / 9' : aspect === '9:16' ? '9 / 16' : '1 / 1';
   return src ? (
-    <img src={src} alt={`${song} title card`} className={cn('rounded-lg border border-gray-200', className)} />
+    <img loading="lazy" decoding="async" src={src} alt={`${song} title card`} className={cn('rounded-lg border border-gray-200', className)} />
   ) : (
     <div className={cn('rounded-lg border border-gray-200 bg-[#1B0057]', className)} style={{ aspectRatio: ratio }} />
   );
@@ -956,7 +956,7 @@ function PlatformPreview({ track, onClose }: { track: DeliveredTrack; onClose: (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle className="text-[#1C0357]">Preview — {track.song}</DialogTitle>
+          <DialogTitle className="text-primary">Preview — {track.song}</DialogTitle>
         </DialogHeader>
 
         <div className="flex gap-1.5">
@@ -968,7 +968,7 @@ function PlatformPreview({ track, onClose }: { track: DeliveredTrack; onClose: (
               className={cn(
                 'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                 platform === p
-                  ? 'border-[#1C0357] bg-[#1C0357] text-white'
+                  ? 'border-primary bg-primary text-white'
                   : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
               )}
             >
@@ -1040,7 +1040,7 @@ function InstagramMock({ track, caption }: { track: DeliveredTrack; caption: str
       <CardThumb song={track.song} show={track.show} musicalKey={track.key ?? ''} client={track.client} aspect="9:16" className="w-full rounded-none border-0" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-10">
         <div className="mb-1.5 flex items-center gap-2">
-          <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-[#F538BC] to-[#1C0357]" />
+          <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-accent to-primary" />
           <p className="text-xs font-semibold text-white">pianobackingsbydaniele</p>
         </div>
         <p className="max-h-24 overflow-hidden whitespace-pre-line text-[11px] leading-snug text-white/95">
@@ -1242,7 +1242,7 @@ export function VettingDialog({
     <Dialog open={!!requestId} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="text-[#1C0357]">
+          <DialogTitle className="text-primary">
             {teaserOnly ? 'Re-record teaser' : 'Review & queue for YouTube'}
             {progress && (
               <span className="ml-2 text-sm font-normal text-gray-400">
@@ -1353,14 +1353,14 @@ export function VettingDialog({
                     <span
                       className={cn(
                         'flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold',
-                        state === 'done' && 'bg-[#1C0357] text-white',
-                        state === 'active' && 'bg-[#F538BC] text-white',
+                        state === 'done' && 'bg-primary text-white',
+                        state === 'active' && 'bg-accent text-white',
                         state === 'todo' && 'bg-gray-200 text-gray-500',
                       )}
                     >
                       {state === 'done' ? '✓' : i + 1}
                     </span>
-                    <span className={cn('text-xs font-medium', state === 'active' ? 'text-[#1C0357]' : 'text-gray-400')}>
+                    <span className={cn('text-xs font-medium', state === 'active' ? 'text-primary' : 'text-gray-400')}>
                       {QUEUE_STEP_LABELS[step]}
                     </span>
                     {i < 2 && <span className="h-px min-w-2 flex-1 bg-gray-200" />}
@@ -1410,7 +1410,7 @@ export function VettingDialog({
           <Button
             onClick={approve}
             disabled={phase !== 'review' || !title.trim()}
-            className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             {teaserOnly ? 'Record new teaser' : allowSocials ? (onNext ? 'Approve & next' : 'Approve & queue') : 'Save as not for socials'}
           </Button>

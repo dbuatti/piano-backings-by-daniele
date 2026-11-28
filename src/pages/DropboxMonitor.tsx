@@ -70,7 +70,7 @@ const DropboxMonitor = () => {
     <>
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl text-[#1C0357]">Dropbox Connection Status</CardTitle>
+          <CardTitle className="text-2xl text-primary">Dropbox Connection Status</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="mb-6">
@@ -82,7 +82,7 @@ const DropboxMonitor = () => {
             <Button 
               onClick={testDropboxConnection}
               disabled={isTesting}
-              className="bg-[#1C0357] hover:bg-[#1C0357]/90 text-white h-12 px-6"
+              className="bg-primary hover:bg-primary/90 text-white h-12 px-6"
             >
               {isTesting ? (
                 <>
@@ -131,7 +131,7 @@ const DropboxMonitor = () => {
                 </div>
                 
                 <div className="mt-4 p-4 rounded-lg bg-white border">
-                  <h4 className="font-semibold text-[#1C0357] mb-3">Connection Status Summary:</h4>
+                  <h4 className="font-semibold text-primary mb-3">Connection Status Summary:</h4>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span>Dropbox Credentials:</span>
@@ -196,7 +196,7 @@ const DropboxMonitor = () => {
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle className="text-xl text-[#1C0357]">Token Management Tips</CardTitle>
+            <CardTitle className="text-xl text-primary">Token Management Tips</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 text-sm">
@@ -222,7 +222,7 @@ const DropboxMonitor = () => {
         
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle className="text-xl text-[#1C0357]">Common Issues</CardTitle>
+            <CardTitle className="text-xl text-primary">Common Issues</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 text-sm">

@@ -73,6 +73,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -81,6 +82,36 @@
        `clip` (unlike `hidden`) keeps position: sticky working. */
     overflow-x: clip;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Skip link for keyboard users */
+  .skip-to-content {
+    @apply fixed top-2 left-2 z-[200] -translate-y-24 focus:translate-y-0 transition-transform;
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-lg font-bold shadow-lg;
+  }
+
+  /* Global focus-visible ring for elements without their own */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   ::selection {
@@ -111,7 +142,7 @@
   }
   
   .btn-primary-gradient {
-    @apply bg-gradient-to-r from-[#1C0357] to-[#2D0B8C] text-white shadow-lg hover:shadow-xl transition-all duration-300;
+    @apply bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg hover:shadow-xl transition-all duration-300;
   }
 }
 
@@ -126,16 +157,16 @@
 
 /* Primary Button (Sign In / Sign Up) */
 .supabase-auth-ui_ui-button[type="submit"] {
-  @apply bg-[#1C0357] border-[#1C0357] text-white hover:bg-[#2D0B8C] hover:border-[#2D0B8C] hover:-translate-y-0.5 active:translate-y-0 shadow-md !important;
+  @apply bg-primary border-primary text-white hover:bg-primary/90 hover:border-primary/90 hover:-translate-y-0.5 active:translate-y-0 shadow-md !important;
 }
 
 /* Social Provider Button (Google) */
 .supabase-auth-ui_ui-button:not([type="submit"]) {
-  @apply bg-white border-gray-100 text-[#1C0357] hover:bg-gray-50 hover:border-gray-200 hover:-translate-y-0.5 active:translate-y-0 !important;
+  @apply bg-white border-gray-100 text-primary hover:bg-gray-50 hover:border-gray-200 hover:-translate-y-0.5 active:translate-y-0 !important;
 }
 
 .supabase-auth-ui_ui-input {
-  @apply h-12 rounded-2xl border-2 border-gray-100 bg-gray-50/50 px-4 text-sm font-medium text-[#1C0357] placeholder-gray-400 transition-all focus:border-[#1C0357] focus:bg-white focus:ring-0 !important;
+  @apply h-12 rounded-2xl border-2 border-gray-100 bg-gray-50/50 px-4 text-sm font-medium text-primary placeholder-gray-400 transition-all focus:border-primary focus:bg-white focus:ring-0 !important;
 }
 
 .supabase-auth-ui_ui-label {
@@ -143,7 +174,7 @@
 }
 
 .supabase-auth-ui_ui-anchor {
-  @apply text-xs font-bold text-gray-400 hover:text-[#F538BC] transition-colors no-underline hover:underline block text-center py-1 !important;
+  @apply text-xs font-bold text-gray-400 hover:text-accent transition-colors no-underline hover:underline block text-center py-1 !important;
 }
 
 .supabase-auth-ui_ui-message {

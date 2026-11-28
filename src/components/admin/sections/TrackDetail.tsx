@@ -247,7 +247,7 @@ function CopyEditor({
         <input
           value={draftTitle}
           onChange={(e) => setDraftTitle(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 px-2 py-1.5 text-xs font-medium text-[#1C0357] focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+          className="w-full rounded-lg border border-gray-200 px-2 py-1.5 text-xs font-medium text-primary focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
         <span className="block text-[11px] font-semibold uppercase tracking-wide text-gray-400">
           Description
@@ -256,7 +256,7 @@ function CopyEditor({
           value={draftDescription}
           onChange={(e) => setDraftDescription(e.target.value)}
           rows={8}
-          className="w-full rounded-lg border border-gray-200 p-2 text-[11px] leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+          className="w-full rounded-lg border border-gray-200 p-2 text-[11px] leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
         {error ? <p className="text-[11px] text-red-600">{error}</p> : null}
         <div className="flex flex-wrap items-center gap-2">
@@ -289,7 +289,7 @@ function CopyEditor({
       <button
         type="button"
         onClick={start}
-        className="mt-1 text-[11px] font-medium text-[#F538BC] hover:underline"
+        className="mt-1 text-[11px] font-medium text-accent hover:underline"
       >
         {description ? 'Edit copy' : 'Write copy'}
       </button>
@@ -389,7 +389,7 @@ function TeaserPanel({
             rows={6}
             autoFocus
             placeholder="Write the caption that goes with the post…"
-            className="w-full rounded-lg border border-gray-200 p-2 text-[11px] leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+            className="w-full rounded-lg border border-gray-200 p-2 text-[11px] leading-relaxed text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
           {saveError ? <p className="mt-1 text-[11px] text-red-600">{saveError}</p> : null}
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -417,7 +417,7 @@ function TeaserPanel({
             <button
               type="button"
               onClick={startEdit}
-              className="mt-1 text-[11px] font-medium text-[#F538BC] hover:underline"
+              className="mt-1 text-[11px] font-medium text-accent hover:underline"
             >
               {caption ? 'Edit caption' : 'Write caption'}
             </button>
@@ -518,7 +518,7 @@ export default function TrackDetail({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex flex-wrap items-center gap-2 text-[#1C0357]">
+          <DialogTitle className="flex flex-wrap items-center gap-2 text-primary">
             <span className="truncate">{group.label}</span>
             {track?.client ? (
               <span className="text-sm font-normal text-gray-400">for {track.client}</span>
@@ -541,8 +541,8 @@ export default function TrackDetail({
               <span
                 className={cn(
                   'flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold',
-                  i < step && 'bg-[#1C0357] text-white',
-                  i === step && 'bg-[#F538BC] text-white',
+                  i < step && 'bg-primary text-white',
+                  i === step && 'bg-accent text-white',
                   i > step && 'bg-gray-200 text-gray-500'
                 )}
               >
@@ -551,7 +551,7 @@ export default function TrackDetail({
               <span
                 className={cn(
                   'truncate text-xs font-medium',
-                  i === step ? 'text-[#1C0357]' : 'text-gray-400 group-hover:text-gray-600'
+                  i === step ? 'text-primary' : 'text-gray-400 group-hover:text-gray-600'
                 )}
               >
                 {label}
@@ -589,7 +589,7 @@ export default function TrackDetail({
                     href={shopUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#F538BC] hover:underline"
+                    className="text-accent hover:underline"
                   >
                     Open
                   </a>
@@ -697,7 +697,7 @@ export default function TrackDetail({
                   {group.requestId ? (
                     <button
                       type="button"
-                      className="font-medium text-[#F538BC] hover:underline"
+                      className="font-medium text-accent hover:underline"
                       onClick={() => onRecord(group.requestId as string)}
                     >
                       Record one
@@ -725,7 +725,7 @@ export default function TrackDetail({
                   {group.requestId ? (
                     <button
                       type="button"
-                      className="font-medium text-[#F538BC] hover:underline"
+                      className="font-medium text-accent hover:underline"
                       onClick={() => onRecord(group.requestId as string)}
                     >
                       Record one
@@ -760,7 +760,7 @@ export default function TrackDetail({
               </Button>
             ) : null}
             {onSend && trackActionable(group) ? (
-              <Button onClick={onSend} className="bg-[#F538BC] hover:bg-[#F538BC]/90">
+              <Button onClick={onSend} className="bg-accent hover:bg-accent/90">
                 <Send className="h-3.5 w-3.5" /> Review &amp; send
               </Button>
             ) : null}

@@ -595,7 +595,7 @@ const FormPage = () => {
           <div className="h-20 w-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-8 text-red-500">
             <XCircle size={40} />
           </div>
-          <h1 className="text-4xl font-black text-[#1C0357] mb-6 tracking-tighter">Custom orders are closed for now</h1>
+          <h1 className="text-4xl font-black text-primary mb-6 tracking-tighter">Custom orders are closed for now</h1>
           <p className="text-xl text-gray-600 font-medium leading-relaxed">
             I'm not taking new custom recordings at the moment. The recorded tracks in the shop are still available to buy.
           </p>
@@ -604,12 +604,12 @@ const FormPage = () => {
           )}
           <p className="mt-6 text-lg text-gray-600 font-medium">
             Questions, or need something urgently?{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-black text-[#1C0357] underline underline-offset-4">Email me at {CONTACT_EMAIL}</a>.
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-black text-primary underline underline-offset-4">Email me at {CONTACT_EMAIL}</a>.
           </p>
           <div className="mt-10 flex justify-center">
             <WaitlistSignup />
           </div>
-          <Button asChild className="mt-10 bg-[#1C0357] hover:bg-[#2D0B8C] rounded-2xl px-12 py-8 text-xl font-black shadow-xl">
+          <Button asChild className="mt-10 bg-primary hover:bg-primary/90 rounded-2xl px-12 py-8 text-xl font-black shadow-xl">
             <Link to="/shop">Browse the Shop Instead</Link>
           </Button>
         </div>
@@ -635,11 +635,11 @@ const FormPage = () => {
 
       <div className="max-w-4xl mx-auto py-24 px-4 sm:px-6">
         <header className="text-center mb-16">
-          <Link to="/" className="inline-flex items-center text-sm font-black text-[#1C0357]/40 hover:text-[#1C0357] mb-8 transition-colors uppercase tracking-widest">
+          <Link to="/" className="inline-flex items-center text-sm font-black text-primary/40 hover:text-primary mb-8 transition-colors uppercase tracking-widest">
             <ArrowLeft size={14} className="mr-2" /> Back to Home
           </Link>
-          <h1 className="text-5xl md:text-7xl font-black text-[#1C0357] mb-4 tracking-tighter">
-            Custom Backing <span className="text-[#F538BC]">Request</span>
+          <h1 className="text-5xl md:text-7xl font-black text-primary mb-4 tracking-tighter">
+            Custom Backing <span className="text-accent">Request</span>
           </h1>
           <p className="text-xl text-gray-500 font-medium">Professional accompaniment tailored to your voice.</p>
         </header>
@@ -682,13 +682,13 @@ const FormPage = () => {
         )}
 
         {pendingDraft && (
-          <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-3xl border-2 border-[#F538BC]/30 bg-[#F538BC]/5 p-6">
+          <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-3xl border-2 border-accent/30 bg-accent/5 p-6">
             <div>
-              <p className="font-black text-lg text-[#1C0357]">You have an unfinished request</p>
+              <p className="font-black text-lg text-primary">You have an unfinished request</p>
               <p className="text-sm text-gray-600 font-medium">Saved {new Date(pendingDraft.savedAt).toLocaleString()}. Restore it or start fresh.</p>
             </div>
             <div className="flex gap-3">
-              <Button type="button" onClick={handleResumeDraft} className="bg-[#1C0357] hover:bg-[#2D0B8C] rounded-xl font-black">Resume Draft</Button>
+              <Button type="button" onClick={handleResumeDraft} className="bg-primary hover:bg-primary/90 rounded-xl font-black">Resume Draft</Button>
               <Button type="button" variant="outline" onClick={handleDiscardDraft} className="rounded-xl font-black">Discard</Button>
             </div>
           </div>
@@ -699,7 +699,7 @@ const FormPage = () => {
             <div className="h-24 w-24 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-8 text-green-500">
               <CheckCircle size={48} />
             </div>
-            <h2 className="text-4xl font-black text-[#1C0357] mb-4 tracking-tighter">Submission Successful!</h2>
+            <h2 className="text-4xl font-black text-primary mb-4 tracking-tighter">Submission Successful!</h2>
             <p className="text-xl text-gray-600 mb-6 font-medium">
               {holidayReturn
                 ? `I'm away until ${format(holidayReturn, 'EEEE d MMMM')}, and I'll start recording your track from then.`
@@ -718,7 +718,7 @@ const FormPage = () => {
               </a>
               .
             </p>
-            <Button onClick={() => navigate('/user-dashboard')} className="rounded-2xl bg-[#1C0357] px-12 py-7 text-lg font-black shadow-xl">
+            <Button onClick={() => navigate('/user-dashboard')} className="rounded-2xl bg-primary px-12 py-7 text-lg font-black shadow-xl">
               View My Requests <ChevronRight className="ml-2" />
             </Button>
           </Card>
@@ -729,7 +729,7 @@ const FormPage = () => {
                 <MessageCircle size={24} aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-black text-lg text-[#1C0357]">Need your track within the next 24 hours?</p>
+                <p className="font-black text-lg text-primary">Need your track within the next 24 hours?</p>
                 <p className="text-gray-600 font-medium">
                   The form's rush option covers ~24 hours (+$15). If you need it sooner than that — or it's a same-day emergency — message Daniele directly on WhatsApp and we'll work out what's possible.
                 </p>
@@ -746,10 +746,10 @@ const FormPage = () => {
             </div>
 
             {isHolidayModeActive && (
-              <div className="flex items-start gap-4 rounded-3xl border-2 border-[#F538BC]/30 bg-[#F538BC]/5 p-6">
-                <Plane className="h-6 w-6 flex-shrink-0 text-[#F538BC] mt-0.5" aria-hidden="true" />
+              <div className="flex items-start gap-4 rounded-3xl border-2 border-accent/30 bg-accent/5 p-6">
+                <Plane className="h-6 w-6 flex-shrink-0 text-accent mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-black text-lg text-[#1C0357]">
+                  <p className="font-black text-lg text-primary">
                     {holidayReturn ? `I'm away until ${format(holidayReturn, 'EEEE d MMMM')}` : "I'm away for a little while"}
                   </p>
                   <p className="text-gray-600 font-medium">
@@ -771,10 +771,10 @@ const FormPage = () => {
 
             <div className="space-y-6">
               <div className="flex items-center justify-between px-4">
-                <h2 className="text-2xl font-black text-[#1C0357] tracking-tight flex items-center gap-3">
-                  <Music className="text-[#F538BC]" /> Your Songs
+                <h2 className="text-2xl font-black text-primary tracking-tight flex items-center gap-3">
+                  <Music className="text-accent" /> Your Songs
                 </h2>
-                <Badge variant="secondary" className="bg-[#D1AAF2]/20 text-[#1C0357] font-black">
+                <Badge variant="secondary" className="bg-secondary/20 text-primary font-black">
                   {songs.length} {songs.length === 1 ? 'Song' : 'Songs'}
                 </Badge>
               </div>
@@ -794,7 +794,7 @@ const FormPage = () => {
                 <Button 
                   type="button" 
                   onClick={handleAddSong} 
-                  className="w-full h-20 rounded-3xl border-2 border-dashed border-[#1C0357]/20 bg-white text-[#1C0357] font-black text-lg hover:bg-[#1C0357]/5 hover:border-[#1C0357]/40 transition-all"
+                  className="w-full h-20 rounded-3xl border-2 border-dashed border-primary/20 bg-white text-primary font-black text-lg hover:bg-primary/5 hover:border-primary/40 transition-all"
                 >
                   <Plus className="mr-2" /> Add Another Song
                 </Button>
@@ -808,13 +808,13 @@ const FormPage = () => {
               />
 
               {currentTierCredits > 0 && (
-                <div className="bg-[#D1AAF2]/10 p-8 rounded-3xl border-2 border-[#1C0357] flex items-center justify-between shadow-inner">
+                <div className="bg-secondary/10 p-8 rounded-3xl border-2 border-primary flex items-center justify-between shadow-inner">
                   <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 bg-[#1C0357] rounded-2xl flex items-center justify-center text-white">
+                    <div className="h-12 w-12 bg-primary rounded-2xl flex items-center justify-center text-white">
                       <Ticket />
                     </div>
                     <div>
-                      <p className="font-black text-xl text-[#1C0357]">You have {currentTierCredits} Season Pack credits!</p>
+                      <p className="font-black text-xl text-primary">You have {currentTierCredits} Season Pack credits!</p>
                       <p className="text-sm text-gray-600 font-medium">Apply a credit to this request?</p>
                     </div>
                   </div>
@@ -864,9 +864,9 @@ const FormPage = () => {
               </div>
             </Card>
 
-            <div className="bg-[#1C0357] text-white rounded-[40px] p-12 text-center shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#F538BC]/10 blur-[80px] rounded-full" />
-              <p className="text-xs font-black text-[#F538BC] uppercase tracking-[0.2em] mb-4 relative z-10">Total Amount Due</p>
+            <div className="bg-primary text-white rounded-[40px] p-12 text-center shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 blur-[80px] rounded-full" />
+              <p className="text-xs font-black text-accent uppercase tracking-[0.2em] mb-4 relative z-10">Total Amount Due</p>
               <div className="flex items-baseline justify-center gap-2 relative z-10">
                 {promoDiscount > 0 && (
                   <span className="text-3xl md:text-4xl text-white/50 line-through font-black">${priceBreakdown.total.toFixed(2)}</span>
@@ -938,9 +938,9 @@ const FormPage = () => {
                 />
                 <Label htmlFor="consent" className="text-sm font-bold text-gray-600 cursor-pointer">
                   I agree to the{' '}
-                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline text-[#1C0357]">terms of service</a>
+                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline text-primary">terms of service</a>
                   {' '}and{' '}
-                  <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline text-[#1C0357]">privacy policy</a>. *
+                  <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline text-primary">privacy policy</a>. *
                 </Label>
               </div>
               
@@ -948,7 +948,7 @@ const FormPage = () => {
                 <Button 
                   type="submit" 
                   disabled={isSubmitting || !consentChecked} 
-                  className="h-24 rounded-[32px] bg-[#1C0357] hover:bg-[#2D0B8C] px-20 text-2xl font-black w-full md:w-auto shadow-2xl hover:shadow-[#1C0357]/30 transition-all active:scale-95"
+                  className="h-24 rounded-[32px] bg-primary hover:bg-primary/90 px-20 text-2xl font-black w-full md:w-auto shadow-2xl hover:shadow-primary/30 transition-all active:scale-95"
                 >
                   {isSubmitting ? <Loader2 className="animate-spin h-8 w-8" /> : (
                     <span className="flex items-center gap-4">
@@ -959,7 +959,7 @@ const FormPage = () => {
                 
                 {isSubmitting && (
                   <div className="flex flex-col items-center animate-in fade-in slide-in-from-bottom-2" role="status" aria-live="polite">
-                    <p className="text-[#1C0357] font-black text-lg flex items-center gap-2">
+                    <p className="text-primary font-black text-lg flex items-center gap-2">
                       <UploadCloud className="animate-bounce" /> {submissionStep}
                     </p>
                     <p className="text-gray-400 text-xs font-bold uppercase tracking-widest mt-1">
@@ -977,13 +977,13 @@ const FormPage = () => {
         <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
           <div className="flex flex-col">
             <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Total Due</span>
-            <span className="text-2xl font-black text-[#1C0357] leading-none">${Math.max(0, priceBreakdown.total - promoDiscount).toFixed(2)}</span>
+            <span className="text-2xl font-black text-primary leading-none">${Math.max(0, priceBreakdown.total - promoDiscount).toFixed(2)}</span>
           </div>
           <button
             type="submit"
             form="backing-request-form"
             disabled={isSubmitting || !consentChecked}
-            className="h-12 px-6 rounded-2xl bg-[#1C0357] hover:bg-[#2D0B8C] text-white font-black shadow-xl disabled:opacity-50"
+            className="h-12 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black shadow-xl disabled:opacity-50"
           >
             {isSubmitting ? 'Submitting…' : (useCredit ? 'Submit' : 'Pay & Submit')}
           </button>
@@ -1001,8 +1001,8 @@ const Switch = ({ checked, onCheckedChange, 'aria-label': ariaLabel }: { checked
     aria-label={ariaLabel}
     onClick={() => onCheckedChange(!checked)}
     className={cn(
-      "w-16 h-8 rounded-full transition-all duration-300 relative shadow-inner focus-visible:ring-2 focus-visible:ring-[#F538BC] focus-visible:ring-offset-2 outline-none", 
-      checked ? "bg-[#F538BC]" : "bg-gray-200"
+      "w-16 h-8 rounded-full transition-all duration-300 relative shadow-inner focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 outline-none", 
+      checked ? "bg-accent" : "bg-gray-200"
     )}
   >
     <div className={cn(

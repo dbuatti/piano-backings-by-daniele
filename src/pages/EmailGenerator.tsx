@@ -277,11 +277,11 @@ const EmailGenerator = () => {
     <div className="w-full">
       <div className="w-full">
         <div className="mb-4">
-          <h1 className="text-xl font-bold text-[#1C0357]">Email Generator</h1>
+          <h1 className="text-xl font-bold text-primary">Email Generator</h1>
         </div>
         
         <div className="mb-6">
-          <Label htmlFor="template-type" className="text-lg font-semibold text-[#1C0357] flex items-center mb-2">
+          <Label htmlFor="template-type" className="text-lg font-semibold text-primary flex items-center mb-2">
             <List className="mr-2 h-5 w-5" />
             Select Template Type
           </Label>
@@ -301,7 +301,7 @@ const EmailGenerator = () => {
 
         {templateType !== 'product-delivery' && templateType !== 'custom' && (
           <div className="mb-6">
-            <Label htmlFor="select-request" className="text-lg font-semibold text-[#1C0357] flex items-center mb-2">
+            <Label htmlFor="select-request" className="text-lg font-semibold text-primary flex items-center mb-2">
               <List className="mr-2 h-5 w-5" />
               Select a Request
             </Label>
@@ -326,7 +326,7 @@ const EmailGenerator = () => {
 
         {templateType === 'product-delivery' && (
           <div className="mb-6">
-            <Label htmlFor="select-product" className="text-lg font-semibold text-[#1C0357] flex items-center mb-2">
+            <Label htmlFor="select-product" className="text-lg font-semibold text-primary flex items-center mb-2">
               <List className="mr-2 h-5 w-5" />
               Select a Product
             </Label>
@@ -352,7 +352,7 @@ const EmailGenerator = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-2xl text-[#1C0357]">
+              <CardTitle className="text-2xl text-primary">
                 {templateType === 'product-delivery' ? 'Product Details' : 'Request Details'}
               </CardTitle>
             </CardHeader>
@@ -406,7 +406,7 @@ const EmailGenerator = () => {
 
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-2xl text-[#1C0357]">Generated Email</CardTitle>
+              <CardTitle className="text-2xl text-primary">Generated Email</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
@@ -479,7 +479,7 @@ const EmailGenerator = () => {
                   <Button 
                     onClick={handleSendEmail}
                     disabled={isSending || !recipientEmails.trim() || !emailData.subject.trim() || !emailData.html.trim()}
-                    className="bg-[#1C0357] hover:bg-[#1C0357]/90 flex items-center"
+                    className="bg-primary hover:bg-primary/90 flex items-center"
                   >
                     <Send className="mr-2 h-4 w-4" />
                     {isSending ? 'Sending...' : 'Send Email'}

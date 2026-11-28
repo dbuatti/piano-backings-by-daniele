@@ -43,7 +43,7 @@ function CopyButton({ value }: { value: string }) {
         }
       }}
       title={`Copy ${value}`}
-      className="shrink-0 rounded p-0.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-[#1C0357]"
+      className="shrink-0 rounded p-0.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-primary"
     >
       {copied ? (
         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -58,7 +58,7 @@ function CopyButton({ value }: { value: string }) {
 function Field({ value, label }: { value: string; label?: string }) {
   return (
     <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-gray-50 px-1.5 py-0.5 align-middle">
-      <code className="truncate text-[11px] text-[#1C0357]">{value}</code>
+      <code className="truncate text-[11px] text-primary">{value}</code>
       <CopyButton value={value} />
       {label ? <span className="sr-only">{label}</span> : null}
     </span>
@@ -81,7 +81,7 @@ function CheckLine({ ok, children }: { ok: boolean; children: ReactNode }) {
 function Step({ n, children }: { n: number; children: ReactNode }) {
   return (
     <li className="flex gap-2.5">
-      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1C0357] text-[10px] font-bold text-white">
+      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
         {n}
       </span>
       <span className="min-w-0 flex-1 space-y-1 text-xs leading-relaxed text-gray-600">{children}</span>
@@ -95,7 +95,7 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-[#F538BC] hover:underline"
+      className="inline-flex items-center gap-0.5 font-medium text-accent hover:underline"
     >
       {children}
       <ExternalLink className="h-3 w-3" />
@@ -130,7 +130,7 @@ function PlatformBlock({
               : 'bg-black'
           )}
         />
-        <span className="flex-1 text-sm font-bold text-[#1C0357]">{title}</span>
+        <span className="flex-1 text-sm font-bold text-primary">{title}</span>
         <ChevronDown
           className={cn('h-4 w-4 text-gray-400 transition-transform', open && 'rotate-180')}
         />
@@ -177,7 +177,7 @@ const PlatformSetupGuide = () => {
   return (
     <Card className="bg-white border-none shadow-sm rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-[#1C0357]">Set up social posting</CardTitle>
+        <CardTitle className="text-xl font-bold text-primary">Set up social posting</CardTitle>
         <p className="mt-1 text-sm text-gray-500">
           Everything a connection needs, in order. The checklists tick themselves off from what
           the server and browser can actually see, so a missing secret is visible before it
@@ -188,7 +188,7 @@ const PlatformSetupGuide = () => {
         {/* Redirect URI is shared by both providers and is the #1 cause of a
             failed connect, so it is shown once, large, with a copy button. */}
         <div className="rounded-xl border border-gray-100 bg-gray-50 px-3 py-3">
-          <p className="text-xs font-semibold text-[#1C0357]">Redirect URI (both providers)</p>
+          <p className="text-xs font-semibold text-primary">Redirect URI (both providers)</p>
           <p className="mt-0.5 text-[11px] text-gray-500">
             Register this exact string in the TikTok app and the Meta app. A single character off
             is the usual reason a connect bounces back with an error.
@@ -343,19 +343,19 @@ const PlatformSetupGuide = () => {
                 </thead>
                 <tbody className="align-top">
                   <tr>
-                    <td className="pr-3 font-medium text-[#1C0357]">A · Direct post (today)</td>
+                    <td className="pr-3 font-medium text-primary">A · Direct post (today)</td>
                     <td className="pr-3">No — “Only me”</td>
                     <td className="pr-3">0</td>
                     <td>Yes, while private</td>
                   </tr>
                   <tr>
-                    <td className="pr-3 font-medium text-[#1C0357]">B · Direct post, audited</td>
+                    <td className="pr-3 font-medium text-primary">B · Direct post, audited</td>
                     <td className="pr-3">Yes</td>
                     <td className="pr-3">0</td>
                     <td>Unlikely — audit expects a user-initiated, wide-audience app</td>
                   </tr>
                   <tr>
-                    <td className="pr-3 font-medium text-[#1C0357]">
+                    <td className="pr-3 font-medium text-primary">
                       C · Send to drafts, you tap publish
                     </td>
                     <td className="pr-3">Yes</td>

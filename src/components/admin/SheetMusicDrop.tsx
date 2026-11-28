@@ -122,7 +122,7 @@ export default function SheetMusicDrop({
         onDrop={onDrop}
         className={cn(
           'relative overflow-hidden rounded-xl border-2 border-dashed transition-colors',
-          over ? 'border-[#F538BC] bg-pink-50' : 'border-gray-200 bg-gray-50',
+          over ? 'border-accent bg-pink-50' : 'border-gray-200 bg-gray-50',
         )}
       >
         {isLoading ? (
@@ -151,11 +151,11 @@ export default function SheetMusicDrop({
         {(over || uploading) && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-white/85 backdrop-blur-[1px]">
             {uploading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#1C0357]" />
+              <Loader2 className="h-5 w-5 animate-spin text-primary" />
             ) : (
-              <Upload className="h-5 w-5 text-[#F538BC]" />
+              <Upload className="h-5 w-5 text-accent" />
             )}
-            <span className="text-xs font-semibold text-[#1C0357]">
+            <span className="text-xs font-semibold text-primary">
               {uploading ? 'Attaching…' : 'Let go to attach it'}
             </span>
           </div>
@@ -188,12 +188,12 @@ export default function SheetMusicDrop({
         </span>
         <span className="flex shrink-0 items-center gap-3">
           {latest && (
-            <a href={latest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#1C0357] hover:underline">
+            <a href={latest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
               Open <ExternalLink className="h-3 w-3" />
             </a>
           )}
           {latest && (
-            <button type="button" onClick={() => inputRef.current?.click()} className="text-[#1C0357] hover:underline">
+            <button type="button" onClick={() => inputRef.current?.click()} className="text-primary hover:underline">
               Add another
             </button>
           )}

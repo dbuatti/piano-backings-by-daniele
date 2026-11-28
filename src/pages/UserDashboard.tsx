@@ -240,8 +240,8 @@ const UserDashboard = () => {
       <div className="min-h-screen bg-[#FDFCF7] flex flex-col">
         <Header />
         <div className="flex-1 flex flex-col items-center justify-center">
-          <Loader2 className="h-10 w-10 animate-spin text-[#1C0357]" />
-          <p className="mt-4 text-[#1C0357] font-medium">Loading your dashboard...</p>
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          <p className="mt-4 text-primary font-medium">Loading your dashboard...</p>
         </div>
       </div>
     );
@@ -260,7 +260,7 @@ const UserDashboard = () => {
         {/* Header Section */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-black text-[#1C0357] mb-1">
+            <h1 className="text-3xl md:text-4xl font-black text-primary mb-1">
               Your Dashboard
             </h1>
             <p className="text-gray-600 font-medium">
@@ -269,7 +269,7 @@ const UserDashboard = () => {
           </div>
           <div className="flex items-center gap-3">
             <div className="flex flex-col text-right">
-              <span className="text-sm font-bold text-[#1C0357]">{user.user_metadata?.full_name || user.email?.split('@')[0]}</span>
+              <span className="text-sm font-bold text-primary">{user.user_metadata?.full_name || user.email?.split('@')[0]}</span>
               <span className="text-xs text-gray-500">{user.email}</span>
             </div>
             <Button asChild variant="outline" className="bg-white">
@@ -283,8 +283,8 @@ const UserDashboard = () => {
 
         {/* Credits Section */}
         <div className="mb-10">
-          <h2 className="text-xl font-black text-[#1C0357] mb-4 uppercase tracking-wider flex items-center gap-2">
-            <Ticket className="text-[#F538BC] h-5 w-5" /> Your Season Pack & Credits
+          <h2 className="text-xl font-black text-primary mb-4 uppercase tracking-wider flex items-center gap-2">
+            <Ticket className="text-accent h-5 w-5" /> Your Season Pack & Credits
           </h2>
           {isLoadingCredits ? (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -295,7 +295,7 @@ const UserDashboard = () => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {/* Audition Ready Credits */}
-              <Card className="bg-gradient-to-br from-[#1C0357] to-[#2D0B8C] text-white border-none shadow-lg relative overflow-hidden">
+              <Card className="bg-gradient-to-br from-primary to-primary/80 text-white border-none shadow-lg relative overflow-hidden">
                 <div className="absolute -right-4 -bottom-4 opacity-10 text-white">
                   <Ticket size={100} />
                 </div>
@@ -314,13 +314,13 @@ const UserDashboard = () => {
 
               {/* Polished Track Credits */}
               <Card className="bg-white border-2 border-gray-100 shadow-sm relative overflow-hidden">
-                <div className="absolute -right-4 -bottom-4 opacity-5 text-[#1C0357]">
+                <div className="absolute -right-4 -bottom-4 opacity-5 text-primary">
                   <Music size={100} />
                 </div>
                 <CardContent className="p-6 flex flex-col justify-between h-full min-h-[110px]">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Polished Track Credits</p>
-                    <p className="text-3xl font-black text-[#1C0357] mt-1">
+                    <p className="text-3xl font-black text-primary mt-1">
                       {credits?.find(c => c.credit_type === 'polished')?.balance || 0}
                     </p>
                   </div>
@@ -332,13 +332,13 @@ const UserDashboard = () => {
 
               {/* Note Bash Credits */}
               <Card className="bg-white border-2 border-gray-100 shadow-sm relative overflow-hidden">
-                <div className="absolute -right-4 -bottom-4 opacity-5 text-[#1C0357]">
+                <div className="absolute -right-4 -bottom-4 opacity-5 text-primary">
                   <Music size={100} />
                 </div>
                 <CardContent className="p-6 flex flex-col justify-between h-full min-h-[110px]">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Note Bash Credits</p>
-                    <p className="text-3xl font-black text-[#1C0357] mt-1">
+                    <p className="text-3xl font-black text-primary mt-1">
                       {credits?.find(c => c.credit_type === 'note-bash')?.balance || 0}
                     </p>
                   </div>
@@ -352,14 +352,14 @@ const UserDashboard = () => {
           
           {/* Call to action if they have no credits */}
           {!isLoadingCredits && (!credits || credits.every(c => c.balance === 0)) && (
-            <div className="mt-4 bg-[#F538BC]/5 border border-[#F538BC]/20 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="mt-4 bg-accent/5 border border-accent/20 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Sparkles className="text-[#F538BC] h-5 w-5 flex-shrink-0" />
-                <p className="text-sm text-[#1C0357] font-medium">
+                <Sparkles className="text-accent h-5 w-5 flex-shrink-0" />
+                <p className="text-sm text-primary font-medium">
                   Want to save on audition tracks? Purchase a <strong>Season Pack</strong> to get 3 Audition Ready tracks for a discounted price!
                 </p>
               </div>
-              <Button asChild size="sm" className="bg-[#F538BC] hover:bg-[#F538BC]/90 text-white font-bold rounded-xl flex-shrink-0">
+              <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-white font-bold rounded-xl flex-shrink-0">
                 <Link to="/shop">
                   Buy Season Pack
                 </Link>
@@ -385,18 +385,18 @@ const UserDashboard = () => {
           <TabsContent value="requests">
             {isLoadingRequests ? (
               <div className="flex flex-col items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 <p className="mt-4 text-gray-600">Loading your requests...</p>
               </div>
             ) : !requests || requests.length === 0 ? (
               <Card className="border-2 border-dashed border-gray-200 bg-gray-50/50">
                 <CardContent className="flex flex-col items-center justify-center py-16 text-center">
                   <Music className="h-12 w-12 text-gray-300 mb-4" />
-                  <h3 className="text-xl font-bold text-[#1C0357] mb-2">No Requests Yet</h3>
+                  <h3 className="text-xl font-bold text-primary mb-2">No Requests Yet</h3>
                   <p className="text-gray-500 mb-6 max-w-md">
                     You haven't submitted any custom backing track requests. Start by creating your first request!
                   </p>
-                  <Button asChild className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+                  <Button asChild className="bg-primary hover:bg-primary/90">
                     <Link to="/form-page">
                       Create Your First Request
                     </Link>
@@ -419,8 +419,8 @@ const UserDashboard = () => {
                         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
-                              <Music className="h-5 w-5 text-[#1C0357]" />
-                              <h3 className="text-xl font-bold text-[#1C0357]">{request.song_title}</h3>
+                              <Music className="h-5 w-5 text-primary" />
+                              <h3 className="text-xl font-bold text-primary">{request.song_title}</h3>
                               <span className="text-gray-400">by</span>
                               <span className="font-semibold text-gray-700">{request.musical_or_artist}</span>
                             </div>
@@ -434,7 +434,7 @@ const UserDashboard = () => {
                                 </Badge>
                               )}
                               {normalizedBackingTypes.length > 0 && (
-                                <Badge variant="secondary" className="bg-[#D1AAF2] text-[#1C0357]">
+                                <Badge variant="secondary" className="bg-secondary text-primary">
                                   {normalizedBackingTypes[0].replace('-', ' ')}
                                   {normalizedBackingTypes.length > 1 && ` +${normalizedBackingTypes.length - 1}`}
                                 </Badge>
@@ -458,7 +458,7 @@ const UserDashboard = () => {
                                   <span>Paid ${displayedCost.toFixed(2)}</span>
                                 </div>
                               ) : (
-                                <div className="flex items-center gap-1 font-semibold text-[#1C0357]">
+                                <div className="flex items-center gap-1 font-semibold text-primary">
                                   <DollarSign className="h-4 w-4" />
                                   <span>${displayedCost.toFixed(2)}</span>
                                 </div>
@@ -484,7 +484,7 @@ const UserDashboard = () => {
                                       key={track.url} 
                                       variant="secondary" 
                                       size="sm"
-                                      className="bg-[#D1AAF2] text-[#1C0357] hover:bg-[#D1AAF2]/80"
+                                      className="bg-secondary text-primary hover:bg-secondary/80"
                                       onClick={() => handleDownloadTrack(track.url, caption || `${request.song_title}_track_${index + 1}`)}
                                     >
                                       <Download className="mr-2 h-4 w-4" />
@@ -508,18 +508,18 @@ const UserDashboard = () => {
           <TabsContent value="orders">
             {isLoadingOrders ? (
               <div className="flex flex-col items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 <p className="mt-4 text-gray-600">Loading your orders...</p>
               </div>
             ) : !orders || orders.length === 0 ? (
               <Card className="border-2 border-dashed border-gray-200 bg-gray-50/50">
                 <CardContent className="flex flex-col items-center justify-center py-16 text-center">
                   <Package className="h-12 w-12 text-gray-300 mb-4" />
-                  <h3 className="text-xl font-bold text-[#1C0357] mb-2">No Shop Orders Yet</h3>
+                  <h3 className="text-xl font-bold text-primary mb-2">No Shop Orders Yet</h3>
                   <p className="text-gray-500 mb-6 max-w-md">
                     You haven't purchased any items from the shop. Browse our collection of ready-made backing tracks!
                   </p>
-                  <Button asChild className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+                  <Button asChild className="bg-primary hover:bg-primary/90">
                     <Link to="/shop">
                       Browse Shop
                     </Link>
@@ -534,13 +534,13 @@ const UserDashboard = () => {
                       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
-                            <Package className="h-5 w-5 text-[#1C0357]" />
-                            <h3 className="text-xl font-bold text-[#1C0357]">{order.products?.title || 'Product'}</h3>
+                            <Package className="h-5 w-5 text-primary" />
+                            <h3 className="text-xl font-bold text-primary">{order.products?.title || 'Product'}</h3>
                           </div>
                           
                           <div className="flex flex-wrap gap-2 mb-3">
                             {getStatusBadge(order.status)}
-                            <Badge variant="secondary" className="bg-[#D1AAF2] text-[#1C0357]">
+                            <Badge variant="secondary" className="bg-secondary text-primary">
                               Shop Order
                             </Badge>
                           </div>
@@ -550,7 +550,7 @@ const UserDashboard = () => {
                               <Calendar className="h-4 w-4" />
                               <span>Purchased: {format(new Date(order.created_at), 'MMM dd, yyyy')}</span>
                             </div>
-                            <div className="flex items-center gap-1 font-semibold text-[#1C0357]">
+                            <div className="flex items-center gap-1 font-semibold text-primary">
                               <DollarSign className="h-4 w-4" />
                               <span>${order.amount.toFixed(2)} {order.currency}</span>
                             </div>
@@ -563,7 +563,7 @@ const UserDashboard = () => {
                             <Button 
                               variant="secondary" 
                               size="sm"
-                              className="bg-[#D1AAF2] text-[#1C0357] hover:bg-[#D1AAF2]/80"
+                              className="bg-secondary text-primary hover:bg-secondary/80"
                               onClick={() => handleDownloadMasterLink(order.products.master_download_link!)}
                             >
                               <Download className="mr-2 h-4 w-4" />
@@ -577,7 +577,7 @@ const UserDashboard = () => {
                                   key={track.url} 
                                   variant="secondary" 
                                   size="sm"
-                                  className="bg-[#D1AAF2] text-[#1C0357] hover:bg-[#D1AAF2]/80"
+                                  className="bg-secondary text-primary hover:bg-secondary/80"
                                   onClick={() => handleDownloadOrderTrack(track.url, caption || `${order.products?.title}_track_${index + 1}`)}
                                 >
                                   <Download className="mr-2 h-4 w-4" />
@@ -587,7 +587,7 @@ const UserDashboard = () => {
                             })
                           ) : null}
                           {order.includes_sheet_music && (order.sheet_music_url ? (
-                            <Button asChild variant="outline" size="sm" className="border-[#D1AAF2] text-[#1C0357]">
+                            <Button asChild variant="outline" size="sm" className="border-secondary text-primary">
                               <a href={order.sheet_music_url} target="_blank" rel="noopener noreferrer">
                                 <Download className="mr-2 h-4 w-4" />
                                 Sheet Music (PDF)

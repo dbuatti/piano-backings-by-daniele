@@ -60,9 +60,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#1C0357] text-white pt-20 pb-10 overflow-hidden relative">
+    <footer className="bg-primary text-white pt-20 pb-10 overflow-hidden relative">
       {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#F538BC]/5 blur-[100px] rounded-full -mr-48 -mt-48 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 blur-[100px] rounded-full -mr-48 -mt-48 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -71,7 +71,7 @@ const Footer = () => {
           <div className="space-y-6">
             <Link to="/" className="inline-block">
               <img 
-                src="/pasted-image-2025-09-19T05-15-20-729Z.png" 
+                loading="lazy" decoding="async" src="/pasted-image-2025-09-19T05-15-20-729Z.png" 
                 alt="Daniele Buatti Logo" 
                 className="h-16 w-auto rounded-xl shadow-lg border border-white/10"
               />
@@ -89,7 +89,7 @@ const Footer = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#F538BC] transition-all duration-300 group"
+                    className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-all duration-300 group"
                     aria-label={social.label}
                   >
                     <social.icon size={18} className="group-hover:scale-110 transition-transform" />
@@ -102,7 +102,7 @@ const Footer = () => {
           {/* Navigation Columns */}
           {footerSections.map((section) => (
             <div key={section.title} className="space-y-6">
-              <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F538BC]">
+              <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">
                 {section.title}
               </h4>
               <ul className="space-y-4">
@@ -113,7 +113,7 @@ const Footer = () => {
                         to={link.path} 
                         className="text-white/70 hover:text-white text-sm font-bold flex items-center group transition-colors"
                       >
-                        <ChevronRight size={14} className="mr-2 text-[#F538BC] opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                        <ChevronRight size={14} className="mr-2 text-accent opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                         {link.label}
                       </Link>
                     ) : (
@@ -123,7 +123,7 @@ const Footer = () => {
                         rel="noopener noreferrer" 
                         className="text-white/70 hover:text-white text-sm font-bold flex items-center group transition-colors"
                       >
-                        {link.icon && <link.icon size={14} className="mr-2 text-white/30 group-hover:text-[#F538BC] transition-colors" />}
+                        {link.icon && <link.icon size={14} className="mr-2 text-white/30 group-hover:text-accent transition-colors" />}
                         {link.label}
                         <ExternalLink size={10} className="ml-1.5 opacity-0 group-hover:opacity-50 transition-opacity" />
                       </a>
@@ -136,7 +136,7 @@ const Footer = () => {
 
           {/* Contact Column */}
           <div className="space-y-6">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F538BC]">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">
               Get In Touch
             </h4>
             <div className="space-y-4">
@@ -144,7 +144,7 @@ const Footer = () => {
                 href={`mailto:${CONTACT_EMAIL}`} 
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group"
               >
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-[#F538BC]/20 flex items-center justify-center text-[#F538BC]">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-accent/20 flex items-center justify-center text-accent">
                   <Mail size={20} />
                 </div>
                 <div className="min-w-0">
@@ -185,7 +185,7 @@ const Footer = () => {
                 rel="noopener noreferrer" 
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group"
               >
-                <div className="h-10 w-10 rounded-xl bg-[#D1AAF2]/20 flex items-center justify-center text-[#D1AAF2]">
+                <div className="h-10 w-10 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary">
                   <Globe size={20} />
                 </div>
                 <div>

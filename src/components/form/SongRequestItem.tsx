@@ -70,19 +70,19 @@ const SongRequestItem: React.FC<SongRequestItemProps> = ({
       data-song-id={data.id}
       className={cn(
         "p-6 rounded-3xl border-2 mb-6 relative group animate-in fade-in zoom-in-95 duration-300",
-        isOnlySong ? "bg-white border-gray-100" : "bg-gray-50/50 border-[#D1AAF2]/30 shadow-sm"
+        isOnlySong ? "bg-white border-gray-100" : "bg-gray-50/50 border-secondary/30 shadow-sm"
       )}
     >
       {!isOnlySong && (
-        <div className="absolute -top-3 -left-3 bg-[#1C0357] text-white w-8 h-8 rounded-full flex items-center justify-center font-black text-sm shadow-lg z-10">
+        <div className="absolute -top-3 -left-3 bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center font-black text-sm shadow-lg z-10">
           {index + 1}
         </div>
       )}
 
       <div className="flex justify-between items-start mb-6">
         <div className="flex items-center gap-2">
-          <Music className="text-[#F538BC]" size={20} />
-          <h3 className="text-lg font-black text-[#1C0357] tracking-tight">
+          <Music className="text-accent" size={20} />
+          <h3 className="text-lg font-black text-primary tracking-tight">
             {data.songTitle || `Song ${index + 1}`}
           </h3>
         </div>
@@ -158,8 +158,8 @@ const SongRequestItem: React.FC<SongRequestItemProps> = ({
 
       {data.differentKey === 'Yes' && (
         <div className="mb-8 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-300">
-          <div className="p-4 bg-[#D1AAF2]/10 rounded-2xl border border-[#D1AAF2]/20">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-[#1C0357] mb-2 block">Requested Key</Label>
+          <div className="p-4 bg-secondary/10 rounded-2xl border border-secondary/20">
+            <Label className="text-[10px] font-black uppercase tracking-widest text-primary mb-2 block">Requested Key</Label>
             <Select value={data.keyForTrack || undefined} onValueChange={handleKeyForTrackChange}>
               <SelectTrigger className={cn("h-11 rounded-xl border-gray-200 bg-white", errors?.keyForTrack && "border-red-300 bg-red-50")} aria-invalid={!!errors?.keyForTrack}>
                 <SelectValue placeholder="Select target key" />
@@ -200,7 +200,7 @@ const SongRequestItem: React.FC<SongRequestItemProps> = ({
               {errors?.youtubeLink && <p className="text-red-500 text-[10px] font-bold">{errors.youtubeLink}</p>}
               <Youtube className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
             </div>
-            <p className="text-[10px] text-[#F538BC] font-bold uppercase tracking-wider">
+            <p className="text-[10px] text-accent font-bold uppercase tracking-wider">
               Please link to the original recording with vocals — not a karaoke or backing track.
             </p>
           </div>
@@ -220,8 +220,8 @@ const SongRequestItem: React.FC<SongRequestItemProps> = ({
 
         {/* New Song-Specific Instructions Field */}
         <div className="space-y-2 pt-2">
-          <Label className="text-[10px] font-black uppercase tracking-widest text-[#1C0357] flex items-center gap-1.5">
-            <MessageSquare size={12} className="text-[#F538BC]" /> 
+          <Label className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-1.5">
+            <MessageSquare size={12} className="text-accent" /> 
             Specific Instructions for this Song
           </Label>
           <Textarea

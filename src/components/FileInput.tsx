@@ -130,14 +130,14 @@ const FileInput: React.FC<FileInputProps> = ({
 
   return (
     <div className={cn("space-y-1", className)}>
-      <label htmlFor={id} className="flex items-center text-sm mb-1 font-medium text-[#1C0357]">
+      <label htmlFor={id} className="flex items-center text-sm mb-1 font-medium text-primary">
         <Icon className="mr-1" size={14} />
         {label} {required && <span className="text-red-500 font-bold ml-1">*</span>}
       </label>
       <div
         className={cn(
           "relative flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-xl text-sm transition-all duration-200",
-          isDragging ? "border-[#F538BC] bg-[#F538BC]/5" : "border-gray-200 hover:border-[#D1AAF2] bg-white",
+          isDragging ? "border-accent bg-accent/5" : "border-gray-200 hover:border-secondary bg-white",
           files.length > 0 ? "border-green-200 bg-green-50/30" : "",
           error && "border-red-300 bg-red-50",
           disabled && "bg-gray-50 cursor-not-allowed opacity-70"
@@ -161,7 +161,7 @@ const FileInput: React.FC<FileInputProps> = ({
         
         {files.length === 0 ? (
           <>
-            <UploadCloud className={cn("h-10 w-10 mb-3", isDragging ? "text-[#F538BC]" : "text-gray-300")} />
+            <UploadCloud className={cn("h-10 w-10 mb-3", isDragging ? "text-accent" : "text-gray-300")} />
             <p className="text-gray-600 mb-3 text-center font-medium">
               Drag & drop {multiple ? 'files' : 'a file'} here or
             </p>
@@ -169,7 +169,7 @@ const FileInput: React.FC<FileInputProps> = ({
               type="button"
               onClick={handleButtonClick}
               variant="outline"
-              className="bg-white border-gray-200 text-[#1C0357] hover:bg-gray-50 font-bold rounded-lg"
+              className="bg-white border-gray-200 text-primary hover:bg-gray-50 font-bold rounded-lg"
               disabled={disabled}
             >
               Browse Files
@@ -186,7 +186,7 @@ const FileInput: React.FC<FileInputProps> = ({
                 variant="ghost" 
                 size="sm" 
                 onClick={handleButtonClick}
-                className="h-7 text-[10px] font-bold uppercase text-[#1C0357]"
+                className="h-7 text-[10px] font-bold uppercase text-primary"
               >
                 Add More
               </Button>

@@ -286,14 +286,14 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary/70">
         {label}
       </span>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1C0357] focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent/40"
       />
     </label>
   );
@@ -1116,7 +1116,7 @@ export default function TitleCardGenerator() {
     <div className="grid gap-6 lg:grid-cols-[minmax(280px,340px)_1fr]">
       <div className="space-y-4">
         <div className="rounded-xl border border-gray-200 p-3">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Project / request
           </span>
           <div className="relative">
@@ -1125,7 +1125,7 @@ export default function TitleCardGenerator() {
               value={requestSearch}
               onChange={(e) => setRequestSearch(e.target.value)}
               placeholder="Search song, artist, client…"
-              className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-8 pr-3 text-sm font-bold text-[#1C0357] placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+              className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-8 pr-3 text-sm font-bold text-primary placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
           </div>
           {projectOptions.length === 0 ? (
@@ -1143,8 +1143,8 @@ export default function TitleCardGenerator() {
                     title={id}
                     className={`block w-full truncate rounded-lg border px-2 py-1.5 text-left text-xs transition-colors ${
                       projectReqId === id
-                        ? "border-[#1C0357] bg-[#1C0357] text-white"
-                        : "border-gray-200 bg-white text-[#1C0357] hover:bg-gray-50"
+                        ? "border-primary bg-primary text-white"
+                        : "border-gray-200 bg-white text-primary hover:bg-gray-50"
                     }`}
                   >
                     <span className="font-bold">{meta.song}</span>
@@ -1159,7 +1159,7 @@ export default function TitleCardGenerator() {
             </div>
           )}
           {projectReqId && (
-            <p className="mt-2 flex items-center justify-between gap-2 text-xs font-bold text-[#1C0357]/70">
+            <p className="mt-2 flex items-center justify-between gap-2 text-xs font-bold text-primary/70">
               <span className="truncate">
                 Prefilled:{" "}
                 {projectOptions.find((o) => o.id === projectReqId)?.meta.song ??
@@ -1167,7 +1167,7 @@ export default function TitleCardGenerator() {
               </span>
               <button
                 onClick={clearProject}
-                className="shrink-0 rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#1C0357] hover:bg-gray-50"
+                className="shrink-0 rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary hover:bg-gray-50"
               >
                 Clear
               </button>
@@ -1200,13 +1200,13 @@ export default function TitleCardGenerator() {
           placeholder="prepared for Sophia"
         />
         <label className="block">
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Key
           </span>
           <select
             value={state.key}
             onChange={(e) => set({ key: e.target.value })}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-[#1C0357] focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-primary focus:outline-none focus:ring-2 focus:ring-accent/40"
           >
             {KEY_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -1217,7 +1217,7 @@ export default function TitleCardGenerator() {
         </label>
 
         <div>
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Banner pixel font
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -1227,8 +1227,8 @@ export default function TitleCardGenerator() {
                 onClick={() => set({ pixelFont: f.family })}
                 className={`rounded-xl border px-2 py-2 text-xs font-bold transition-colors ${
                   state.pixelFont === f.family
-                    ? "border-[#1C0357] bg-[#1C0357] text-white"
-                    : "border-gray-200 bg-white text-[#1C0357] hover:bg-gray-50"
+                    ? "border-primary bg-primary text-white"
+                    : "border-gray-200 bg-white text-primary hover:bg-gray-50"
                 }`}
               >
                 {f.label}
@@ -1237,18 +1237,18 @@ export default function TitleCardGenerator() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-sm font-bold text-[#1C0357]">
+        <label className="flex items-center gap-2 text-sm font-bold text-primary">
           <input
             type="checkbox"
             checked={state.showTagline}
             onChange={(e) => set({ showTagline: e.target.checked })}
-            className="h-4 w-4 accent-[#F538BC]"
+            className="h-4 w-4 accent-accent"
           />
           Show "by Daniele" under logo
         </label>
 
         <div>
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Format
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -1258,8 +1258,8 @@ export default function TitleCardGenerator() {
                 onClick={() => set({ aspect: a })}
                 className={`rounded-xl border px-2 py-2 text-xs font-bold transition-colors ${
                   state.aspect === a
-                    ? "border-[#1C0357] bg-[#1C0357] text-white"
-                    : "border-gray-200 bg-white text-[#1C0357] hover:bg-gray-50"
+                    ? "border-primary bg-primary text-white"
+                    : "border-gray-200 bg-white text-primary hover:bg-gray-50"
                 }`}
               >
                 {a}
@@ -1270,7 +1270,7 @@ export default function TitleCardGenerator() {
         </div>
 
         <div>
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Backing track
           </span>
           <select
@@ -1281,7 +1281,7 @@ export default function TitleCardGenerator() {
               setMatchedTrack(null);
               setSavedToRequest(null);
             }}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-[#1C0357] focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-primary focus:outline-none focus:ring-2 focus:ring-accent/40"
           >
             <option value="">Silent 6-second title card</option>
             {tracks.map((t) => (
@@ -1296,7 +1296,7 @@ export default function TitleCardGenerator() {
             </p>
           )}
           {linkedRequest && (
-            <p className="mt-1 text-xs text-[#1C0357]/60">
+            <p className="mt-1 text-xs text-primary/60">
               Linked to request — publishing saves the video link and card key on it.
             </p>
           )}
@@ -1318,27 +1318,27 @@ export default function TitleCardGenerator() {
         <div className="flex gap-2 pt-1">
           <button
             onClick={exportPng}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#F538BC] px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
           >
             <Download className="h-4 w-4" /> Export PNG
           </button>
           <button
             onClick={exportVideo}
             disabled={recording}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1C0357] px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             <Video className="h-4 w-4" /> {recording ? "Recording…" : "Export video"}
           </button>
         </div>
         <button
           onClick={() => setState(DEFAULT_STATE)}
-          className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-[#1C0357] transition-colors hover:bg-gray-50"
+          className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-gray-50"
         >
           <RefreshCw className="h-4 w-4" /> Reset
         </button>
 
         <div className="rounded-xl border border-gray-200 p-3">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Publish to YouTube
           </span>
           <div className="flex gap-2">
@@ -1347,7 +1347,7 @@ export default function TitleCardGenerator() {
               onChange={(e) =>
                 setPrivacy(e.target.value as "private" | "unlisted" | "public")
               }
-              className="rounded-lg border border-gray-200 bg-white px-2 py-2 text-sm font-bold text-[#1C0357] focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40"
+              className="rounded-lg border border-gray-200 bg-white px-2 py-2 text-sm font-bold text-primary focus:outline-none focus:ring-2 focus:ring-accent/40"
             >
               <option value="unlisted">Unlisted</option>
               <option value="private">Private</option>
@@ -1382,7 +1382,7 @@ export default function TitleCardGenerator() {
                       {isDone ? (
                         <Check className="h-4 w-4 text-green-600" />
                       ) : isActive ? (
-                        <Loader2 className="h-4 w-4 animate-spin text-[#F538BC]" />
+                        <Loader2 className="h-4 w-4 animate-spin text-accent" />
                       ) : (
                         <span className="h-1.5 w-1.5 rounded-full bg-gray-300" />
                       )}
@@ -1391,7 +1391,7 @@ export default function TitleCardGenerator() {
                       <span
                         className={`text-xs ${
                           isActive
-                            ? "font-bold text-[#1C0357]"
+                            ? "font-bold text-primary"
                             : isDone
                               ? "text-green-700"
                               : "text-gray-400"
@@ -1411,7 +1411,7 @@ export default function TitleCardGenerator() {
                           <div className="mt-1.5">
                             <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200">
                               <div
-                                className="h-full rounded-full bg-[#F538BC] transition-[width] duration-150"
+                                className="h-full rounded-full bg-accent transition-[width] duration-150"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -1452,7 +1452,7 @@ export default function TitleCardGenerator() {
         </div>
 
         <div className="rounded-xl border border-gray-200 p-3">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#1C0357]/70">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-primary/70">
             Publishing queue
           </span>
           <p className="mb-2 text-xs text-gray-500">
@@ -1462,7 +1462,7 @@ export default function TitleCardGenerator() {
           <button
             onClick={addToQueue}
             disabled={queuing || recording || publishing}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1C0357] bg-white px-4 py-2.5 text-sm font-bold text-[#1C0357] transition-colors hover:bg-[#1C0357] hover:text-white disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-primary bg-white px-4 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white disabled:opacity-50"
           >
             <ListChecks className="h-4 w-4" />
             {queuing
@@ -1476,7 +1476,7 @@ export default function TitleCardGenerator() {
           <button
             onClick={addTeaserToQueue}
             disabled={queuing || recording || publishing}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-[#F538BC]/40 bg-[#F538BC]/5 px-4 py-2.5 text-sm font-bold text-[#F538BC] transition-colors hover:bg-[#F538BC] hover:text-white disabled:opacity-50"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/40 bg-accent/5 px-4 py-2.5 text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-white disabled:opacity-50"
           >
             <Smartphone className="h-4 w-4" />
             Save teaser (TikTok & IG)
@@ -1516,8 +1516,8 @@ export default function TitleCardGenerator() {
 
       <div className="rounded-2xl border border-gray-200 bg-[#FAF3E8]/40 p-4">
         <div className="flex items-center gap-2 border-b border-gray-200/70 pb-3">
-          <Film className="h-4 w-4 text-[#F538BC]" />
-          <span className="text-sm font-bold text-[#1C0357]">Live preview</span>
+          <Film className="h-4 w-4 text-accent" />
+          <span className="text-sm font-bold text-primary">Live preview</span>
         </div>
         <div className="mt-4 overflow-hidden rounded-xl shadow-lg">
           <canvas

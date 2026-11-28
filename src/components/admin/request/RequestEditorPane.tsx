@@ -17,7 +17,7 @@ interface RequestEditorPaneProps {
 
 const PaneFallback = () => (
   <div className="flex items-center justify-center py-24">
-    <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+    <Loader2 className="h-8 w-8 animate-spin text-primary" />
   </div>
 );
 
@@ -41,7 +41,7 @@ const RequestEditorPane: React.FC<RequestEditorPaneProps> = ({ requestId, mode, 
               onClick={() => onModeChange(tab.id)}
               className={cn(
                 'flex items-center gap-2 px-4 h-9 rounded-xl font-bold text-sm transition-colors',
-                active ? 'bg-[#1C0357] text-white shadow-sm' : 'text-[#1C0357] hover:bg-gray-100'
+                active ? 'bg-primary text-white shadow-sm' : 'text-primary hover:bg-gray-100'
               )}
             >
               <Icon className="h-4 w-4" />

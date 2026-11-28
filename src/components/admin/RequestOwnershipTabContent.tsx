@@ -194,7 +194,7 @@ const RequestOwnershipTabContent: React.FC = () => {
   return (
     <Card className="shadow-lg bg-white rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-xl text-[#1C0357] flex items-center">
+        <CardTitle className="text-xl text-primary flex items-center">
           <User className="mr-2 h-5 w-5" />
           Manage Request Ownership
         </CardTitle>
@@ -213,8 +213,8 @@ const RequestOwnershipTabContent: React.FC = () => {
         <div className="space-y-6">
           {/* Step 1: Search for User */}
           <div>
-            <h3 className="font-semibold text-md text-[#1C0357] mb-2 flex items-center">
-              <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">1</span>
+            <h3 className="font-semibold text-md text-primary mb-2 flex items-center">
+              <span className="bg-secondary text-primary rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">1</span>
               Find User by Email
             </h3>
             <div className="flex gap-2">
@@ -251,7 +251,7 @@ const RequestOwnershipTabContent: React.FC = () => {
                   <div
                     key={user.id}
                     className={`flex items-center justify-between p-3 border rounded-md cursor-pointer transition-colors ${
-                      selectedUser?.id === user.id ? 'bg-[#D1AAF2]/20 border-[#1C0357]' : 'bg-gray-50 hover:bg-gray-100'
+                      selectedUser?.id === user.id ? 'bg-secondary/20 border-primary' : 'bg-gray-50 hover:bg-gray-100'
                     }`}
                     onClick={() => handleSelectUser(user)}
                   >
@@ -270,13 +270,13 @@ const RequestOwnershipTabContent: React.FC = () => {
           {/* Step 2: Select Requests to Link */}
           {selectedUser && (
             <div>
-              <h3 className="font-semibold text-md text-[#1C0357] mb-2 flex items-center">
-                <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">2</span>
+              <h3 className="font-semibold text-md text-primary mb-2 flex items-center">
+                <span className="bg-secondary text-primary rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">2</span>
                 Select Requests for {selectedUser.email}
               </h3>
               {loading ? (
                 <div className="flex items-center justify-center h-24">
-                  <Loader2 className="mr-2 h-6 w-6 animate-spin text-[#1C0357]" />
+                  <Loader2 className="mr-2 h-6 w-6 animate-spin text-primary" />
                   <p className="text-gray-600">Loading requests...</p>
                 </div>
               ) : userRequests.length === 0 ? (
@@ -325,14 +325,14 @@ const RequestOwnershipTabContent: React.FC = () => {
           {/* Step 3: Link Selected Requests */}
           {selectedUser && selectedRequestsToLink.length > 0 && (
             <div>
-              <h3 className="font-semibold text-md text-[#1C0357] mb-2 flex items-center">
-                <span className="bg-[#D1AAF2] text-[#1C0357] rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">3</span>
+              <h3 className="font-semibold text-md text-primary mb-2 flex items-center">
+                <span className="bg-secondary text-primary rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">3</span>
                 Confirm Link
               </h3>
               <Button
                 onClick={handleLinkRequests}
                 disabled={loading || selectedRequestsToLink.length === 0}
-                className="w-full bg-[#1C0357] hover:bg-[#1C0357]/90 text-white h-10 px-4"
+                className="w-full bg-primary hover:bg-primary/90 text-white h-10 px-4"
               >
                 {loading ? (
                   <>

@@ -352,11 +352,11 @@ const ClientTrackView = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#D1AAF2] to-[#F1E14F]/30">
+      <div className="min-h-screen bg-gradient-to-b from-secondary to-[#F1E14F]/30">
         <Header />
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1C0357] mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
             <p>Loading your track details...</p>
           </div>
         </div>
@@ -385,13 +385,13 @@ const ClientTrackView = () => {
     }[deniedReason];
 
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#D1AAF2] to-[#F1E14F]/30">
+      <div className="min-h-screen bg-gradient-to-b from-secondary to-[#F1E14F]/30">
         <Header />
         <div className="max-w-xl mx-auto px-4 py-24">
-          <Card className="shadow-xl border-2 border-[#1C0357]/10">
+          <Card className="shadow-xl border-2 border-primary/10">
             <CardContent className="p-8 text-center">
-              <FileAudio className="mx-auto h-14 w-14 text-[#1C0357]/40" />
-              <h3 className="mt-4 text-2xl font-bold text-[#1C0357]">{copy.title}</h3>
+              <FileAudio className="mx-auto h-14 w-14 text-primary/40" />
+              <h3 className="mt-4 text-2xl font-bold text-primary">{copy.title}</h3>
               <p className="mt-2 text-gray-600">{copy.body}</p>
 
               {userSession?.user?.email && (
@@ -410,7 +410,7 @@ const ClientTrackView = () => {
                 </div>
               ) : (
                 <form onSubmit={handleEmailMeLink} className="mt-6 text-left">
-                  <label htmlFor="recovery-email" className="text-sm font-medium text-[#1C0357]">
+                  <label htmlFor="recovery-email" className="text-sm font-medium text-primary">
                     Email me my link
                   </label>
                   <div className="mt-2 flex flex-col sm:flex-row gap-2">
@@ -427,7 +427,7 @@ const ClientTrackView = () => {
                     <Button
                       type="submit"
                       disabled={isSendingLink}
-                      className="bg-[#1C0357] hover:bg-[#1C0357]/90 text-white"
+                      className="bg-primary hover:bg-primary/90 text-white"
                     >
                       {isSendingLink ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4 mr-2" />}
                       Send link
@@ -441,12 +441,12 @@ const ClientTrackView = () => {
 
               <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
                 {userSession ? (
-                  <Button onClick={handleSwitchAccount} className="bg-white border border-[#1C0357] text-[#1C0357] hover:bg-[#1C0357]/5">
+                  <Button onClick={handleSwitchAccount} className="bg-white border border-primary text-primary hover:bg-primary/5">
                     <ArrowRight className="h-4 w-4 mr-2" />
                     Switch account
                   </Button>
                 ) : (
-                  <Button onClick={() => navigate(loginHref)} className="bg-white border border-[#1C0357] text-[#1C0357] hover:bg-[#1C0357]/5">
+                  <Button onClick={() => navigate(loginHref)} className="bg-white border border-primary text-primary hover:bg-primary/5">
                     <LogIn className="h-4 w-4 mr-2" />
                     Sign in
                   </Button>
@@ -460,7 +460,7 @@ const ClientTrackView = () => {
                 Still stuck?{' '}
                 <a
                   href={`mailto:pianobackingsbydaniele@gmail.com?subject=${encodeURIComponent('Help with my track link')}&body=${encodeURIComponent(`Hi Daniele, I can't open my track page. The link I have is: ${window.location.href}`)}`}
-                  className="font-medium text-[#F538BC] hover:underline"
+                  className="font-medium text-accent hover:underline"
                 >
                   Email Daniele
                 </a>{' '}
@@ -482,7 +482,7 @@ const ClientTrackView = () => {
   const displayedSuggestedCost = request.final_price !== null ? request.final_price.toFixed(2) : calculatedTotalCost.toFixed(2);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#D1AAF2] to-[#F1E14F]/30">
+    <div className="min-h-screen bg-gradient-to-b from-secondary to-[#F1E14F]/30">
       <Seo 
         title={`${request.song_title} - Track Details | Piano Backings by Daniele`}
         description={`View details and download your custom piano backing track for "${request.song_title}" by ${request.musical_or_artist}.`}
@@ -499,19 +499,19 @@ const ClientTrackView = () => {
           >
             ← {userSession ? 'Back to Dashboard' : 'Back to home'}
           </Button>
-          <h1 className="text-3xl font-bold text-[#1C0357]">Your Track Order</h1>
-          <p className="text-lg text-[#1C0357]/90">Order details and download</p>
+          <h1 className="text-3xl font-bold text-primary">Your Track Order</h1>
+          <p className="text-lg text-primary/90">Order details and download</p>
         </div>
         
-        <Card className="shadow-lg mb-6 border-2 border-[#1C0357]/20">
-          <CardHeader className="bg-gradient-to-r from-[#D1AAF2] to-[#F1E14F] py-6">
+        <Card className="shadow-lg mb-6 border-2 border-primary/20">
+          <CardHeader className="bg-gradient-to-r from-secondary to-[#F1E14F] py-6">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
-                <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+                <CardTitle className="text-2xl text-primary flex items-center">
                   <Music className="mr-2 h-6 w-6" />
                   {request.song_title}
                 </CardTitle>
-                <p className="text-[#1C0357]/90 mt-1">
+                <p className="text-primary/90 mt-1">
                   {request.musical_or_artist}
                 </p>
               </div>
@@ -526,7 +526,7 @@ const ClientTrackView = () => {
           <CardContent className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div>
-                <h3 className="font-semibold text-lg mb-4 text-[#1C0357] flex items-center">
+                <h3 className="font-semibold text-lg mb-4 text-primary flex items-center">
                   <User className="mr-2 h-5 w-5" />
                   Your Information
                 </h3>
@@ -553,7 +553,7 @@ const ClientTrackView = () => {
               </div>
               
               <div>
-                <h3 className="font-semibold text-lg mb-4 text-[#1C0357] flex items-center">
+                <h3 className="font-semibold text-lg mb-4 text-primary flex items-center">
                   <Target className="mr-2 h-5 w-5" />
                   Track Details
                 </h3>
@@ -590,10 +590,10 @@ const ClientTrackView = () => {
               </div>
             </div>
             
-            <Card className="border-2 border-dashed border-[#1C0357]/30 bg-[#D1AAF2]/10 mb-8">
+            <Card className="border-2 border-dashed border-primary/30 bg-secondary/10 mb-8">
               <CardContent className="p-6">
                 <div className="text-center">
-                  <h3 className="text-xl font-bold text-[#1C0357] mb-2 flex items-center justify-center">
+                  <h3 className="text-xl font-bold text-primary mb-2 flex items-center justify-center">
                     {request.status === 'completed' ? (
                       <>
                         <Play className="mr-2 h-5 w-5 text-green-600" />
@@ -615,7 +615,7 @@ const ClientTrackView = () => {
                           <div key={track.url} className="flex flex-col items-center">
                             <Button 
                               onClick={() => downloadTrack(track.url, track.caption || `${request.song_title}.mp3`)}
-                              className="bg-[#1C0357] hover:bg-[#1C0357]/90 text-white px-8 py-3 text-lg w-full md:w-auto"
+                              className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-lg w-full md:w-auto"
                               size="lg"
                             >
                               <Download className="mr-2 h-5 w-5" />
@@ -740,7 +740,7 @@ const ClientTrackView = () => {
                 </CardContent>
               </Card>
             ) : (
-              <Card className="bg-gradient-to-br from-[#1C0357] to-[#D1AAF2] text-white mb-8">
+              <Card className="bg-gradient-to-br from-primary to-secondary text-white mb-8">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold mb-4 flex items-center">
                     <Banknote className="mr-2 h-5 w-5" />
@@ -763,7 +763,7 @@ const ClientTrackView = () => {
                           rel="noopener noreferrer"
                           className="block"
                         >
-                          <Button className="w-full bg-white text-[#1C0357] hover:bg-gray-100 flex items-center justify-center">
+                          <Button className="w-full bg-white text-primary hover:bg-gray-100 flex items-center justify-center">
                             <Coffee className="mr-2 h-5 w-5" />
                             Buy Me a Coffee (Preferred)
                           </Button>
@@ -816,7 +816,7 @@ const ClientTrackView = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg text-[#1C0357] flex items-center">
+                  <CardTitle className="text-lg text-primary flex items-center">
                     <Zap className="mr-2 h-5 w-5" />
                     Additional Services
                   </CardTitle>
@@ -824,7 +824,7 @@ const ClientTrackView = () => {
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {normalizedAdditionalServices.length > 0 ? normalizedAdditionalServices.map((service: string, index: number) => (
-                      <Badge key={index} variant="secondary" className="capitalize bg-[#D1AAF2] text-[#1C0357]">
+                      <Badge key={index} variant="secondary" className="capitalize bg-secondary text-primary">
                         {service.replace('-', ' ')}
                       </Badge>
                     )) : (
@@ -836,7 +836,7 @@ const ClientTrackView = () => {
               
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg text-[#1C0357] flex items-center">
+                  <CardTitle className="text-lg text-primary flex items-center">
                     <MessageSquare className="mr-2 h-5 w-5" />
                     Special Requests
                   </CardTitle>
@@ -852,7 +852,7 @@ const ClientTrackView = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg text-[#1C0357] flex items-center">
+                  <CardTitle className="text-lg text-primary flex items-center">
                     <Key className="mr-2 h-5 w-5" />
                     Musical Information
                   </CardTitle>
@@ -875,7 +875,7 @@ const ClientTrackView = () => {
               
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg text-[#1C0357] flex items-center">
+                  <CardTitle className="text-lg text-primary flex items-center">
                     <LinkIcon className="mr-2 h-5 w-5" />
                     References
                   </CardTitle>
@@ -946,7 +946,7 @@ const ClientTrackView = () => {
         </Card>
         
         {showLoginPrompt && !userSession && (
-          <Card className="shadow-lg mb-6 bg-[#1C0357] text-white border-[#1C0357] relative">
+          <Card className="shadow-lg mb-6 bg-primary text-white border-primary relative">
             <CardContent className="p-6 text-center">
               <h3 className="text-2xl font-bold mb-4 flex items-center justify-center">
                 <UserPlus className="mr-3 h-6 w-6" />
@@ -974,7 +974,7 @@ const ClientTrackView = () => {
                 </Button>
                 <Button 
                   onClick={() => navigate(loginHref)}
-                  className="bg-white text-[#1C0357] hover:bg-gray-200 text-base px-6 py-3"
+                  className="bg-white text-primary hover:bg-gray-200 text-base px-6 py-3"
                 >
                   Sign In with Email
                 </Button>
@@ -1002,7 +1002,7 @@ const ClientTrackView = () => {
             <div className="flex flex-wrap gap-2">
               <Button 
                 onClick={() => navigate(`/admin/request/${id}/edit`)}
-                className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                className="bg-primary hover:bg-primary/90"
               >
                 Edit Request
               </Button>

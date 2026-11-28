@@ -122,7 +122,7 @@ const ReportsSection = () => {
   if (loading) {
     return (
       <div className="w-full flex items-center justify-center py-24">
-        <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -148,26 +148,26 @@ const ReportsSection = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg border-l-4 border-[#F538BC] bg-white rounded-2xl">
+        <Card className="shadow-lg border-l-4 border-accent bg-white rounded-2xl">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-widest text-gray-400">Conversion Rate</p>
-              <p className="text-3xl font-black text-[#F538BC] mt-1">{stats.conversionRate.toFixed(0)}%</p>
+              <p className="text-3xl font-black text-accent mt-1">{stats.conversionRate.toFixed(0)}%</p>
               <p className="text-[10px] font-bold text-gray-400 mt-1">requests → paid</p>
             </div>
-            <div className="h-12 w-12 rounded-2xl bg-[#F538BC]/10 flex items-center justify-center text-[#F538BC]">
+            <div className="h-12 w-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
               <TrendingUp size={24} />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg border-l-4 border-[#1C0357] bg-white rounded-2xl">
+        <Card className="shadow-lg border-l-4 border-primary bg-white rounded-2xl">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-widest text-gray-400">Unique Clients</p>
-              <p className="text-3xl font-black text-[#1C0357] mt-1">{stats.uniqueClients}</p>
+              <p className="text-3xl font-black text-primary mt-1">{stats.uniqueClients}</p>
             </div>
-            <div className="h-12 w-12 rounded-2xl bg-[#1C0357]/5 flex items-center justify-center text-[#1C0357]">
+            <div className="h-12 w-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
               <Users size={24} />
             </div>
           </CardContent>
@@ -190,7 +190,7 @@ const ReportsSection = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <Card className="shadow-lg bg-white rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-lg font-black text-[#1C0357]">Revenue — Last 6 Months</CardTitle>
+            <CardTitle className="text-lg font-black text-primary">Revenue — Last 6 Months</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={260}>
@@ -207,7 +207,7 @@ const ReportsSection = () => {
 
         <Card className="shadow-lg bg-white rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-lg font-black text-[#1C0357]">Request Volume — Last 10 Weeks</CardTitle>
+            <CardTitle className="text-lg font-black text-primary">Request Volume — Last 10 Weeks</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={260}>
@@ -226,7 +226,7 @@ const ReportsSection = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <Card className="shadow-lg bg-white rounded-2xl lg:col-span-1">
           <CardHeader>
-            <CardTitle className="text-lg font-black text-[#1C0357]">Revenue by Tier</CardTitle>
+            <CardTitle className="text-lg font-black text-primary">Revenue by Tier</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
@@ -246,8 +246,8 @@ const ReportsSection = () => {
 
         <Card className="shadow-lg bg-white rounded-2xl lg:col-span-1">
           <CardHeader>
-            <CardTitle className="text-lg font-black text-[#1C0357] flex items-center gap-2">
-              <Music size={18} className="text-[#F538BC]" /> Most Requested Songs
+            <CardTitle className="text-lg font-black text-primary flex items-center gap-2">
+              <Music size={18} className="text-accent" /> Most Requested Songs
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -258,7 +258,7 @@ const ReportsSection = () => {
                 {stats.topSongs.map(([song, count]) => (
                   <li key={song} className="flex items-center justify-between text-sm">
                     <span className="font-bold text-gray-700 truncate pr-4">{song}</span>
-                    <span className="font-black text-[#1C0357] bg-[#1C0357]/5 rounded-full px-3 py-0.5 flex-shrink-0">{count}×</span>
+                    <span className="font-black text-primary bg-primary/5 rounded-full px-3 py-0.5 flex-shrink-0">{count}×</span>
                   </li>
                 ))}
               </ul>
@@ -268,7 +268,7 @@ const ReportsSection = () => {
 
         <Card className="shadow-lg bg-white rounded-2xl lg:col-span-1 border-2 border-orange-100">
           <CardHeader>
-            <CardTitle className="text-lg font-black text-[#1C0357] flex items-center gap-2">
+            <CardTitle className="text-lg font-black text-primary flex items-center gap-2">
               <AlertTriangle size={18} className="text-orange-500" /> Unpaid Follow-ups
             </CardTitle>
           </CardHeader>

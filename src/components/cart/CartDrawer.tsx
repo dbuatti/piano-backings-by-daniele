@@ -91,7 +91,7 @@ const CartDrawer = () => {
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetContent side="right" className="w-full sm:max-w-md flex flex-col p-0 gap-0">
         <SheetHeader className="px-6 pt-6 pb-4 border-b text-left">
-          <SheetTitle className="text-2xl font-black text-[#1C0357] tracking-tight flex items-center gap-2">
+          <SheetTitle className="text-2xl font-black text-primary tracking-tight flex items-center gap-2">
             <ShoppingCart className="h-6 w-6" /> Your Cart
           </SheetTitle>
           <SheetDescription>
@@ -105,7 +105,7 @@ const CartDrawer = () => {
               <Music className="h-8 w-8 text-gray-300" />
             </div>
             <p className="text-gray-500 font-medium">Browse the library and add the tracks you need.</p>
-            <Button asChild className="rounded-xl bg-[#1C0357] hover:bg-[#2D0B8C] font-bold" onClick={() => setOpen(false)}>
+            <Button asChild className="rounded-xl bg-primary hover:bg-primary/90 font-bold" onClick={() => setOpen(false)}>
               <Link to="/shop">Browse the Shop</Link>
             </Button>
           </div>
@@ -116,13 +116,13 @@ const CartDrawer = () => {
                 <li key={item.productId} className="px-6 py-4 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-black text-[#1C0357] leading-snug">{item.title}</p>
+                      <p className="font-black text-primary leading-snug">{item.title}</p>
                       <p className="text-xs text-gray-500 font-medium truncate">
                         {[item.artistName, item.variantLabel].filter(Boolean).join(' · ')}
                       </p>
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
-                      <span className="font-black text-[#1C0357]">{money(item.price)}</span>
+                      <span className="font-black text-primary">{money(item.price)}</span>
                       <Button
                         variant="ghost"
                         size="icon"
@@ -135,7 +135,7 @@ const CartDrawer = () => {
                     </div>
                   </div>
                   {canHaveSheetMusic(item) && (
-                    <label className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/60 p-3 cursor-pointer hover:border-[#F538BC]/40">
+                    <label className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/60 p-3 cursor-pointer hover:border-accent/40">
                       <Checkbox
                         checked={item.includeSheetMusic}
                         onCheckedChange={(v) => setSheetMusic(item.productId, v === true)}
@@ -143,7 +143,7 @@ const CartDrawer = () => {
                         aria-label={`Add custom sheet music for ${item.title}`}
                       />
                       <span className="flex-1 text-sm">
-                        <span className="font-bold text-[#1C0357] flex items-center gap-1.5">
+                        <span className="font-bold text-primary flex items-center gap-1.5">
                           <FileText className="h-3.5 w-3.5" /> Add custom sheet music
                           <span className="ml-auto font-black">+{money(SHOP_SHEET_MUSIC_PRICE)}</span>
                         </span>
@@ -189,7 +189,7 @@ const CartDrawer = () => {
                     <span>Promo {promo.code}</span><span>−{money(promo.discountAmount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-lg font-black text-[#1C0357] pt-1">
+                <div className="flex justify-between text-lg font-black text-primary pt-1">
                   <span>Total</span><span>{money(total)} <span className="text-xs text-gray-400">{currency}</span></span>
                 </div>
               </div>
@@ -197,7 +197,7 @@ const CartDrawer = () => {
               <Button
                 onClick={checkout}
                 disabled={isCheckingOut}
-                className="w-full h-12 rounded-xl bg-[#1C0357] hover:bg-[#2D0B8C] text-base font-black"
+                className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-base font-black"
               >
                 {isCheckingOut ? <Loader2 className="h-5 w-5 animate-spin" /> : total === 0 ? 'Complete Order' : `Checkout — ${money(total)}`}
               </Button>

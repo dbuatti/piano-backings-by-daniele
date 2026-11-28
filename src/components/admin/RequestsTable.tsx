@@ -84,7 +84,7 @@ const RequestsTable: React.FC<RequestsTableProps> = ({
   return (
     <Card className="shadow-lg mb-6 bg-white rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-2xl text-[#1C0357] flex items-center justify-between flex-wrap gap-4">
+        <CardTitle className="text-2xl text-primary flex items-center justify-between flex-wrap gap-4">
           <span className="flex items-center">
             <FileAudio className="mr-2 h-5 w-5" />
             Backing Requests
@@ -93,7 +93,7 @@ const RequestsTable: React.FC<RequestsTableProps> = ({
             <Button 
               onClick={() => exportRequestsToCSV(filteredRequests)}
               variant="outline"
-              className="flex items-center border-[#1C0357] text-[#1C0357]"
+              className="flex items-center border-primary text-primary"
               size="sm"
               disabled={filteredRequests.length === 0}
             >
@@ -109,14 +109,14 @@ const RequestsTable: React.FC<RequestsTableProps> = ({
               {selectedRequests.length === filteredRequests.length && filteredRequests.length > 0 ? 'Deselect All' : 'Select All'}
             </Button>
             {selectedRequests.length > 0 && (
-              <div className="flex items-center gap-2 bg-[#D1AAF2] px-4 py-2 rounded-lg text-[#1C0357] border border-[#1C0357]/20">
+              <div className="flex items-center gap-2 bg-secondary px-4 py-2 rounded-lg text-primary border border-primary/20">
                 <span className="font-medium">Selected: {selectedRequests.length}</span>
                 <span className="font-bold">Total: ${totalCost.toFixed(2)}</span>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button 
                       variant="default" 
-                      className="bg-[#1C0357] hover:bg-[#1C0357]/90 flex items-center text-white"
+                      className="bg-primary hover:bg-primary/90 flex items-center text-white"
                       size="sm"
                     >
                       <MoreHorizontal className="w-4 h-4 mr-2" />
@@ -145,18 +145,24 @@ const RequestsTable: React.FC<RequestsTableProps> = ({
       </CardHeader>
       <CardContent>
         {loading ? (
-          <div className="flex items-center justify-center h-64">
-            <div className="flex flex-col items-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1C0357] mb-4"></div>
-              <p>Loading requests...</p>
-            </div>
+          <div className="space-y-2 p-2" aria-busy="true" aria-live="polite">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="flex items-center gap-4 py-3 border-b last:border-0">
+                <div className="h-4 w-4 rounded bg-muted animate-pulse" />
+                <div className="h-4 w-24 rounded bg-muted animate-pulse" />
+                <div className="h-4 w-40 rounded bg-muted animate-pulse" />
+                <div className="h-4 w-32 rounded bg-muted animate-pulse" />
+                <div className="h-4 w-20 rounded bg-muted animate-pulse ml-auto" />
+              </div>
+            ))}
+            <span className="sr-only">Loading requests…</span>
           </div>
         ) : (
           <div className="border rounded-md overflow-x-auto">
             <Table className="min-w-[1200px]">
-              <TableHeader className="bg-[#1C0357] text-white">
-                <TableRow className="hover:bg-[#1C0357]">
-                  <TableHead className="w-[50px] text-white"><input type="checkbox" checked={selectedRequests.length === filteredRequests.length && filteredRequests.length > 0} onChange={handleSelectAll} className="h-4 w-4"/></TableHead>
+              <TableHeader className="bg-primary text-white">
+                <TableRow className="hover:bg-primary">
+                  <TableHead className="w-[50px] text-white"><input type="checkbox" aria-label="Select all requests" checked={selectedRequests.length === filteredRequests.length && filteredRequests.length > 0} onChange={handleSelectAll} className="h-4 w-4"/></TableHead>
                   <TableHead className="w-[120px] text-white"><div className="flex items-center"><CalendarDays className="w-4 h-4 mr-2" />Date</div></TableHead>
                   <TableHead className="text-white"><div className="flex items-center"><User className="w-4 h-4 mr-2" />Client</div></TableHead>
                   <TableHead className="text-white"><div className="flex items-center"><Music className="w-4 h-4 mr-2" />Song</div></TableHead>

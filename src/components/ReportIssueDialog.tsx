@@ -167,7 +167,7 @@ const ReportIssueDialog: React.FC<ReportIssueDialogProps> = ({ open: dialogOpen,
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" disabled={submitIssueMutation.isPending} className="bg-[#1C0357] hover:bg-[#1C0357]/90">
+              <Button type="submit" disabled={submitIssueMutation.isPending} className="bg-primary hover:bg-primary/90">
                 {submitIssueMutation.isPending ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

@@ -58,7 +58,7 @@ const Highlight: React.FC<{ text: string; query?: string }> = ({ text, query }) 
   while (idx !== -1) {
     if (idx > i) parts.push(text.slice(i, idx));
     parts.push(
-      <mark key={idx} className="bg-[#F538BC]/15 text-[#1C0357] rounded-sm px-0.5">
+      <mark key={idx} className="bg-accent/15 text-primary rounded-sm px-0.5">
         {text.slice(idx, idx + q.length)}
       </mark>
     );
@@ -91,13 +91,13 @@ const SortableHeader: React.FC<{ col: string; label: string; right?: boolean; cu
       aria-label={`Sort by ${label} ${dir === 'asc' ? 'descending' : 'ascending'}`}
       className={cn("inline-flex items-center gap-1 group", right && "justify-end w-full")}
     >
-      <span className={cn("text-[10px] font-black uppercase tracking-[0.2em] transition-colors", active ? "text-[#1C0357]" : "text-gray-400 group-hover:text-[#1C0357]")}>
+      <span className={cn("text-[10px] font-black uppercase tracking-[0.2em] transition-colors", active ? "text-primary" : "text-gray-400 group-hover:text-primary")}>
         {label}
       </span>
       {active ? (
-        dir === 'asc' ? <ArrowUp className="h-3 w-3 text-[#F538BC]" /> : <ArrowDown className="h-3 w-3 text-[#F538BC]" />
+        dir === 'asc' ? <ArrowUp className="h-3 w-3 text-accent" /> : <ArrowDown className="h-3 w-3 text-accent" />
       ) : (
-        <ArrowUpDown className="h-3 w-3 text-gray-300 group-hover:text-[#F538BC] transition-colors" />
+        <ArrowUpDown className="h-3 w-3 text-gray-300 group-hover:text-accent transition-colors" />
       )}
     </button>
   );
@@ -113,7 +113,7 @@ const RowCartButton: React.FC<{ row: TableRow; onViewDetails: ProductTableProps[
       <Button
         variant="outline"
         onClick={(e) => { e.stopPropagation(); onViewDetails(product, variants); }}
-        className={cn(className, "border-[#1C0357]/20 text-[#1C0357]")}
+        className={cn(className, "border-primary/20 text-primary")}
       >
         {inCartCount > 0 ? <><Check size={14} className="mr-1.5" /> {inCartCount} in cart</> : <>Choose <ChevronRight size={14} className="ml-1" /></>}
       </Button>
@@ -121,7 +121,7 @@ const RowCartButton: React.FC<{ row: TableRow; onViewDetails: ProductTableProps[
   }
   if (isInCart(product.id)) {
     return (
-      <Button variant="outline" onClick={(e) => { e.stopPropagation(); onAddToCart(product); }} className={cn(className, "border-[#1C0357]/20 text-[#1C0357]")}>
+      <Button variant="outline" onClick={(e) => { e.stopPropagation(); onAddToCart(product); }} className={cn(className, "border-primary/20 text-primary")}>
         <Check size={14} className="mr-1.5" /> In cart
       </Button>
     );
@@ -130,7 +130,7 @@ const RowCartButton: React.FC<{ row: TableRow; onViewDetails: ProductTableProps[
     <Button
       onClick={(e) => { e.stopPropagation(); onAddToCart(product); }}
       aria-label={`Add ${product.title} to cart`}
-      className={cn(className, "bg-[#1C0357] hover:bg-[#1C0357]/90")}
+      className={cn(className, "bg-primary hover:bg-primary/90")}
     >
       <ShoppingCart size={14} className="mr-1.5" /> Add
     </Button>
@@ -169,11 +169,11 @@ const TableRowView: React.FC<{ row: TableRow; onViewDetails: ProductTableProps['
       {/* Desktop row */}
       <div className={cn("hidden lg:grid gap-4 px-6 py-4 items-center transition-colors hover:bg-gray-50/80", GRID_COLS)}>
         <div className="min-w-0">
-          <p className="truncate"><SongTitle href={href} className="font-black text-[#1C0357] text-sm group-hover:text-[#F538BC] transition-colors"><Highlight text={product.title} query={searchTerm} /></SongTitle></p>
+          <p className="truncate"><SongTitle href={href} className="font-black text-primary text-sm group-hover:text-accent transition-colors"><Highlight text={product.title} query={searchTerm} /></SongTitle></p>
           <div className="flex items-center gap-1.5 mt-1">
-            {isNew && <Badge className="bg-[#F538BC] text-white border-none text-[9px] font-black h-4 px-1.5">NEW</Badge>}
+            {isNew && <Badge className="bg-accent text-white border-none text-[9px] font-black h-4 px-1.5">NEW</Badge>}
             {isMulti && (
-              <span className="inline-flex items-center rounded-full bg-[#1C0357]/5 border border-[#1C0357]/10 text-[#1C0357] text-[9px] font-bold px-1.5 py-px">
+              <span className="inline-flex items-center rounded-full bg-primary/5 border border-primary/10 text-primary text-[9px] font-bold px-1.5 py-px">
                 {variants.length} versions
               </span>
             )}
@@ -191,7 +191,7 @@ const TableRowView: React.FC<{ row: TableRow; onViewDetails: ProductTableProps['
           {quality.label}
         </span>
         <p className="text-sm text-gray-600 font-semibold">{duration || '—'}</p>
-        <p className="text-sm font-black text-[#1C0357] text-right whitespace-nowrap">{priceLabel}</p>
+        <p className="text-sm font-black text-primary text-right whitespace-nowrap">{priceLabel}</p>
         <div className="flex items-center justify-end gap-2">
           <PreviewButton variant={product} />
           <RowCartButton row={row} onViewDetails={onViewDetails} onAddToCart={onAddToCart} isInCart={isInCart} className="h-9 px-4 text-xs font-black rounded-lg shadow-sm active:scale-[0.98] transition-all" />
@@ -202,15 +202,15 @@ const TableRowView: React.FC<{ row: TableRow; onViewDetails: ProductTableProps['
       <div className="lg:hidden p-4 transition-colors hover:bg-gray-50/80">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="leading-snug"><SongTitle href={href} className="font-black text-[#1C0357] text-base"><Highlight text={product.title} query={searchTerm} /></SongTitle></p>
+            <p className="leading-snug"><SongTitle href={href} className="font-black text-primary text-base"><Highlight text={product.title} query={searchTerm} /></SongTitle></p>
             <p className="text-xs font-bold text-gray-500 mt-0.5 truncate"><Highlight text={product.artist_name || 'Various Artists'} query={searchTerm} /></p>
           </div>
           <PreviewButton variant={product} />
         </div>
         <div className="flex flex-wrap items-center gap-1.5 mt-3">
-          {isNew && <Badge className="bg-[#F538BC] text-white border-none text-[9px] font-black h-4 px-1.5">NEW</Badge>}
+          {isNew && <Badge className="bg-accent text-white border-none text-[9px] font-black h-4 px-1.5">NEW</Badge>}
           {isMulti && (
-            <span className="inline-flex items-center rounded-full bg-[#1C0357]/5 border border-[#1C0357]/10 text-[#1C0357] text-[9px] font-bold px-1.5 py-px">
+            <span className="inline-flex items-center rounded-full bg-primary/5 border border-primary/10 text-primary text-[9px] font-bold px-1.5 py-px">
               {variants.length} versions
             </span>
           )}
@@ -224,7 +224,7 @@ const TableRowView: React.FC<{ row: TableRow; onViewDetails: ProductTableProps['
             </Badge>
           )}
           {voiceLabel !== '—' && (
-            <Badge variant="secondary" className="bg-[#D1AAF2]/10 text-[#1C0357] text-[10px] px-2 py-0.5 border-none font-bold">
+            <Badge variant="secondary" className="bg-secondary/10 text-primary text-[10px] px-2 py-0.5 border-none font-bold">
               {voiceLabel}
             </Badge>
           )}
@@ -239,7 +239,7 @@ const TableRowView: React.FC<{ row: TableRow; onViewDetails: ProductTableProps['
           </span>
         </div>
         <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-          <p className="text-lg font-black text-[#1C0357]">{priceLabel}</p>
+          <p className="text-lg font-black text-primary">{priceLabel}</p>
           <RowCartButton row={row} onViewDetails={onViewDetails} onAddToCart={onAddToCart} isInCart={isInCart} className="h-10 px-6 text-xs font-black rounded-xl shadow-sm active:scale-[0.98] transition-all" />
         </div>
       </div>
@@ -280,7 +280,7 @@ const ProductTable: React.FC<ProductTableProps> = ({ rows, currentSort, onSort, 
             letterGroups.map(g => (
               <React.Fragment key={g.letter}>
                 <div id={`letter-${g.letter}`} className="scroll-mt-40 px-4 lg:px-6 py-1.5 flex items-center gap-3 border-y border-gray-100 bg-gray-50/60">
-                  <span className="text-sm font-black text-[#1C0357] tracking-tight w-5 flex-shrink-0">{g.letter}</span>
+                  <span className="text-sm font-black text-primary tracking-tight w-5 flex-shrink-0">{g.letter}</span>
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300">{g.rows.length}</span>
                 </div>
                 {g.rows.map(row => (

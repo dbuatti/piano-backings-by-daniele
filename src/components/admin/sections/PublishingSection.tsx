@@ -309,7 +309,7 @@ function SlotSettings({
   return (
     <Card className="bg-white border-none shadow-sm rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-lg font-bold text-[#1C0357] flex items-center gap-2">
+        <CardTitle className="text-lg font-bold text-primary flex items-center gap-2">
           <CalendarClock className="h-5 w-5" /> Publishing cadence
         </CardTitle>
       </CardHeader>
@@ -321,12 +321,12 @@ function SlotSettings({
         {forecast && (
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-gray-100 bg-gray-50/60 px-3 py-2 text-sm">
             <span className="text-gray-500">
-              Next upload <span className="font-semibold text-[#1C0357]">{formatWhen(forecast.next.toISOString(), final('timezone'))}</span>
+              Next upload <span className="font-semibold text-primary">{formatWhen(forecast.next.toISOString(), final('timezone'))}</span>
             </span>
             {forecast.last && (
               <span className="text-gray-500">
                 {pendingCount} queued · last lands{' '}
-                <span className="font-semibold text-[#1C0357]">{formatWhen(forecast.last.toISOString(), final('timezone'))}</span>
+                <span className="font-semibold text-primary">{formatWhen(forecast.last.toISOString(), final('timezone'))}</span>
               </span>
             )}
           </div>
@@ -408,7 +408,7 @@ function SlotSettings({
               className="mt-0.5"
             />
             <div className="min-w-0">
-              <Label className="font-semibold text-[#1C0357]">Auto-post teasers to TikTok &amp; Instagram</Label>
+              <Label className="font-semibold text-primary">Auto-post teasers to TikTok &amp; Instagram</Label>
               <p className="mt-0.5 text-xs text-gray-500">
                 When a video is approved, its teaser rows are booked onto the same slot and posted
                 automatically — no composing, no clicking. A worker checks every 15 minutes.
@@ -480,7 +480,7 @@ function SlotSettings({
                 : `Re-space ${respaceCount} queued video${respaceCount === 1 ? '' : 's'} to this cadence`}
             </Button>
           )}
-          <Button onClick={save} className="bg-[#1C0357] hover:bg-[#1C0357]/90">Save settings</Button>
+          <Button onClick={save} className="bg-primary hover:bg-primary/90">Save settings</Button>
         </div>
       </CardContent>
     </Card>
@@ -1235,15 +1235,15 @@ const PublishingSection = () => {
     <div className="w-full space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-[#1C0357]">Publishing</h1>
+          <h1 className="text-3xl font-bold text-primary">Publishing</h1>
           <p className="mt-1 max-w-3xl text-base text-gray-500">
             {queueError ? (
               <span className="font-semibold text-red-600">Couldn't load the queue</span>
             ) : (
               <>
-                Every song goes <strong className="text-[#1C0357]">into the shop</strong> →{' '}
-                <strong className="text-[#1C0357]">videos made</strong> →{' '}
-                <strong className="text-[#1C0357]">sent to socials</strong>, now or on the next slot.
+                Every song goes <strong className="text-primary">into the shop</strong> →{' '}
+                <strong className="text-primary">videos made</strong> →{' '}
+                <strong className="text-primary">sent to socials</strong>, now or on the next slot.
               </>
             )}
           </p>
@@ -1267,8 +1267,8 @@ const PublishingSection = () => {
               className={cn(
                 'flex h-10 items-center gap-2 rounded-xl border px-4 text-sm font-bold whitespace-nowrap transition-colors',
                 activeTab
-                  ? 'border-[#1C0357] bg-[#1C0357] text-white'
-                  : 'border-gray-200 bg-white text-[#1C0357] hover:bg-gray-50'
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-gray-200 bg-white text-primary hover:bg-gray-50'
               )}
             >
               <Icon className="h-4 w-4" />

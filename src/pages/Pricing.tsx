@@ -30,8 +30,8 @@ const PricingPage = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-6xl font-black text-[#1C0357] mb-4 tracking-tighter">
-            Transparent <span className="text-[#F538BC]">Pricing</span>
+          <h1 className="text-4xl md:text-6xl font-black text-primary mb-4 tracking-tighter">
+            Transparent <span className="text-accent">Pricing</span>
           </h1>
           <p className="text-xl text-gray-600 font-medium max-w-2xl mx-auto">
             Simple, fair pricing based on the level of detail and length of the track you need.
@@ -42,7 +42,7 @@ const PricingPage = () => {
         
         <div className="mt-16 text-center text-gray-500 text-sm font-medium">
           <p>All prices are in Australian Dollars (AUD).</p>
-          <p className="mt-2">Need something unique? <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#F538BC] hover:underline">Contact me</a> for a custom quote.</p>
+          <p className="mt-2">Need something unique? <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">Contact me</a> for a custom quote.</p>
         </div>
       </main>
     </div>

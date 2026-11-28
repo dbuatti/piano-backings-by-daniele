@@ -355,7 +355,7 @@ const CreateNewProduct: React.FC<CreateNewProductProps> = ({ onCreated }) => {
   return (
     <Card className="bg-white border-none shadow-sm rounded-2xl">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg font-bold text-[#1C0357] flex items-center gap-2">
+        <CardTitle className="text-lg font-bold text-primary flex items-center gap-2">
           <PlusCircle className="h-5 w-5" />
           Create product
         </CardTitle>
@@ -740,7 +740,7 @@ const CreateNewProduct: React.FC<CreateNewProductProps> = ({ onCreated }) => {
               {productForm.image_url && (
                 <div className="mt-2">
                   <Label className="text-xs text-gray-500">Image Preview:</Label>
-                  <img src={productForm.image_url} alt="Product Preview" className="mt-1 h-24 w-auto object-cover rounded-md border" />
+                  <img loading="lazy" decoding="async" src={productForm.image_url} alt="Product Preview" className="mt-1 h-24 w-auto object-cover rounded-md border" />
                 </div>
               )}
               {formErrors.image_url && <p className="text-red-500 text-xs mt-1">{formErrors.image_url}</p>}
@@ -760,7 +760,7 @@ const CreateNewProduct: React.FC<CreateNewProductProps> = ({ onCreated }) => {
               <Button
                 onClick={handleCreateProduct}
                 disabled={createProductMutation.isPending}
-                className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+                className="bg-primary hover:bg-primary/90"
               >
                 {createProductMutation.isPending ? (
                   <>

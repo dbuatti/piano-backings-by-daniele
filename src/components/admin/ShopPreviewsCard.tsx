@@ -75,10 +75,10 @@ const ShopPreviewsCard: React.FC = () => {
   };
 
   return (
-    <Card className="border border-[#F538BC]/20 bg-white shadow-sm rounded-2xl">
+    <Card className="border border-accent/20 bg-white shadow-sm rounded-2xl">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg font-black text-[#1C0357] flex items-center gap-2">
-          <Music className="h-5 w-5 text-[#F538BC]" /> Shop previews needed ({missing.length})
+        <CardTitle className="text-lg font-black text-primary flex items-center gap-2">
+          <Music className="h-5 w-5 text-accent" /> Shop previews needed ({missing.length})
         </CardTitle>
         <CardDescription>
           The shop plays a 15-second clip instead of the full paid track. Generating runs in this browser tab,
@@ -87,7 +87,7 @@ const ShopPreviewsCard: React.FC = () => {
       </CardHeader>
       <CardContent className="space-y-3">
         {generatable.length > 0 && (
-          <Button onClick={generateAll} disabled={isRunning} className="bg-[#1C0357] hover:bg-[#2D0B8C] font-bold rounded-lg">
+          <Button onClick={generateAll} disabled={isRunning} className="bg-primary hover:bg-primary/90 font-bold rounded-lg">
             {isRunning ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {progress}</> : `Generate ${generatable.length} preview${generatable.length === 1 ? '' : 's'}`}
           </Button>
         )}

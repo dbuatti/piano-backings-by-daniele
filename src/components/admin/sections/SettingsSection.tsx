@@ -86,7 +86,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({ unreadIssueReports })
         <div className="space-y-8">
           <Card className="bg-white border-none shadow-sm rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-[#1C0357]">Gmail — Outgoing Email</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary">Gmail — Outgoing Email</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-sm text-gray-500">
@@ -99,7 +99,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({ unreadIssueReports })
           <DropboxMonitor />
           <Card className="bg-white border-none shadow-sm rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-[#1C0357]">YouTube — Channel Uploads</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary">YouTube — Channel Uploads</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-sm text-gray-500">
@@ -113,7 +113,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({ unreadIssueReports })
           </Card>
           <Card className="bg-white border-none shadow-sm rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-[#1C0357]">Social — Teaser Posts</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary">Social — Teaser Posts</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-sm text-gray-500">
@@ -143,7 +143,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({ unreadIssueReports })
         <div className="space-y-8">
           <Card className="bg-white border-none shadow-sm rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-[#1C0357]">Developer & Testing</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary">Developer & Testing</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-gray-500 mb-4">

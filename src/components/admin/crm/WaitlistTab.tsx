@@ -90,7 +90,7 @@ const WaitlistTab: React.FC = () => {
         </label>
         <Button variant="outline" onClick={copyEmails} disabled={!waiting.length}><Copy className="mr-2 h-4 w-4" />Copy emails ({waiting.length})</Button>
         <Button variant="outline" onClick={exportCsv} disabled={!rows.length}><Download className="mr-2 h-4 w-4" />Export CSV</Button>
-        <Button onClick={() => markNotified(waiting.map((e) => e.id))} disabled={!waiting.length} className="bg-[#1C0357] hover:bg-[#2D0B8C] font-black">
+        <Button onClick={() => markNotified(waiting.map((e) => e.id))} disabled={!waiting.length} className="bg-primary hover:bg-primary/90 font-black">
           <Check className="mr-2 h-4 w-4" />Mark all notified
         </Button>
       </div>
@@ -103,7 +103,7 @@ const WaitlistTab: React.FC = () => {
           {rows.map((e) => (
             <li key={e.id} className="flex items-center gap-3 p-3">
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[#1C0357] truncate">{e.name ? `${e.name} · ` : ''}{e.email}</p>
+                <p className="font-bold text-primary truncate">{e.name ? `${e.name} · ` : ''}{e.email}</p>
                 <p className="text-xs text-gray-500">Signed up {format(new Date(e.created_at), 'd MMM yyyy')} · {e.source}</p>
               </div>
               {e.notified_at

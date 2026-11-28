@@ -26,7 +26,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
   const err = (k: string) => errors?.[k];
   return (
     <Card className="rounded-3xl p-8">
-      <h2 className="text-xl font-bold text-[#1C0357] mb-6 flex items-center gap-2">
+      <h2 className="text-xl font-bold text-primary mb-6 flex items-center gap-2">
         <UserIcon size={20} /> Contact Details
       </h2>
       <div className="grid md:grid-cols-2 gap-6">

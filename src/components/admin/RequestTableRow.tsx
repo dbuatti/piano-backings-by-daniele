@@ -210,10 +210,10 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
       key={request.id} 
       onClick={handleRowClick}
       className={cn(
-        "cursor-pointer hover:bg-[#D1AAF2]/10",
-        selectedRequests.includes(request.id) ? "bg-[#D1AAF2]/20" : "",
-        request.id === selectedRequestId ? "bg-[#1C0357]/5 ring-1 ring-inset ring-[#1C0357]/40" : "",
-        isDragging ? "bg-[#F538BC]/10 border-2 border-[#F538BC]" : "",
+        "cursor-pointer hover:bg-secondary/10",
+        selectedRequests.includes(request.id) ? "bg-secondary/20" : "",
+        request.id === selectedRequestId ? "bg-primary/5 ring-1 ring-inset ring-primary/40" : "",
+        isDragging ? "bg-accent/10 border-2 border-accent" : "",
         isDirectUploading && "bg-green-50/50 animate-pulse"
       )}
       onDragOver={handleDragOver}
@@ -229,7 +229,7 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
         />
       </TableCell>
       <TableCell className="py-3">
-        <div className="text-sm font-medium text-[#1C0357]">
+        <div className="text-sm font-medium text-primary">
           {format(new Date(request.created_at), 'MMM dd')}
         </div>
         <div className="text-xs text-gray-500">
@@ -237,7 +237,7 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
         </div>
       </TableCell>
       <TableCell className="py-3">
-        <div className="font-medium text-[#1C0357]">{request.name || 'N/A'}</div>
+        <div className="font-medium text-primary">{request.name || 'N/A'}</div>
         <div className="text-xs text-gray-500 flex items-center">
           <Mail className="w-3 h-3 mr-1" />
           {request.email}
@@ -247,7 +247,7 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="h-5 w-5 ml-1 text-gray-400 hover:text-[#1C0357]"
+                  className="h-5 w-5 ml-1 text-gray-400 hover:text-primary"
                   onClick={() => {
                     navigator.clipboard.writeText(request.email);
                     toast({ title: "Copied!", description: "Email address copied." });
@@ -264,7 +264,7 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
         </div>
       </TableCell>
       <TableCell className="py-3">
-        <div className="font-semibold text-[#1C0357]">{request.song_title}</div>
+        <div className="font-semibold text-primary">{request.song_title}</div>
         <div className="text-sm text-gray-600">{request.musical_or_artist}</div>
       </TableCell>
       <TableCell className="hidden lg:table-cell py-3">
@@ -276,7 +276,7 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
           )) : <Badge variant="outline" className="text-xs">Not specified</Badge>}
         </div>
       </TableCell>
-      <TableCell className="text-sm text-[#1C0357] hidden sm:table-cell py-3">
+      <TableCell className="text-sm text-primary hidden sm:table-cell py-3">
         {request.delivery_date ? format(new Date(request.delivery_date), 'MMM dd, yyyy') : 'Not specified'}
       </TableCell>
       <TableCell className="py-3">
@@ -290,7 +290,7 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
         )}
       </TableCell>
       <TableCell className="py-3">
-        <span className="text-sm font-medium text-[#1C0357]">{displayCost}</span>
+        <span className="text-sm font-medium text-primary">{displayCost}</span>
       </TableCell>
       <TableCell className="py-3">
         <div className="flex items-center gap-2">
@@ -299,14 +299,14 @@ const RequestTableRow: React.FC<RequestTableRowProps> = ({
               <Button 
                 variant="ghost" 
                 size="icon" 
-                className={cn("h-8 w-8", request.internal_notes ? "text-[#F538BC]" : "text-gray-400")}
+                className={cn("h-8 w-8", request.internal_notes ? "text-accent" : "text-gray-400")}
               >
                 <StickyNote className="h-4 w-4" />
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80">
               <div className="space-y-2">
-                <h4 className="font-medium leading-none text-[#1C0357]">Internal Notes</h4>
+                <h4 className="font-medium leading-none text-primary">Internal Notes</h4>
                 <p className="text-xs text-gray-500">Private notes for your reference only.</p>
                 <p className="text-sm whitespace-pre-wrap bg-gray-50 p-3 rounded-lg border border-gray-100">
                   {request.internal_notes || 'No notes yet.'}

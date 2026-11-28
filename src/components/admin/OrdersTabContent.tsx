@@ -257,7 +257,7 @@ export const OrdersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Total Revenue</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">${totalRevenue.toFixed(2)}</h3>
+              <h3 className="text-2xl font-bold text-primary">${totalRevenue.toFixed(2)}</h3>
               <p className="text-xs text-gray-400 mt-0.5">From paid orders</p>
             </div>
           </CardContent>
@@ -270,7 +270,7 @@ export const OrdersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Total Orders</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">{orders.length}</h3>
+              <h3 className="text-2xl font-bold text-primary">{orders.length}</h3>
               <p className="text-xs text-gray-400 mt-0.5">
                 {orders.filter(o => o.status === 'completed' || o.status === 'paid').length} paid, {orders.filter(o => o.status === 'pending').length} pending
               </p>
@@ -285,7 +285,7 @@ export const OrdersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Average Order Value</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">${averageOrderValue.toFixed(2)}</h3>
+              <h3 className="text-2xl font-bold text-primary">${averageOrderValue.toFixed(2)}</h3>
               <p className="text-xs text-gray-400 mt-0.5">Per paid transaction</p>
             </div>
           </CardContent>
@@ -298,7 +298,7 @@ export const OrdersTabContent: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500 font-medium">Unique Customers</p>
-              <h3 className="text-2xl font-bold text-[#1C0357]">
+              <h3 className="text-2xl font-bold text-primary">
                 {new Set(orders.map(o => o.customer_email.toLowerCase())).size}
               </h3>
               <p className="text-xs text-gray-400 mt-0.5">With at least 1 order</p>
@@ -317,7 +317,7 @@ export const OrdersTabContent: React.FC = () => {
         <CardHeader className="pb-3">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <CardTitle className="text-xl font-bold text-[#1C0357]">Order History</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary">Order History</CardTitle>
               <CardDescription>View what each user ordered, how much they paid, and transaction details.</CardDescription>
             </div>
             <div className="flex items-center gap-2">
@@ -371,7 +371,7 @@ export const OrdersTabContent: React.FC = () => {
         <CardContent>
           {loading ? (
             <div className="flex flex-col items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-[#1C0357] mb-2" />
+              <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
               <p className="text-sm text-gray-500">Loading order history...</p>
             </div>
           ) : orders.length === 0 ? (
@@ -443,7 +443,7 @@ export const OrdersTabContent: React.FC = () => {
                               {order.products?.product_type || 'Track'}
                             </span>
                             {order.includes_sheet_music && (
-                              <Badge variant="outline" className={cn("mt-1 w-fit text-[9px] font-bold", order.sheet_music_url ? "border-green-200 text-green-700" : "border-[#F538BC]/40 text-[#F538BC]")}>
+                              <Badge variant="outline" className={cn("mt-1 w-fit text-[9px] font-bold", order.sheet_music_url ? "border-green-200 text-green-700" : "border-accent/40 text-accent")}>
                                 + Sheet music {order.sheet_music_url ? 'delivered' : 'to deliver'}
                               </Badge>
                             )}

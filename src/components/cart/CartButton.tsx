@@ -15,7 +15,7 @@ const CartButton = ({ className }: { className?: string }) => {
     >
       <ShoppingBag className="h-5 w-5" />
       {count > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F538BC] text-white text-[10px] font-black flex items-center justify-center">
+        <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-black flex items-center justify-center">
           {count}
         </span>
       )}

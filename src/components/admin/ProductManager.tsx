@@ -581,7 +581,7 @@ const ProductManager: React.FC = () => {
   return (
     <Card className="bg-white border-none shadow-sm rounded-2xl">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg font-bold text-[#1C0357] flex items-center gap-2">
+        <CardTitle className="text-lg font-bold text-primary flex items-center gap-2">
           <Store className="h-5 w-5" />
           In the shop
         </CardTitle>
@@ -608,8 +608,8 @@ const ProductManager: React.FC = () => {
                 className={cn(
                   'flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-bold transition-colors',
                   isActive
-                    ? 'border-[#1C0357] bg-[#1C0357] text-white'
-                    : 'border-gray-200 bg-white text-[#1C0357] hover:bg-gray-50'
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-gray-200 bg-white text-primary hover:bg-gray-50'
                 )}
               >
                 {label}
@@ -628,7 +628,7 @@ const ProductManager: React.FC = () => {
             <button
               type="button"
               onClick={() => setVisibilityFilter('draft')}
-              className="ml-1 text-xs font-semibold text-[#1C0357] underline"
+              className="ml-1 text-xs font-semibold text-primary underline"
             >
               {draftCount} draft{draftCount === 1 ? '' : 's'} waiting for review
             </button>
@@ -682,7 +682,7 @@ const ProductManager: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={() => { setSearchTerm(''); setCategoryFilter('all'); }}
-              className="shrink-0 self-start sm:self-auto text-gray-500 hover:text-[#1C0357]"
+              className="shrink-0 self-start sm:self-auto text-gray-500 hover:text-primary"
             >
               <X className="mr-1 h-4 w-4" /> Clear
             </Button>
@@ -691,14 +691,14 @@ const ProductManager: React.FC = () => {
 
         {isLoading ? (
           <div className="flex items-center justify-center h-48">
-            <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="ml-3 text-lg text-gray-600">Loading products...</p>
           </div>
         ) : visibleProducts.length > 0 ? (
           <TooltipProvider>
             <div className="border rounded-xl overflow-x-auto">
               <Table>
-                <TableHeader className="bg-[#D1AAF2]/20">
+                <TableHeader className="bg-secondary/20">
                   <TableRow><TableHead className="w-[200px]">Title</TableHead><TableHead className="w-[90px]">Status</TableHead><TableHead className="w-[150px]">Artist</TableHead><TableHead className="w-[100px]">Price</TableHead><TableHead className="w-[100px]">Category</TableHead><TableHead className="w-[120px]">Vocal Ranges</TableHead><TableHead className="w-[100px]">Key</TableHead><TableHead className="w-[100px]">PDF</TableHead><TableHead className="w-[100px]">Type</TableHead><TableHead>Tracks</TableHead><TableHead className="text-right w-[180px]">Actions</TableHead></TableRow>
                 </TableHeader>
                 <TableBody>
@@ -771,7 +771,7 @@ const ProductManager: React.FC = () => {
                                 <Button 
                                   variant="ghost" 
                                   size="icon"
-                                  className="h-6 w-6 text-gray-400 hover:text-[#1C0357]"
+                                  className="h-6 w-6 text-gray-400 hover:text-primary"
                                   onClick={() => handleCopyToClipboard(product.master_download_link!, "Master download link copied to clipboard")}
                                 >
                                   <Copy className="h-3 w-3" />
@@ -1217,7 +1217,7 @@ const ProductManager: React.FC = () => {
                 {productForm.image_url && (
                   <div className="mt-2">
                     <Label className="text-xs text-gray-500">Image Preview:</Label>
-                    <img src={productForm.image_url} alt="Product Preview" className="mt-1 h-24 w-auto object-cover rounded-md border" />
+                    <img loading="lazy" decoding="async" src={productForm.image_url} alt="Product Preview" className="mt-1 h-24 w-auto object-cover rounded-md border" />
                   </div>
                 )}
                 {formErrors.image_url && <p className="text-red-500 text-xs mt-1">{formErrors.image_url}</p>}
@@ -1240,7 +1240,7 @@ const ProductManager: React.FC = () => {
             <Button 
               onClick={handleUpdateProduct}
               disabled={updateProductMutation.isPending}
-              className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+              className="bg-primary hover:bg-primary/90"
             >
               {updateProductMutation.isPending ? (
                 <>

@@ -46,8 +46,8 @@ export function SectionTabs<T extends string>({
             className={cn(
               'flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border px-4 text-sm font-bold transition-colors',
               isActive
-                ? 'border-[#1C0357] bg-[#1C0357] text-white shadow-sm'
-                : 'border-gray-200 bg-white text-[#1C0357] hover:bg-gray-50'
+                ? 'border-primary bg-primary text-white shadow-sm'
+                : 'border-gray-200 bg-white text-primary hover:bg-gray-50'
             )}
           >
             <Icon className="h-4 w-4" />

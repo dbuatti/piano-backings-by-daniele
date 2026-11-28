@@ -224,22 +224,22 @@ export const PromoCodesTabContent: React.FC = () => {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-gray-100 bg-white px-5 py-4 text-sm shadow-sm">
         <div className="flex items-center gap-2">
           <Tag className="h-4 w-4 text-purple-600" />
-          <span className="font-bold text-[#1C0357]">{promoCodes.length}</span>
+          <span className="font-bold text-primary">{promoCodes.length}</span>
           <span className="text-gray-500">total</span>
         </div>
         <div className="flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 text-green-600" />
-          <span className="font-bold text-[#1C0357]">{promoCodes.filter(c => isPromoCodeRedeemable(c)).length}</span>
+          <span className="font-bold text-primary">{promoCodes.filter(c => isPromoCodeRedeemable(c)).length}</span>
           <span className="text-gray-500">active</span>
         </div>
         <div className="flex items-center gap-2">
           <DollarSign className="h-4 w-4 text-emerald-600" />
-          <span className="font-bold text-[#1C0357]">${totalRedemptions.toFixed(2)}</span>
+          <span className="font-bold text-primary">${totalRedemptions.toFixed(2)}</span>
           <span className="text-gray-500">discount given</span>
         </div>
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-amber-600" />
-          <span className="font-bold text-[#1C0357]">{promoCodes.filter(c => isPromoCodeExpired(c)).length}</span>
+          <span className="font-bold text-primary">{promoCodes.filter(c => isPromoCodeExpired(c)).length}</span>
           <span className="text-gray-500">expired</span>
         </div>
       </div>
@@ -248,7 +248,7 @@ export const PromoCodesTabContent: React.FC = () => {
         <CardHeader className="pb-3">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <CardTitle className="text-xl font-bold text-[#1C0357]">Promo Codes</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary">Promo Codes</CardTitle>
               <CardDescription>Create and manage discount codes for your store and services.</CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -263,7 +263,7 @@ export const PromoCodesTabContent: React.FC = () => {
               </div>
               <Button
                 onClick={() => { resetForm(); setCreateDialogOpen(true); }}
-                className="bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold rounded-xl"
+                className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl"
               >
                 <Plus className="mr-2 h-4 w-4" /> New Code
               </Button>
@@ -281,7 +281,7 @@ export const PromoCodesTabContent: React.FC = () => {
         <CardContent>
           {loading ? (
             <div className="flex flex-col items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-[#1C0357] mb-2" />
+              <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
               <p className="text-sm text-gray-500">Loading promo codes...</p>
             </div>
           ) : filteredCodes.length === 0 ? (
@@ -310,7 +310,7 @@ export const PromoCodesTabContent: React.FC = () => {
                     return (
                       <TableRow key={code.id} className="border-gray-100 hover:bg-gray-50/50">
                         <TableCell>
-                          <span className="font-mono font-bold text-[#1C0357]">{code.code}</span>
+                          <span className="font-mono font-bold text-primary">{code.code}</span>
                         </TableCell>
                         <TableCell>
                           <span className="font-bold text-gray-900">
@@ -387,7 +387,7 @@ export const PromoCodesTabContent: React.FC = () => {
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
         <DialogContent className="rounded-2xl max-w-lg bg-white max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#1C0357]">Create Promo Code</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-primary">Create Promo Code</DialogTitle>
             <DialogDescription>
               Create a new discount code for your store or services.
             </DialogDescription>
@@ -517,7 +517,7 @@ export const PromoCodesTabContent: React.FC = () => {
               <Button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold"
+                className="rounded-xl bg-primary hover:bg-primary/90 text-white font-bold"
               >
                 {saving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Creating...</> : 'Create Promo Code'}
               </Button>
@@ -530,7 +530,7 @@ export const PromoCodesTabContent: React.FC = () => {
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
         <DialogContent className="rounded-2xl max-w-lg bg-white max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#1C0357]">Edit Promo Code</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-primary">Edit Promo Code</DialogTitle>
             <DialogDescription>
               Update the promo code details.
             </DialogDescription>
@@ -649,7 +649,7 @@ export const PromoCodesTabContent: React.FC = () => {
               <Button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-[#1C0357] hover:bg-[#1C0357]/90 text-white font-bold"
+                className="rounded-xl bg-primary hover:bg-primary/90 text-white font-bold"
               >
                 {saving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : 'Save Changes'}
               </Button>
@@ -662,7 +662,7 @@ export const PromoCodesTabContent: React.FC = () => {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent className="rounded-2xl max-w-md bg-white">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#1C0357]">Delete Promo Code</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-primary">Delete Promo Code</DialogTitle>
             <DialogDescription>
               Are you sure you want to delete "{selectedCode?.code}"? This action cannot be undone.
             </DialogDescription>

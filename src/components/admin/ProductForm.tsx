@@ -180,7 +180,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ initialValues, onSubmit, isSu
       </div>
 
       <div className="flex justify-end pt-6 border-t">
-        <Button onClick={() => validate() && onSubmit(values, imageFile, sheetMusicFile)} disabled={isSubmitting} className="bg-[#1C0357]">
+        <Button onClick={() => validate() && onSubmit(values, imageFile, sheetMusicFile)} disabled={isSubmitting} className="bg-primary">
           {isSubmitting ? <Loader2 className="animate-spin mr-2" /> : <PlusCircle className="mr-2" />}
           {submitLabel}
         </Button>

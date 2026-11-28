@@ -116,7 +116,7 @@ const SocialOAuthCallback = () => {
   const heading = phase === 'working' ? 'Connecting' : phase === 'done' ? 'Connected' : 'Failed';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#D1AAF2] to-[#F1E14F]/30">
+    <div className="min-h-screen bg-gradient-to-b from-secondary to-[#F1E14F]/30">
       <Seo
         title={`Connecting ${platformLabel} | Piano Backings by Daniele`}
         description={`Finishing the ${platformLabel} connection.`}
@@ -126,20 +126,20 @@ const SocialOAuthCallback = () => {
 
       <div className="max-w-2xl mx-auto py-12 px-4 sm:px-6">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-[#1C0357]">Connect {platformLabel}</h1>
-          <p className="text-lg text-[#1C0357]/90">Completing {platformLabel} authorization</p>
+          <h1 className="text-3xl font-bold text-primary">Connect {platformLabel}</h1>
+          <p className="text-lg text-primary/90">Completing {platformLabel} authorization</p>
         </div>
 
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle className="text-2xl text-[#1C0357]">
+            <CardTitle className="text-2xl text-primary">
               {platformLabel} — {heading}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col items-center gap-3 py-6 text-center">
               {phase === 'working' && (
-                <div className="h-12 w-12 animate-spin rounded-full border-t-2 border-b-2 border-[#1C0357]" />
+                <div className="h-12 w-12 animate-spin rounded-full border-t-2 border-b-2 border-primary" />
               )}
               {phase === 'done' && <CheckCircle2 className="h-12 w-12 text-emerald-600" />}
               {phase === 'error' && <XCircle className="h-12 w-12 text-red-500" />}
@@ -161,7 +161,7 @@ const SocialOAuthCallback = () => {
           <Button
             onClick={() => navigate('/admin?section=settings&sub=integrations')}
             variant="outline"
-            className="border-[#1C0357] text-[#1C0357] hover:bg-[#1C0357]/10"
+            className="border-primary text-primary hover:bg-primary/10"
           >
             Return to Settings
           </Button>

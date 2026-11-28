@@ -876,7 +876,7 @@ export default function IgGenerator() {
 
   if (!slide || !activeCarousel) return <div className="p-10">Loading…</div>;
 
-  const fieldCls = "w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1C0357] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F538BC]/40";
+  const fieldCls = "w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-accent/40";
   const labelCls = "text-xs font-bold text-gray-600";
   const cardCls = "rounded-xl border border-black/10 bg-white p-4 shadow-sm";
   const hdrCls = "mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400";
@@ -884,7 +884,7 @@ export default function IgGenerator() {
   const logos = allLogos(customLogos);
 
   return (
-    <div className="rounded-2xl border border-black/5 bg-[#FDFCF7] text-[#1C0357]">
+    <div className="rounded-2xl border border-black/5 bg-[#FDFCF7] text-primary">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <header className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
           <div>
@@ -914,7 +914,7 @@ export default function IgGenerator() {
                   key={i}
                   onClick={() => setActiveSlide(i)}
                   className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-bold transition ${
-                    i === activeSlide ? "bg-[#1C0357] text-white" : "bg-white text-[#1C0357] border border-black/10 hover:bg-gray-50"
+                    i === activeSlide ? "bg-primary text-white" : "bg-white text-primary border border-black/10 hover:bg-gray-50"
                   }`}
                   title={`Slide ${i + 1} · ${sl.template}`}
                 >
@@ -932,10 +932,10 @@ export default function IgGenerator() {
             </div>
 
             <div className="mt-6 flex items-center gap-3">
-              <button onClick={exportCurrent} className="rounded-xl bg-[#1C0357] px-6 py-3 text-sm font-black uppercase tracking-widest text-white shadow-lg transition hover:bg-[#2D0B8C] active:scale-[0.98]">
+              <button onClick={exportCurrent} className="rounded-xl bg-primary px-6 py-3 text-sm font-black uppercase tracking-widest text-white shadow-lg transition hover:bg-primary/90 active:scale-[0.98]">
                 Download this slide
               </button>
-              <button onClick={exportAll} className="rounded-xl bg-[#F538BC] px-6 py-3 text-sm font-black uppercase tracking-widest text-white shadow-lg transition hover:bg-[#D81A9E] active:scale-[0.98]">
+              <button onClick={exportAll} className="rounded-xl bg-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-white shadow-lg transition hover:bg-[#D81A9E] active:scale-[0.98]">
                 Download all ({activeCarousel.slides.length})
               </button>
             </div>
@@ -944,7 +944,7 @@ export default function IgGenerator() {
           {/* Controls */}
           <div className="flex flex-col gap-5">
             {/* Campaigns */}
-            <section className={`${cardCls} border-[#F538BC]/30 ring-1 ring-[#F538BC]/10`}>
+            <section className={`${cardCls} border-accent/30 ring-1 ring-accent/10`}>
               <h2 className={hdrCls}>Campaigns</h2>
               <select
                 className={fieldCls}
@@ -971,15 +971,15 @@ export default function IgGenerator() {
               ) : (
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-lg bg-gray-50 p-2">
-                    <div className="text-xl font-black text-[#1C0357]">{shopStats.trackCount}</div>
+                    <div className="text-xl font-black text-primary">{shopStats.trackCount}</div>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Tracks</div>
                   </div>
                   <div className="rounded-lg bg-gray-50 p-2">
-                    <div className="text-xl font-black text-[#1C0357]">{shopStats.showCount}</div>
+                    <div className="text-xl font-black text-primary">{shopStats.showCount}</div>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Shows</div>
                   </div>
                   <div className="rounded-lg bg-gray-50 p-2">
-                    <div className="text-xl font-black text-[#1C0357]">{shopStats.minPrice != null ? `$${Math.round(shopStats.minPrice)}` : "—"}</div>
+                    <div className="text-xl font-black text-primary">{shopStats.minPrice != null ? `$${Math.round(shopStats.minPrice)}` : "—"}</div>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">From</div>
                   </div>
                 </div>
@@ -988,8 +988,8 @@ export default function IgGenerator() {
                 <ul className="mt-2 space-y-1">
                   {shopStats.newest.slice(0, 3).map((t, i) => (
                     <li key={i} className="flex items-baseline gap-2 text-[11px]">
-                      <span className="font-black text-[#F538BC]">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-bold text-[#1C0357]">{t.title}</span>
+                      <span className="font-black text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-bold text-primary">{t.title}</span>
                       {t.show && <span className="text-gray-400">— {t.show}</span>}
                     </li>
                   ))}
@@ -1018,7 +1018,7 @@ export default function IgGenerator() {
                   placeholder={activeCarousel.name}
                   className={fieldCls}
                 />
-                <button onClick={savePreset} className="shrink-0 rounded-lg bg-[#F538BC] px-4 py-2 text-xs font-black uppercase tracking-wider text-white hover:bg-[#D81A9E]">Rename</button>
+                <button onClick={savePreset} className="shrink-0 rounded-lg bg-accent px-4 py-2 text-xs font-black uppercase tracking-wider text-white hover:bg-[#D81A9E]">Rename</button>
                 <button onClick={saveAsNew} className="shrink-0 rounded-lg border border-black/10 px-4 py-2 text-xs font-black hover:bg-gray-50">Save as new</button>
               </div>
               <p className="mt-2 flex items-center gap-1.5 text-[11px] text-gray-400">
@@ -1046,7 +1046,7 @@ export default function IgGenerator() {
                     key={t}
                     onClick={() => updateSlide({ template: t })}
                     className={`rounded-lg px-2 py-2 text-[10px] font-black uppercase tracking-wider transition ${
-                      slide.template === t ? "bg-[#1C0357] text-white" : "bg-gray-50 text-gray-600 border border-black/10 hover:bg-gray-100"
+                      slide.template === t ? "bg-primary text-white" : "bg-gray-50 text-gray-600 border border-black/10 hover:bg-gray-100"
                     }`}
                   >
                     {t}
@@ -1117,8 +1117,8 @@ export default function IgGenerator() {
               <div className="mt-3 grid grid-cols-4 gap-2">
                 {logos.map((l) => (
                   <div key={l.id} className="group relative">
-                    <button onClick={() => updateSlide({ logoId: l.id })} className={`block h-16 w-full overflow-hidden rounded-md border bg-[#F538BC] p-1.5 ${slide.logoId === l.id ? "ring-2 ring-[#1C0357]" : "border-black/10"}`}>
-                      <img src={l.src} alt={l.name} className="h-full w-full rounded object-contain" />
+                    <button onClick={() => updateSlide({ logoId: l.id })} className={`block h-16 w-full overflow-hidden rounded-md border bg-accent p-1.5 ${slide.logoId === l.id ? "ring-2 ring-primary" : "border-black/10"}`}>
+                      <img loading="lazy" decoding="async" src={l.src} alt={l.name} className="h-full w-full rounded object-contain" />
                     </button>
                     {!l.builtin && (
                       <button onClick={() => deleteCustomLogo(l.id)} className="absolute right-0 top-0 rounded-full bg-white/90 px-1 text-[9px] font-bold text-red-600 opacity-0 group-hover:opacity-100">×</button>

@@ -56,8 +56,8 @@ export const PreviewButton: React.FC<{ variant: ShopProduct }> = ({ variant }) =
         className={cn(
           "rounded-full shadow-sm transition-all shrink-0 h-10 w-10 border-2",
           isPlaying
-            ? "bg-[#F538BC] border-[#F538BC] text-white animate-pulse"
-            : "bg-white border-[#F538BC]/40 text-[#F538BC] hover:bg-[#F538BC] hover:text-white hover:scale-105"
+            ? "bg-accent border-accent text-white animate-pulse"
+            : "bg-white border-accent/40 text-accent hover:bg-accent hover:text-white hover:scale-105"
         )}
       >
         {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} className="ml-0.5" fill="currentColor" />}
@@ -101,7 +101,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
     >
       <CardContent className="flex-1 p-5 flex flex-col gap-4">
         <div className="min-w-0">
-          <h3 className="text-lg font-black text-[#1C0357] leading-snug line-clamp-2 group-hover:text-[#F538BC] transition-colors duration-300">
+          <h3 className="text-lg font-black text-primary leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-300">
             {songHref ? (
               <Link to={songHref} onClick={(e) => e.stopPropagation()} className="hover:underline underline-offset-2">
                 {selected.title}
@@ -109,7 +109,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
             ) : selected.title}
           </h3>
           <div className="flex items-center gap-1.5 mt-1.5">
-            <Theater size={13} className="text-[#F538BC] flex-shrink-0" />
+            <Theater size={13} className="text-accent flex-shrink-0" />
             <p className="text-xs font-bold text-gray-500 truncate">
               {selected.artist_name || 'Various Artists'}
             </p>
@@ -128,8 +128,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
                   className={cn(
                     "px-2.5 h-6 rounded-full text-[10px] font-black uppercase border transition-colors",
                     active
-                      ? "bg-[#1C0357] text-white border-[#1C0357] shadow-sm"
-                      : "bg-white text-gray-600 border-gray-200 hover:border-[#1C0357]/40 hover:text-[#1C0357]"
+                      ? "bg-primary text-white border-primary shadow-sm"
+                      : "bg-white text-gray-600 border-gray-200 hover:border-primary/40 hover:text-primary"
                   )}
                 >
                   {variantLabel(v)}
@@ -141,7 +141,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
 
         <div className="flex flex-wrap gap-1.5">
           {isNew && (
-            <Badge className="bg-[#F538BC] text-white border-none text-[10px] font-black h-5 px-2 shadow-sm">
+            <Badge className="bg-accent text-white border-none text-[10px] font-black h-5 px-2 shadow-sm">
               NEW
             </Badge>
           )}
@@ -168,12 +168,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
             </Badge>
           )}
           {!isMulti && visibleVoices.map((range: string) => (
-            <Badge key={range} variant="secondary" className="bg-[#D1AAF2]/10 text-[#1C0357] text-[10px] px-2 py-0.5 border-none font-bold">
+            <Badge key={range} variant="secondary" className="bg-secondary/10 text-primary text-[10px] px-2 py-0.5 border-none font-bold">
               {range}
             </Badge>
           ))}
           {!isMulti && hiddenVoices > 0 && (
-            <Badge variant="secondary" className="bg-[#D1AAF2]/10 text-[#1C0357] text-[10px] px-2 py-0.5 border-none font-bold">
+            <Badge variant="secondary" className="bg-secondary/10 text-primary text-[10px] px-2 py-0.5 border-none font-bold">
               +{hiddenVoices}
             </Badge>
           )}
@@ -189,7 +189,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
         <div className="flex items-center gap-3 w-full">
           <PreviewButton key={selected.id} variant={selected} />
 
-          <div className="flex items-baseline text-[#1C0357]">
+          <div className="flex items-baseline text-primary">
             <span className="text-sm font-black mr-0.5">$</span>
             <span className="text-xl font-black tracking-tighter">{selected.price.toFixed(2)}</span>
             <span className="ml-1.5 text-[9px] font-black text-gray-400 uppercase tracking-widest">{selected.currency}</span>
@@ -200,7 +200,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
               <Button
                 variant="outline"
                 onClick={(e) => { e.stopPropagation(); onAddToCart(selected); }}
-                className="h-10 px-4 text-xs font-black rounded-xl border-[#1C0357]/20 text-[#1C0357]"
+                className="h-10 px-4 text-xs font-black rounded-xl border-primary/20 text-primary"
               >
                 <Check size={15} className="mr-1.5" /> In cart
               </Button>
@@ -208,7 +208,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ variants, onViewDetails, onAd
               <Button
                 onClick={(e) => { e.stopPropagation(); onAddToCart(selected); }}
                 aria-label={`Add ${selected.title} to cart`}
-                className="h-10 px-4 text-xs font-black bg-[#1C0357] hover:bg-[#1C0357]/90 rounded-xl shadow-lg shadow-[#1C0357]/10 active:scale-[0.98] transition-all"
+                className="h-10 px-4 text-xs font-black bg-primary hover:bg-primary/90 rounded-xl shadow-lg shadow-primary/10 active:scale-[0.98] transition-all"
               >
                 <ShoppingCart size={15} className="mr-1.5" /> Add
               </Button>

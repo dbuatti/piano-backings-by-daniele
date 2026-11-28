@@ -49,7 +49,7 @@ const MarketingPanel: React.FC = () => (
     <IgGeneratorWrapper />
     <p className="text-xs text-gray-400">
       Video title cards and teaser recordings live in{' '}
-      <Link to="/admin?section=publishing" className="font-semibold text-[#1C0357] underline">
+      <Link to="/admin?section=publishing" className="font-semibold text-primary underline">
         Publishing
       </Link>
       .

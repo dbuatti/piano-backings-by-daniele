@@ -111,7 +111,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
         {customer && form && (
           <>
             <SheetHeader>
-              <SheetTitle className="text-2xl font-black text-[#1C0357]">{customer.name || customer.email}</SheetTitle>
+              <SheetTitle className="text-2xl font-black text-primary">{customer.name || customer.email}</SheetTitle>
               <SheetDescription asChild>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <a href={`mailto:${customer.email}`} className="inline-flex items-center gap-1 underline"><Mail className="h-3.5 w-3.5" />{customer.email}</a>
@@ -123,7 +123,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
 
             {due.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-1">
-                {due.map((r) => <Badge key={r} className="bg-[#F538BC] text-white">{DUE_LABELS[r]}</Badge>)}
+                {due.map((r) => <Badge key={r} className="bg-accent text-white">{DUE_LABELS[r]}</Badge>)}
               </div>
             )}
 
@@ -132,7 +132,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="rounded-xl border p-3">
                   <p className="text-xs font-bold text-gray-500">Review requested</p>
-                  <p className="font-bold text-[#1C0357]">{nice(customer.review_requested_at)}</p>
+                  <p className="font-bold text-primary">{nice(customer.review_requested_at)}</p>
                   {!customer.review_requested_at && (
                     <Button size="sm" variant="outline" className="mt-2" onClick={reviewRequestedToday}>Mark requested today</Button>
                   )}
@@ -140,7 +140,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
                 <div className="rounded-xl border p-3 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold text-gray-500">Review left</p>
-                    <p className="font-bold text-[#1C0357]">{form.review_left ? `Yes${form.review_left_at ? `, ${nice(form.review_left_at)}` : ''}` : 'No'}</p>
+                    <p className="font-bold text-primary">{form.review_left ? `Yes${form.review_left_at ? `, ${nice(form.review_left_at)}` : ''}` : 'No'}</p>
                   </div>
                   <Switch checked={form.review_left} onCheckedChange={(v) => update({ review_left: v, review_left_at: v ? form.review_left_at || new Date().toISOString() : null })} aria-label="Review left" />
                 </div>
@@ -171,7 +171,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
                       onClick={() => toggleTag(t)}
                       className={cn(
                         'h-7 px-3 rounded-full text-xs font-bold border',
-                        form.tags.includes(t) ? 'bg-[#F538BC] text-white border-[#F538BC]' : 'bg-white text-gray-600 border-gray-200',
+                        form.tags.includes(t) ? 'bg-accent text-white border-accent' : 'bg-white text-gray-600 border-gray-200',
                       )}
                     >
                       #{t}
@@ -195,7 +195,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
                 <Label htmlFor="notes">Notes</Label>
                 <Textarea id="notes" rows={4} value={form.notes || ''} onChange={(e) => update({ notes: e.target.value })} placeholder="Voice type, teacher, what they're preparing for…" />
               </div>
-              <Button onClick={save} disabled={saving} className="bg-[#1C0357] hover:bg-[#2D0B8C] font-black">
+              <Button onClick={save} disabled={saving} className="bg-primary hover:bg-primary/90 font-black">
                 {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />} Save changes
               </Button>
             </section>
@@ -207,7 +207,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
                 {orders.map((o) => (
                   <li key={`${o.kind}-${o.id}`} className="p-3 flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-bold text-[#1C0357] truncate">{o.title || 'Order'}{o.show ? <span className="font-medium text-gray-500"> · {o.show}</span> : null}</p>
+                      <p className="font-bold text-primary truncate">{o.title || 'Order'}{o.show ? <span className="font-medium text-gray-500"> · {o.show}</span> : null}</p>
                       <p className="text-xs text-gray-500">
                         {nice(o.ordered_at)} · {o.kind === 'custom' ? 'Custom' : 'Shop'} · {o.tier ? tierLabel(o.tier) : '—'} · {o.status}
                         {o.promo_code && <> · code <strong>{o.promo_code}</strong></>}
@@ -215,7 +215,7 @@ const CustomerDetail: React.FC<{ customer: CrmCustomer | null; onClose: () => vo
                     </div>
                     <div className="text-right shrink-0">
                       <p className="font-black">{aud(o.amount)}</p>
-                      {!o.is_paid && <p className="text-[11px] font-bold text-[#F538BC]">Unpaid</p>}
+                      {!o.is_paid && <p className="text-[11px] font-bold text-accent">Unpaid</p>}
                     </div>
                   </li>
                 ))}

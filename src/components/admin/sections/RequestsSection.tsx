@@ -163,7 +163,7 @@ const RequestsSection: React.FC<RequestsSectionProps> = ({ selectedRequestId, mo
         <Button
           onClick={handleManualRefresh}
           variant="outline"
-          className="bg-white border-gray-200 text-[#1C0357] hover:bg-gray-50 font-bold rounded-xl shadow-sm"
+          className="bg-white border-gray-200 text-primary hover:bg-gray-50 font-bold rounded-xl shadow-sm"
           disabled={loading}
         >
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCcw className="mr-2 h-4 w-4" />}
@@ -212,7 +212,7 @@ const RequestsSection: React.FC<RequestsSectionProps> = ({ selectedRequestId, mo
                 onClick={() => setViewMode(id)}
                 className={cn(
                   'flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-bold transition-colors',
-                  active ? 'bg-[#1C0357] text-white shadow-sm' : 'text-[#1C0357] hover:bg-gray-100'
+                  active ? 'bg-primary text-white shadow-sm' : 'text-primary hover:bg-gray-100'
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -283,7 +283,7 @@ const RequestsSection: React.FC<RequestsSectionProps> = ({ selectedRequestId, mo
               <Card className="shadow-lg bg-white rounded-2xl">
                 <CardContent className="p-12 text-center text-gray-500">
                   <FileAudio className="mx-auto h-12 w-12 text-gray-300 mb-3" />
-                  <p className="font-bold text-[#1C0357]">Select a request</p>
+                  <p className="font-bold text-primary">Select a request</p>
                   <p className="text-sm mt-1">Choose a request from the list to view, edit, upload tracks, or email the client.</p>
                 </CardContent>
               </Card>

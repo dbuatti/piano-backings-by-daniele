@@ -80,13 +80,13 @@ const ServiceClosureSettings: React.FC = () => {
     return (
       <Card className="shadow-lg bg-white rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+          <CardTitle className="text-2xl text-primary flex items-center">
             <AlertTriangle className="mr-2 h-5 w-5" />
             Service Closure Mode
           </CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-center h-48">
-          <Loader2 className="h-8 w-8 animate-spin text-[#1C0357]" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
           <p className="ml-3 text-gray-600">Loading settings...</p>
         </CardContent>
       </Card>
@@ -97,7 +97,7 @@ const ServiceClosureSettings: React.FC = () => {
     return (
       <Card className="shadow-lg bg-white rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+          <CardTitle className="text-2xl text-primary flex items-center">
             <AlertTriangle className="mr-2 h-5 w-5" />
             Service Closure Mode
           </CardTitle>
@@ -112,7 +112,7 @@ const ServiceClosureSettings: React.FC = () => {
   return (
     <Card className="shadow-lg bg-white rounded-2xl">
       <CardHeader>
-        <CardTitle className="text-2xl text-[#1C0357] flex items-center">
+        <CardTitle className="text-2xl text-primary flex items-center">
           <AlertTriangle className="mr-2 h-5 w-5" />
           Service Closure Mode
         </CardTitle>
@@ -166,7 +166,7 @@ const ServiceClosureSettings: React.FC = () => {
           <Button 
             onClick={handleUpdateSettings}
             disabled={isUpdating}
-            className="bg-[#1C0357] hover:bg-[#1C0357]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             {isUpdating ? (
               <>
