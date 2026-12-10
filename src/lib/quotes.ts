@@ -27,6 +27,12 @@ export interface QuoteConfig {
   sheetMusicUrl?: string;
   sheetCaption?: string;
   sheetPreviewUrl?: string;
+  /** Bars/beats/tempo drive the duration stat and the recording brief in the order notes. */
+  bars?: number;
+  beatsPerBar?: number;
+  tempoBpm?: number;
+  /** Reference listening (YouTube/Spotify) — stored on the order and in its Dropbox summary. */
+  referenceUrl?: string;
   /** Prefilled (editable) order notes sent with the order. */
   notes: string;
   submitTrackType: string;
@@ -64,11 +70,16 @@ export const QUOTES: Record<string, QuoteConfig> = {
     sheetCaption: 'Never Shut Up Again — Heathers (score)',
     sheetPreviewUrl:
       'https://kyfofikkswxtwgtqutdu.supabase.co/storage/v1/object/public/sheet-music/quotes/loren-harmony-sheet-preview.png',
+    bars: 19,
+    beatsPerBar: 4,
+    tempoBpm: 124,
+    referenceUrl: 'https://youtu.be/6ZXrp6Be8BI',
     notes: [
       'QUOTE: 5 harmony teach tracks x $10 + backing track $15 = $65 AUD.',
       'Split into 5 parts: soprano 1, soprano 2, alto, tenor, bass. Each part plugged into Logic over the backing (guide part on top, backing softer) and exported as its own track — NOT voice-note style. Loren does the teaching breakdown herself; no pianist at the workshop.',
       'Plus one clean backing track with no harmony parts, to sing along to once learnt.',
       'Song: Never Shut Up Again (Heathers). Sheet music attached to this order.',
+      'Tempo: 124 BPM (fast 80s disco, 4-on-the-floor). Length: 19 bars ≈ 37 seconds per track. Reference: https://youtu.be/6ZXrp6Be8BI (Spotify: https://open.spotify.com/track/3JCCvTgni9OxtLGzOxxHH2).',
     ].join('\n'),
     submitTrackType: 'full-song',
     submitServices: ['rush-order'],
@@ -76,3 +87,7 @@ export const QUOTES: Record<string, QuoteConfig> = {
 };
 
 export const quoteTotal = (q: QuoteConfig) => q.lineItems.reduce((s, i) => s + i.price, 0);
+
+/** Estimated duration in seconds from bars × beats/bar at a given BPM. */
+export const quoteDurationSeconds = (q: QuoteConfig): number | null =>
+  q.bars && q.beatsPerBar && q.tempoBpm ? Math.round(((q.bars * q.beatsPerBar) / q.tempoBpm) * 60) : null;

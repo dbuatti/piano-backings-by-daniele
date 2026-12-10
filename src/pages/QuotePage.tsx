@@ -18,7 +18,7 @@ import Header from "@/components/Header";
 import Seo from "@/components/Seo";
 import { useToast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/utils";
-import { QUOTES, quoteTotal } from "@/lib/quotes";
+import { QUOTES, quoteDurationSeconds, quoteTotal } from "@/lib/quotes";
 
 const QuotePage = () => {
   const { slug } = useParams();
@@ -49,6 +49,7 @@ const QuotePage = () => {
   }
 
   const total = quoteTotal(quote);
+  const durationSecs = quoteDurationSeconds(quote);
   const minDate = format(new Date(Date.now() + 24 * 60 * 60 * 1000), 'yyyy-MM-dd');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -78,7 +79,7 @@ const QuotePage = () => {
         songKey: quote.songKey,
         differentKey: 'No',
         keyForTrack: '',
-        youtubeLink: '',
+        youtubeLink: quote.referenceUrl ?? '',
         voiceMemo: '',
         backingType: [quote.submitTrackType],
         sheetMusicUrls: quote.sheetMusicUrl ? [{ url: quote.sheetMusicUrl, caption: quote.sheetCaption ?? 'Sheet music' }] : [],
@@ -148,7 +149,17 @@ const QuotePage = () => {
                 <Music className="text-accent" />
                 <h2 className="text-2xl font-black text-primary">Your quote</h2>
               </div>
-              <p className="text-sm text-gray-500 font-medium mb-8">{quote.songTitle} — {quote.musicalOrArtist} · in {quote.songKey}</p>
+              <p className="text-sm text-gray-500 font-medium mb-4">{quote.songTitle} — {quote.musicalOrArtist} · in {quote.songKey}</p>
+              {(quote.tempoBpm || quote.bars || durationSecs) && (
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {quote.bars && <span className="text-xs font-black bg-secondary/30 text-primary rounded-full px-3 py-1.5">{quote.bars} bars</span>}
+                  {quote.tempoBpm && <span className="text-xs font-black bg-secondary/30 text-primary rounded-full px-3 py-1.5">{quote.tempoBpm} BPM</span>}
+                  {durationSecs && <span className="text-xs font-black bg-secondary/30 text-primary rounded-full px-3 py-1.5">~{durationSecs} sec per track</span>}
+                  {quote.referenceUrl && (
+                    <a href={quote.referenceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-black bg-accent/15 text-primary rounded-full px-3 py-1.5 underline underline-offset-2">Reference listening</a>
+                  )}
+                </div>
+              )}
               <div className="space-y-4">
                 {quote.lineItems.map((item) => (
                   <div key={item.label} className="flex items-baseline justify-between gap-4">
