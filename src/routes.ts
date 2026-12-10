@@ -17,6 +17,8 @@ export const SocialOAuthCallback = lazyWithPreload(() => import('./pages/SocialO
 export const AdminDashboard = lazyWithPreload(() => import('./pages/AdminDashboard'));
 export const ClientTrackView = lazyWithPreload(() => import('./pages/ClientTrackView'));
 export const PurchaseConfirmation = lazyWithPreload(() => import('./pages/PurchaseConfirmation'));
+// Bespoke quote pages (/quote/<slug>, config in src/lib/quotes.ts) — not linked from the site.
+export const QuotePage = lazyWithPreload(() => import('./pages/QuotePage'));
 
 // Public pages whose HTML is prerendered at build time (scripts/prerender-seo.mjs).
 // Their code is loaded before the first render so it replaces the static HTML

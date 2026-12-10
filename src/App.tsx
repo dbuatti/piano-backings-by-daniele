@@ -16,7 +16,7 @@ import { CanonicalLink } from './components/Seo';
 
 import {
   FormPage, Shop, SongPage, Pricing, AboutServices, Login, NotFound, Terms, Privacy,
-  UserDashboard, GmailOAuthCallback, SocialOAuthCallback, AdminDashboard, ClientTrackView, PurchaseConfirmation,
+  UserDashboard, GmailOAuthCallback, SocialOAuthCallback, AdminDashboard, ClientTrackView, PurchaseConfirmation, QuotePage,
 } from './routes';
 
 const PageFallback = () => (
@@ -95,6 +95,7 @@ function App() {
                 {/* Public */}
                 <Route path="/track/:id" element={<ClientTrackView />} />
                 <Route path="/purchase-confirmation" element={<PurchaseConfirmation />} />
+                <Route path="/quote/:slug" element={<QuotePage />} />
 
                 <Route path="*" element={<NotFound />} />
               </Routes>
