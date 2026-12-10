@@ -28,6 +28,7 @@
     { "source": "/(test-email|test-email-notification|test-backings|test-dropbox|test-dropbox-credentials)", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/email-generator/:id", "destination": "/index.html" },
-    { "source": "/track/:id", "destination": "/index.html" }
+    { "source": "/track/:id", "destination": "/index.html" },
+    { "source": "/quote/:slug", "destination": "/index.html" }
   ]
 }
