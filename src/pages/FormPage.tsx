@@ -42,7 +42,7 @@ import SongRequestItem, { SongData } from '@/components/form/SongRequestItem';
 import ContactDetailsForm from '@/components/form/ContactDetailsForm';
 import TierSelection from '@/components/form/TierSelection';
 import AdditionalServices from '@/components/form/AdditionalServices';
-import { calculateRequestCost, TIER_PRICES } from '@/utils/pricing';
+import { ADDITIONAL_SERVICE_COSTS, calculateRequestCost, TIER_PRICES } from '@/utils/pricing';
 import { trackConversion } from '@/lib/analytics';
 import { CONTACT_EMAIL, SITE_URL, WHATSAPP_URL } from '@/lib/site';
 import type { User } from '@supabase/supabase-js';
@@ -93,15 +93,22 @@ const FormPage = () => {
   const [promoDiscount, setPromoDiscount] = useState<number>(0);
   const [isValidatingPromo, setIsValidatingPromo] = useState(false);
 
+  // Quoted-order links (e.g. sent by Daniele after a chat) prefill the rest:
+  // /form-page?tier=audition-ready&name=...&email=...&services=rush-order,complex-songs&notes=...
+  const prefillServices = (searchParams.get('services') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s in ADDITIONAL_SERVICE_COSTS);
+  const prefillEmail = searchParams.get('email') || '';
   const [globalData, setGlobalData] = useState({
-    email: '',
-    confirmEmail: '',
-    name: '',
+    email: prefillEmail,
+    confirmEmail: prefillEmail,
+    name: searchParams.get('name') || '',
     category: 'Audition Tracks',
     trackType: initialTier,
     deliveryDate: '',
-    additionalServices: [] as string[],
-    specialRequests: '',
+    additionalServices: prefillServices,
+    specialRequests: searchParams.get('notes') || '',
   });
 
   const [consentChecked, setConsentChecked] = useState(false);
