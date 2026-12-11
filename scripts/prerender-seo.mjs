@@ -138,10 +138,12 @@ for (const song of buildSongCatalog(products)) {
 }
 
 // index.html is also the fallback for every other route (dashboard, admin...), so it
-// gets the home page's crawler summary but no canonical URL of its own, and no
-// prerendered content (those pages are private).
-const home = applyPageMeta(shell, { ...pages['/'], url: `${siteUrl}/`, heading: HEADINGS['/'], links: NAV, alternateLanguages: ALTERNATE_LANGUAGES['/'] })
-  .replace(/\s*<link rel="canonical"[^>]*>/, '');
+// gets the home page's crawler summary, and no prerendered content (those pages are
+// private). It KEEPS the canonical URL (11 Dec 2026, act 333): Vercel serves
+// dist/index.html for "/" itself (filesystem hit beats the /seo/home.html rewrite),
+// so stripping it here removed the canonical from the live homepage. Private
+// fallback routes inherit the tag; they are noindex app shells, so the hint is inert.
+const home = applyPageMeta(shell, { ...pages['/'], url: `${siteUrl}/`, heading: HEADINGS['/'], links: NAV, alternateLanguages: ALTERNATE_LANGUAGES['/'] });
 writeFileSync(join(dist, 'index.html'), home);
 
 // Vercel serves dist/404.html with a real 404 status for any URL no route in
