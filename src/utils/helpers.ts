@@ -63,20 +63,27 @@ export const getSafeBackingTypes = (backingType: string | string[] | undefined |
  */
 export const downloadTrack = (url: string, filename: string) => {
   if (!url) return;
-  
+
+  // Captions are friendly labels ("Soprano 2 — guide track"); the stored file
+  // type lives in the URL. Keep the extension so the browser saves a playable
+  // .mp3 instead of an extensionless file.
+  const urlFile = (url.split('?')[0].split('/').pop() || '');
+  const ext = urlFile.match(/\.[a-z0-9]{2,5}$/i)?.[0] ?? '';
+  const safeFilename = /\.[a-z0-9]{2,5}$/i.test(filename) ? filename : `${filename}${ext}`;
+
   let finalUrl = url;
-  
+
   // Check if the URL is a Supabase public storage URL
   if (url.includes('supabase.co/storage/v1/object/public/')) {
     // Append the 'download' query parameter to force a full download and suggest filename
     const urlObj = new URL(url);
-    urlObj.searchParams.set('download', filename);
+    urlObj.searchParams.set('download', safeFilename);
     finalUrl = urlObj.toString();
   }
-  
+
   const link = document.createElement('a');
   link.href = finalUrl;
-  link.download = filename;
+  link.download = safeFilename;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
