@@ -19,17 +19,18 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8"
+      className="mb-6 sm:mb-8"
     >
-      <ol className="flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400" role="breadcrumbs">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] font-black uppercase tracking-[0.12em] sm:gap-x-2 sm:tracking-[0.2em] text-gray-400" role="breadcrumbs">
         {items.map((item, i) => {
           const isLast = i === items.length - 1;
           const isActive = pathname === item.href;
+          const isMiddle = i > 0 && !isLast;
           return (
-            <li key={item.href} className="flex items-center gap-2">
-              {i > 0 && <ChevronRight size={14} className="text-gray-300" aria-hidden="true" />}
+            <li key={item.href} className={cn("flex items-center gap-1.5 sm:gap-2", isMiddle && "hidden sm:flex")}>
+              {i > 0 && <ChevronRight size={13} className="shrink-0 text-gray-300" aria-hidden="true" />}
               {isLast || isActive ? (
-                <span className="text-primary font-black" aria-current="page">
+                <span className="text-primary font-black leading-snug" aria-current="page">
                   {item.label}
                 </span>
               ) : (

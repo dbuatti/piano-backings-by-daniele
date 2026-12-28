@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { TIER_PRICES, SERVICE_COSTS } from '../_shared/pricing.ts';
 import { escapeHtml, safeLink, isValidEmail, sendEmail } from '../_shared/email.ts';
 import { buildOrderSummary } from '../_shared/order-summary.ts';
+import { SITE_URL } from '../_shared/site-url.ts';
 import {
   dropboxConfigFromEnv,
   hasDropboxCredentials,
@@ -281,7 +282,7 @@ Deno.serve(async (req) => {
       try {
         const sheetMusicLinks = formData.sheetMusicUrls?.map(f => `<li>${safeLink(f.url)} ${escapeHtml(f.caption)}</li>`).join('') || 'None';
         const voiceMemoLinks = formData.voiceMemoUrls?.map(f => `<li>${safeLink(f.url)} ${escapeHtml(f.caption)}</li>`).join('') || 'None';
-        const siteUrl = Deno.env.get('SITE_URL') || 'https://pianobackings.danielebuatti.com';
+        const siteUrl = SITE_URL;
 
         const adminEmailHtml = `
           <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6;">

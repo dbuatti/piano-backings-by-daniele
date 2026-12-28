@@ -9,13 +9,12 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { escapeHtml, isValidEmail, sendEmail } from '../_shared/email.ts';
+import { SITE_URL } from '../_shared/site-url.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
-
-const SITE_URL = Deno.env.get('SITE_URL') || 'https://pianobackings.danielebuatti.com';
 
 // Per-instance throttle. Edge instances are short-lived, so this is a speed bump
 // against a stuck retry loop or a script, not a hard guarantee.

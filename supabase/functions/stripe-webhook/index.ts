@@ -6,13 +6,12 @@ import { fulfilShopPurchase, type ShopLine } from '../_shared/shop-fulfilment.ts
 import { escapeHtml } from '../_shared/email.ts';
 import { buildOrderSummary } from '../_shared/order-summary.ts';
 import { writeOrderSummary } from '../_shared/dropbox.ts';
+import { SITE_URL } from '../_shared/site-url.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
-
-const SITE_URL = Deno.env.get('SITE_URL') || 'https://pianobackings.danielebuatti.com';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });

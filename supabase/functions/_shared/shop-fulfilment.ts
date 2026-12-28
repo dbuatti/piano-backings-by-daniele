@@ -5,9 +5,9 @@
 
 import { escapeHtml, sendEmail as sendServiceEmail } from './email.ts';
 import { REVIEW_CTA_HTML } from './review.ts';
+import { SITE_URL } from './site-url.ts';
 
 export const ADMIN_NOTIFY_EMAIL = 'pianobackingsbydaniele@gmail.com';
-const SITE_URL = Deno.env.get('SITE_URL') || 'https://pianobackings.danielebuatti.com';
 
 export interface ShopLine {
   product: { id: string; title: string; product_type?: string; track_type?: string; credit_amount?: number };
@@ -123,7 +123,15 @@ export async function fulfilShopPurchase(supabaseAdmin, {
 
   let html = `<p>Hi there,</p><p>Thank you for your purchase!</p><ul>${itemList}</ul>`;
   if (tracks.length > 0) {
-    html += `<p>Your tracks are ready to download from <a href="${SITE_URL}/user-dashboard">your dashboard</a>.</p>`;
+    // Guests have no account, so send them straight to the confirmation page
+    // (the checkout session acts as proof of purchase) instead of a login wall.
+    const downloadUrl = `${SITE_URL}/purchase-confirmation?session_id=${encodeURIComponent(sessionId)}`;
+    const dashboardHint = finalUserId
+      ? `You can also find your purchase in your <a href="${SITE_URL}/user-dashboard">dashboard</a>.`
+      : `Keep this email so you can download again anytime. You can also create an account with this email address to see future purchases in your <a href="${SITE_URL}/user-dashboard">dashboard</a>.`;
+    html += `<p>Your ${tracks.length === 1 ? 'track is' : 'tracks are'} ready to download:</p>`;
+    html += `<p style="margin: 20px 0;"><a href="${downloadUrl}" style="background-color: #1C0357; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;">Download your ${tracks.length === 1 ? 'track' : 'tracks'}</a></p>`;
+    html += `<p>${dashboardHint}</p>`;
     html += REVIEW_CTA_HTML;
   }
   if (creditPacks.length > 0) {

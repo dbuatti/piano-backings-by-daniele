@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import Stripe from 'npm:stripe@16.2.0';
 import { SHOP_SHEET_MUSIC_PRICE } from '../_shared/pricing.ts';
 import { fulfilShopPurchase, type ShopLine } from '../_shared/shop-fulfilment.ts';
+import { SITE_URL } from '../_shared/site-url.ts';
 
 const MAX_CART_ITEMS = 20;
 const ADMIN_EMAILS = ['daniele.buatti@gmail.com', 'pianobackingsbydaniele@gmail.com'];
@@ -62,7 +63,7 @@ Deno.serve(async (req) => {
     console.log("[create-stripe-checkout] Function invoked");
 
     const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY');
-    const siteUrl = Deno.env.get('SITE_URL') || 'https://pianobackings.danielebuatti.com';
+    const siteUrl = SITE_URL;
 
     if (!stripeSecretKey) {
       console.error("[create-stripe-checkout] STRIPE_SECRET_KEY is not set");

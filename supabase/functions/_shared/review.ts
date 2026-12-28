@@ -1,8 +1,9 @@
 // Google review ask, used in delivery emails and the 3-day follow-up
 // (send-review-followups). Keep REVIEW_CTA_HTML in sync with src/utils/emailGenerator.ts.
 
+import { SITE_URL } from './site-url.ts';
+
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CdYOLqci-9TKEBM/review';
-const SITE_URL = Deno.env.get('SITE_URL') || 'https://pianobackings.danielebuatti.com';
 
 const escapeHtml = (value: string) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
