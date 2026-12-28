@@ -138,11 +138,21 @@
 
 @layer components {
   .glass-card {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+    @apply bg-white/90 border border-white/20 shadow-xl;
   }
   
   .btn-primary-gradient {
     @apply bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg hover:shadow-xl transition-all duration-300;
+  }
+
+  /* Soft colour glows as gradients instead of huge CSS blur filters.
+     Blurred decorative layers are very expensive to composite on iPhone Safari. */
+  .glow-accent {
+    background: radial-gradient(circle closest-side, hsl(var(--accent) / 0.1), transparent 70%);
+  }
+
+  .glow-gold {
+    background: radial-gradient(circle closest-side, rgb(241 225 79 / 0.14), transparent 70%);
   }
 }
 
@@ -183,4 +193,23 @@
 
 .supabase-auth-ui_ui-divider {
   @apply border-gray-100 my-6 !important;
+}
+
+/* Dynamic viewport height: min-h-screen uses 100vh, which is taller than the
+   visible area on iPhone while the Safari toolbar is showing. */
+@supports (min-height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+}
+
+/* iOS Safari auto-zooms the page when focusing form fields under 16px, which
+   leaves the whole app scaled and hard to navigate. Keep controls at 16px on
+   touch devices. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }

@@ -251,7 +251,7 @@ const QuotePage = () => {
       </main>
 
       {/* Mobile total bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 block">Total due</span>
           <span className="text-2xl font-black text-primary leading-none">${total.toFixed(2)}</span>

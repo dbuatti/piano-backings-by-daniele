@@ -62,7 +62,7 @@ const Footer = () => {
   return (
     <footer className="bg-primary text-white pt-20 pb-10 overflow-hidden relative">
       {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 blur-[100px] rounded-full -mr-48 -mt-48 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 glow-accent rounded-full -mr-48 -mt-48 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">

@@ -21,8 +21,8 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl p-0 rounded-[32px] bg-white shadow-2xl border-none overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-12 min-h-[550px]">
+      <DialogContent className="w-[calc(100vw-1.5rem)] max-w-4xl max-h-[90dvh] p-0 rounded-[32px] bg-white shadow-2xl border-none overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
+        <div className="grid grid-cols-1 md:grid-cols-12 md:min-h-[550px]">
           
           {/* Left Column: Value Proposition Sidebar (Hidden on mobile) */}
           <div className="hidden md:flex md:col-span-5 bg-primary text-white p-8 flex-col justify-between relative overflow-hidden">
@@ -86,7 +86,9 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
           <div className="col-span-1 md:col-span-7 p-8 md:p-12 flex flex-col justify-between relative bg-white">
             {/* Close button for mobile */}
             <button 
+              type="button"
               onClick={onClose}
+              aria-label="Close sign in dialog"
               className="absolute top-4 right-4 p-1.5 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all"
             >
               <X size={20} />
@@ -160,6 +162,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
 
             <div className="pt-6 text-center border-t border-gray-100 mt-6">
               <button
+                type="button"
                 onClick={handleContinueAnonymously}
                 className="text-gray-400 hover:text-gray-600 text-xs font-bold tracking-wider uppercase transition-colors"
               >

@@ -410,7 +410,7 @@ const RequestDetails = () => {
             <CardContent className="p-4 flex flex-wrap gap-3 justify-between items-center">
               <div className="flex flex-wrap gap-3">
                 <Button onClick={() => navigate(`/admin/request/${id}?mode=edit`)} className="bg-primary hover:bg-primary/90"><Edit className="mr-2 h-4 w-4" /> Edit Request</Button>
-                <Link to={`/track/${id}`}><Button variant="outline"><Eye className="w-4 h-4 mr-2" /> Client View</Button></Link>
+                <Button asChild variant="outline"><Link to={`/track/${id}`}><Eye className="w-4 h-4 mr-2" /> Client View</Link></Button>
                 <Button onClick={() => navigate(`/admin/request/${id}?mode=email`)} variant="outline"><Mail className="mr-2 h-4 w-4" /> Email Client</Button>
                 <Button onClick={handleCopyRequestDetails} variant="outline"><Copy className="mr-2 h-4 w-4" /> Copy Details</Button>
                 <Button onClick={regenerateOrderSummary} disabled={isRegeneratingSummary} variant="outline">
@@ -474,7 +474,7 @@ const RequestDetails = () => {
             onDrop={handleDrop}
           >
             {isDragging && (
-              <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm flex flex-col items-center justify-center text-white z-50 pointer-events-none">
+              <div className="absolute inset-0 bg-primary/90 flex flex-col items-center justify-center text-white z-50 pointer-events-none">
                 <UploadCloud className="h-16 w-16 animate-bounce mb-4 text-accent" />
                 <p className="text-2xl font-black">Drop to Upload Track</p>
                 <p className="text-sm text-white/70 mt-1">Instantly upload and link this audio file</p>

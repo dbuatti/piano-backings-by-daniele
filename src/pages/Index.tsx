@@ -66,8 +66,8 @@ const Index = () => {
       <section className="relative pt-28 md:pt-32 pb-16 md:pb-40 px-4 overflow-hidden">
         {/* Decorative background elements */}
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-secondary/20 via-transparent to-transparent pointer-events-none" />
-        <div className="absolute top-1/4 -right-20 w-96 h-96 bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-[#F1E14F]/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 -right-20 w-96 h-96 glow-accent rounded-full pointer-events-none" />
+        <div className="absolute bottom-1/4 -left-20 w-96 h-96 glow-gold rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div 
@@ -82,7 +82,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary/5 text-primary text-sm font-black mb-10 border border-primary/10 shadow-sm backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary/5 text-primary text-sm font-black mb-10 border border-primary/10 shadow-sm"
             >
               <Star className="w-4 h-4 fill-accent text-accent" />
               <span className="tracking-wide uppercase text-[10px]">Trusted by MT performers worldwide · Made in Melbourne</span>
@@ -115,7 +115,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-5 py-2.5 rounded-full bg-white/80 border border-primary/10 shadow-sm backdrop-blur-sm text-sm font-bold text-primary mb-8"
+              className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-5 py-2.5 rounded-full bg-white/95 border border-primary/10 shadow-sm text-sm font-bold text-primary mb-8"
             >
               <span className="font-black text-accent">From $15</span>
               <span className="text-gray-300">•</span>
@@ -132,17 +132,17 @@ const Index = () => {
               transition={{ delay: 0.7 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-6"
             >
-              <Link to="/form-page" onClick={() => trackConversion('buy_click', { where: 'home_hero', what: 'order_custom' })}>
-                <Button className="bg-primary hover:bg-primary/90 text-white px-12 py-8 text-xl font-black rounded-2xl shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 active:translate-y-0 transition-all group">
+              <Button asChild className="bg-primary hover:bg-primary/90 text-white px-12 py-8 text-xl font-black rounded-2xl shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 active:translate-y-0 transition-all group">
+                <Link to="/form-page" onClick={() => trackConversion('buy_click', { where: 'home_hero', what: 'order_custom' })}>
                   Order Custom Track
                   <ChevronRight className="ml-2 w-6 h-6 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-              <Link to="/shop">
-                <Button variant="outline" className="border-2 border-primary text-primary hover:bg-primary/5 px-12 py-8 text-xl rounded-2xl font-black transition-all">
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-2 border-primary text-primary hover:bg-primary/5 px-12 py-8 text-xl rounded-2xl font-black transition-all">
+                <Link to="/shop">
                   Browse the Shop
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </motion.div>
 
             <Credits className="mt-12" />
@@ -268,7 +268,7 @@ const Index = () => {
           {/* Season Pack Callout */}
           <motion.div {...fadeInUp} className="mt-24 max-w-5xl mx-auto">
             <div className="bg-primary text-white rounded-[60px] p-12 md:p-20 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 blur-[100px] rounded-full -mr-48 -mt-48" />
+              <div className="absolute top-0 right-0 w-96 h-96 glow-accent rounded-full -mr-48 -mt-48" />
               <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
                 <div>
                   <div className="h-20 w-20 bg-accent rounded-3xl flex items-center justify-center mb-8 shadow-lg">
@@ -278,13 +278,13 @@ const Index = () => {
                   <p className="text-xl text-white/80 font-medium leading-relaxed mb-10">
                     Get 3 Audition Ready tracks and save $15. Perfect for showcase prep or busy audition seasons.
                   </p>
-                  <Link to="/shop" onClick={() => trackConversion('buy_click', { where: 'home_season_pack', what: 'season_pack' })}>
-                    <Button className="bg-white text-primary hover:bg-gray-100 font-black rounded-2xl px-12 py-7 text-xl shadow-xl transition-transform active:scale-95">
+                  <Button asChild className="bg-white text-primary hover:bg-gray-100 font-black rounded-2xl px-12 py-7 text-xl shadow-xl transition-transform active:scale-95">
+                    <Link to="/shop" onClick={() => trackConversion('buy_click', { where: 'home_season_pack', what: 'season_pack' })}>
                       <ShoppingCart className="mr-3" /> Buy Pack in Shop
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
-                <div className="bg-white/5 rounded-[40px] p-10 border border-white/10 backdrop-blur-md">
+                <div className="bg-white/10 rounded-[40px] p-10 border border-white/10">
                   <h4 className="text-sm font-black mb-8 uppercase tracking-[0.2em] text-accent">How to Redeem</h4>
                   <ul className="space-y-8">
                     <li className="flex items-start gap-5">
@@ -334,8 +334,8 @@ const Index = () => {
 
         {/* About Section */}
         <motion.section {...fadeInUp} id="about" className="relative">
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#F1E14F]/10 blur-[120px] rounded-full pointer-events-none" />
-          <Card className="shadow-2xl bg-white/90 backdrop-blur-xl border border-white/50 rounded-[64px] overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-96 h-96 glow-gold rounded-full pointer-events-none" />
+          <Card className="shadow-2xl bg-white/95 border border-white/50 rounded-[64px] overflow-hidden">
             <div className="grid md:grid-cols-2">
               <div className="p-16 md:p-24 flex flex-col justify-center">
                 <div className="flex items-center gap-4 mb-10">
@@ -362,7 +362,7 @@ const Index = () => {
                 </div>
               </div>
               <div className="bg-primary p-16 md:p-24 flex flex-col justify-center text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-accent/10 blur-[100px] rounded-full" />
+                <div className="absolute top-0 right-0 w-80 h-80 glow-accent rounded-full" />
                 <h3 className="text-3xl font-black mb-12 flex items-center gap-4 relative z-10">
                   <CreditCard className="text-[#F1E14F] w-10 h-10" />
                   Optional Add-ons
@@ -410,7 +410,7 @@ const Index = () => {
                   href={social.href} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="flex flex-col items-center p-10 bg-white/5 hover:bg-white/10 rounded-[48px] transition-all duration-500 border border-white/10 backdrop-blur-md group hover:-translate-y-3"
+                  className="flex flex-col items-center p-10 bg-white/10 hover:bg-white/15 rounded-[48px] transition-all duration-500 border border-white/10 group hover:-translate-y-3"
                 >
                   <social.icon className={cn("h-14 w-14 mb-8 transition-transform group-hover:scale-110", social.color)} />
                   <span className="font-black text-sm md:text-base tracking-[0.2em] uppercase">{social.label}</span>

@@ -269,7 +269,7 @@ const ProductTable: React.FC<ProductTableProps> = ({ rows, currentSort, onSort, 
   return (
     <>
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm">
-        <div className={cn("hidden lg:grid gap-4 px-6 py-3 border-b border-gray-100 bg-gray-50/95 backdrop-blur rounded-t-2xl sticky top-32 z-10", GRID_COLS)}>
+        <div className={cn("hidden lg:grid gap-4 px-6 py-3 border-b border-gray-100 bg-gray-50 rounded-t-2xl sticky top-32 z-10", GRID_COLS)}>
           {COLUMNS.map(c => (
             <SortableHeader key={c.key} col={c.key} label={c.label} right={c.right} currentSort={currentSort} onSort={onSort} />
           ))}

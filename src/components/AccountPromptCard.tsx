@@ -130,11 +130,11 @@ const AccountPromptCard: React.FC<AccountPromptCardProps> = ({ onDismiss, isHoli
         </div>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           {/* Changed button text */}
-          <Link to="/login">
-            <Button size="lg" className="bg-white text-primary hover:bg-gray-200 text-base px-6 py-3">
+          <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-base px-6 py-3">
+            <Link to="/login">
               Sign In with Email
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <Button 
             variant="ghost" 
             size="lg" 

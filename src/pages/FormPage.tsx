@@ -660,7 +660,7 @@ const FormPage = () => {
       
       <AuthOverlay isOpen={showAuthOverlay} onClose={() => setShowAuthOverlay(false)} redirectPath={location.pathname} />
 
-      <div className="max-w-4xl mx-auto py-24 px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto pt-24 pb-36 px-4 sm:px-6 md:py-24">
         <header className="text-center mb-16">
           <Link to="/" className="inline-flex items-center text-sm font-black text-primary/40 hover:text-primary mb-8 transition-colors uppercase tracking-widest">
             <ArrowLeft size={14} className="mr-2" /> Back to Home
@@ -897,7 +897,7 @@ const FormPage = () => {
             </Card>
 
             <div className="bg-primary text-white rounded-[40px] p-12 text-center shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 blur-[80px] rounded-full" />
+              <div className="absolute top-0 right-0 w-64 h-64 glow-accent rounded-full" />
               <p className="text-xs font-black text-accent uppercase tracking-[0.2em] mb-4 relative z-10">Total Amount Due</p>
               <div className="flex items-baseline justify-center gap-2 relative z-10">
                 {promoDiscount > 0 && (
@@ -1006,7 +1006,7 @@ const FormPage = () => {
       </div>
 
       {!isSubmittedSuccessfully && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
           <div className="flex flex-col">
             <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Total Due</span>
             <span className="text-2xl font-black text-primary leading-none">${Math.max(0, priceBreakdown.total - promoDiscount).toFixed(2)}</span>

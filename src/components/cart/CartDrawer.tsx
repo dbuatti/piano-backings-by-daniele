@@ -89,8 +89,8 @@ const CartDrawer = () => {
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
-      <SheetContent side="right" className="w-full sm:max-w-md flex flex-col p-0 gap-0">
-        <SheetHeader className="px-6 pt-6 pb-4 border-b text-left">
+      <SheetContent side="right" className="w-full sm:max-w-md flex flex-col p-0 gap-0 overflow-hidden">
+        <SheetHeader className="px-6 pt-6 pb-4 pr-12 border-b text-left shrink-0">
           <SheetTitle className="text-2xl font-black text-primary tracking-tight flex items-center gap-2">
             <ShoppingCart className="h-6 w-6" /> Your Cart
           </SheetTitle>
@@ -100,7 +100,7 @@ const CartDrawer = () => {
         </SheetHeader>
 
         {items.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center px-6 gap-4">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col items-center justify-center text-center px-6 gap-4">
             <div className="h-16 w-16 rounded-full bg-gray-50 flex items-center justify-center">
               <Music className="h-8 w-8 text-gray-300" />
             </div>
@@ -111,7 +111,7 @@ const CartDrawer = () => {
           </div>
         ) : (
           <>
-            <ul className="flex-1 overflow-y-auto divide-y">
+            <ul className="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y [-webkit-overflow-scrolling:touch]">
               {items.map(item => (
                 <li key={item.productId} className="px-6 py-4 space-y-3">
                   <div className="flex items-start justify-between gap-3">
@@ -157,7 +157,7 @@ const CartDrawer = () => {
               ))}
             </ul>
 
-            <div className="border-t px-6 py-5 space-y-4 bg-white">
+            <div className="border-t px-6 py-5 space-y-4 bg-white shrink-0">
               <div className="flex items-center gap-2">
                 <div className="relative flex-1">
                   <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />

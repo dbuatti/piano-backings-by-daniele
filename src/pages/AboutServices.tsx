@@ -52,7 +52,7 @@ const AboutServices = () => {
       />
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 md:py-24">
         
         {/* Hero Section */}
         <motion.div 
@@ -92,11 +92,11 @@ const AboutServices = () => {
               </p>
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href="https://www.danielebuatti.com" target="_blank" rel="noopener noreferrer">
-                <Button className="bg-primary hover:bg-primary/90 rounded-xl px-8 py-6 font-black">
+              <Button asChild className="bg-primary hover:bg-primary/90 rounded-xl px-8 py-6 font-black">
+                <a href="https://www.danielebuatti.com" target="_blank" rel="noopener noreferrer">
                   Visit Main Website <ChevronRight className="ml-2 h-4 w-4" />
-                </Button>
-              </a>
+                </a>
+              </Button>
             </div>
           </motion.div>
           <motion.div 
@@ -217,12 +217,12 @@ const AboutServices = () => {
         {/* Other Services Grid */}
         <section className="mb-32">
           <div className="bg-primary rounded-[60px] p-12 md:p-20 text-white relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 blur-[100px] rounded-full -mr-48 -mt-48" />
+            <div className="absolute top-0 right-0 w-96 h-96 glow-accent rounded-full -mr-48 -mt-48" />
             
             <div className="relative z-10">
               <h2 className="text-4xl md:text-6xl font-black mb-12 tracking-tighter">Professional Ecosystem</h2>
               <div className="grid md:grid-cols-3 gap-8">
-                <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all group">
+                <div className="p-8 rounded-[40px] bg-white/10 border border-white/10 hover:bg-white/15 transition-all group">
                   <div className="h-14 w-14 rounded-2xl bg-accent flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                     <Music size={28} />
                   </div>
@@ -233,7 +233,7 @@ const AboutServices = () => {
                   </a>
                 </div>
 
-                <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all group">
+                <div className="p-8 rounded-[40px] bg-white/10 border border-white/10 hover:bg-white/15 transition-all group">
                   <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform text-primary">
                     <Heart size={28} />
                   </div>
@@ -244,7 +244,7 @@ const AboutServices = () => {
                   </a>
                 </div>
 
-                <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all group">
+                <div className="p-8 rounded-[40px] bg-white/10 border border-white/10 hover:bg-white/15 transition-all group">
                   <div className="h-14 w-14 rounded-2xl bg-[#F1E14F] flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform text-primary">
                     <Cpu size={28} />
                   </div>
@@ -289,16 +289,16 @@ const AboutServices = () => {
             <div className="bg-white rounded-[46px] px-6 sm:px-12 py-16 md:px-24">
               <h2 className="text-4xl md:text-6xl font-black text-primary mb-8 tracking-tighter">Ready to sing?</h2>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <Link to="/form-page">
-                  <Button className="bg-primary hover:bg-primary/90 text-white px-12 py-8 text-xl font-black rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+                <Button asChild className="bg-primary hover:bg-primary/90 text-white px-12 py-8 text-xl font-black rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+                  <Link to="/form-page">
                     Order Custom Track
-                  </Button>
-                </Link>
-                <Link to="/shop">
-                  <Button variant="outline" className="border-2 border-primary text-primary hover:bg-primary/5 px-12 py-8 text-xl rounded-2xl font-black transition-all">
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="border-2 border-primary text-primary hover:bg-primary/5 px-12 py-8 text-xl rounded-2xl font-black transition-all">
+                  <Link to="/shop">
                     Browse the Shop
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>

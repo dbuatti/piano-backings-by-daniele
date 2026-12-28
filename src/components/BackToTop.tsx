@@ -36,7 +36,7 @@ const BackToTop = () => {
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          className="fixed bottom-8 left-8 z-50"
+          className="fixed bottom-24 left-4 md:bottom-8 md:left-8 z-50"
         >
           <Button
             onClick={scrollToTop}

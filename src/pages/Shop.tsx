@@ -34,6 +34,7 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -58,7 +59,6 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { cn } from '@/lib/utils';
 import { trackConversion } from '@/lib/analytics';
 import { SITE_URL } from '@/lib/site';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { isWithinInterval, subDays } from 'date-fns';
 import {
@@ -601,13 +601,14 @@ const Shop = () => {
                 <Filter size={24} className="text-primary" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[320px] sm:w-[400px] rounded-r-[40px] border-none">
-              <SheetHeader className="text-left mb-10">
+            <SheetContent side="left" className="w-[320px] max-w-[85vw] sm:w-[400px] p-0 gap-0 flex flex-col overflow-hidden rounded-r-[40px] border-none">
+              <SheetHeader className="text-left px-6 pt-6 pb-4 pr-14 border-b shrink-0">
                 <SheetTitle className="text-3xl font-black text-primary tracking-tighter">Filters</SheetTitle>
+                <SheetDescription className="sr-only">Filter the backing track library</SheetDescription>
               </SheetHeader>
-              <ScrollArea className="h-[calc(100vh-140px)] pr-4">
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 [-webkit-overflow-scrolling:touch]">
                 {filterContent}
-              </ScrollArea>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
@@ -669,7 +670,7 @@ const Shop = () => {
               </button>
             </div>
             <Select value={currentSort} onValueChange={(v) => updateSearchParam('sort', v)}>
-              <SelectTrigger className="h-9 w-[190px] bg-white border-gray-200 rounded-xl font-bold text-xs" aria-label="Sort products">
+              <SelectTrigger className="h-9 w-[160px] sm:w-[190px] bg-white border-gray-200 rounded-xl font-bold text-xs" aria-label="Sort products">
                 <ArrowUpDown className="h-3.5 w-3.5 text-gray-400 mr-1" />
                 <SelectValue>{sortLabel}</SelectValue>
               </SelectTrigger>
@@ -724,11 +725,11 @@ const Shop = () => {
                   >
                     Clear all filters
                   </Button>
-                  <Link to="/form-page">
-                    <Button className="rounded-2xl font-black px-10 py-6 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20 active:scale-95 transition-all">
+                  <Button asChild className="rounded-2xl font-black px-10 py-6 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20 active:scale-95 transition-all">
+                    <Link to="/form-page">
                       <Mic2 className="mr-2 h-5 w-5" /> Request this song
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </div>
             ) : currentView === 'list' ? (
@@ -736,7 +737,7 @@ const Shop = () => {
             ) : (
               <div className="space-y-24">
                 {groupedProducts.length > 1 && (
-                  <div className="sticky top-32 z-30 flex flex-wrap gap-2 bg-white/95 backdrop-blur py-3 -mx-2 px-2 rounded-xl">
+                  <div className="sticky top-32 z-30 flex flex-wrap gap-2 bg-white py-3 -mx-2 px-2 rounded-xl shadow-sm">
                     {groupedProducts.map(section => (
                       <a
                         key={section.id}

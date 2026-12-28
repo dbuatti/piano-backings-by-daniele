@@ -124,7 +124,7 @@ const SocialOAuthCallback = () => {
       />
       <Header />
 
-      <div className="max-w-2xl mx-auto py-12 px-4 sm:px-6">
+      <div className="max-w-2xl mx-auto pt-24 pb-12 px-4 sm:px-6">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-primary">Connect {platformLabel}</h1>
           <p className="text-lg text-primary/90">Completing {platformLabel} authorization</p>

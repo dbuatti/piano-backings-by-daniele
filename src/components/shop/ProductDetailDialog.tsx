@@ -177,7 +177,7 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent hideCloseButton className="max-w-4xl w-[95vw] h-[92vh] p-0 gap-0 overflow-hidden border-none shadow-2xl bg-white flex flex-col sm:rounded-2xl">
+      <DialogContent hideCloseButton className="max-w-4xl w-[95vw] h-[92dvh] max-h-[92dvh] p-0 gap-0 overflow-hidden border-none shadow-2xl bg-white flex flex-col sm:rounded-2xl">
         <DialogHeader>
           <DialogTitle>
             <VisuallyHidden>Product Details for {product.title}</VisuallyHidden>
@@ -208,7 +208,7 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
                 {typeInfo.label}
               </Badge>
               {selected.category && (
-                <Badge className="bg-white/10 backdrop-blur-md text-white border-white/20 px-2 py-0.5 rounded-full font-medium text-[9px] uppercase tracking-wider">
+                <Badge className="bg-white/15 text-white border-white/20 px-2 py-0.5 rounded-full font-medium text-[9px] uppercase tracking-wider">
                   {selected.category.replace('-', ' ')}
                 </Badge>
               )}
@@ -230,14 +230,14 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
               variant="ghost"
               onClick={handleShare}
               aria-label="Copy link to this track"
-              className="p-1.5 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-md text-white transition-all"
+              className="p-1.5 rounded-full bg-black/35 hover:bg-black/50 text-white transition-all"
             >
               <Share2 className="h-5 w-5" />
             </Button>
           </div>
 
           {typeof navTotal === 'number' && navTotal > 1 && (
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-1 bg-black/25 backdrop-blur-md rounded-full p-1">
+            <div className="absolute top-4 left-4 z-10 flex items-center gap-1 bg-black/35 rounded-full p-1">
               <Button
                 size="icon"
                 variant="ghost"
@@ -264,12 +264,12 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
             </div>
           )}
 
-          <DialogClose aria-label="Close" className="absolute top-4 right-4 p-1.5 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-md text-white transition-all z-10">
+          <DialogClose aria-label="Close" className="absolute top-4 right-4 p-1.5 rounded-full bg-black/35 hover:bg-black/50 text-white transition-all z-10">
             <X className="h-5 w-5" />
           </DialogClose>
         </div>
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6 md:px-10">
+        <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-6 md:px-10 [-webkit-overflow-scrolling:touch]">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
             
             <div className="md:col-span-8 space-y-6">
@@ -391,19 +391,19 @@ const ProductDetailDialog: React.FC<ProductDetailDialogProps> = ({
               </div>
 
               {selected.show_sheet_music_url && selected.sheet_music_url && (
-                <a href={selected.sheet_music_url} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button variant="outline" className="w-full h-10 text-xs border-gray-300 rounded-lg hover:bg-gray-50 font-bold">
+                <Button asChild variant="outline" className="w-full h-10 text-xs border-gray-300 rounded-lg hover:bg-gray-50 font-bold">
+                  <a href={selected.sheet_music_url} target="_blank" rel="noopener noreferrer">
                     <LinkIcon className="mr-2 h-3.5 w-3.5" /> Preview Sheet Music
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               )}
 
               {selected.official_score_url && (
-                <a href={selected.official_score_url} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button variant="outline" className="w-full h-10 text-xs border-gray-300 rounded-lg hover:bg-gray-50 font-bold">
+                <Button asChild variant="outline" className="w-full h-10 text-xs border-gray-300 rounded-lg hover:bg-gray-50 font-bold">
+                  <a href={selected.official_score_url} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="mr-2 h-3.5 w-3.5" /> Buy the Official Score
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               )}
             </div>
 

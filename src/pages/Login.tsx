@@ -59,7 +59,7 @@ const Login = () => {
       <Seo title="Log In | Piano Backings by Daniele" description="Log in to track your custom backing track orders and download your purchases." noindex />
       <Header />
       
-      <div className="max-w-md w-full mx-auto px-4 sm:px-6 py-12">
+      <div className="max-w-md w-full mx-auto px-4 sm:px-6 pt-24 pb-12">
         <Card className="shadow-2xl border-none rounded-[32px] overflow-hidden bg-white">
           <CardHeader className="text-center pt-10 pb-6 bg-primary text-white">
             <CardTitle className="text-3xl font-black tracking-tight">Welcome Back</CardTitle>

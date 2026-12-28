@@ -757,17 +757,16 @@ const ClientTrackView = () => {
                     <div>
                       <p className="mb-3 font-medium">Payment Methods:</p>
                       <div className="space-y-3">
-                        <a 
-                          href="https://buymeacoffee.com/Danielebuatti" 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="block"
-                        >
-                          <Button className="w-full bg-white text-primary hover:bg-gray-100 flex items-center justify-center">
+                        <Button asChild className="w-full bg-white text-primary hover:bg-gray-100 flex items-center justify-center">
+                          <a 
+                            href="https://buymeacoffee.com/Danielebuatti" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                          >
                             <Coffee className="mr-2 h-5 w-5" />
                             Buy Me a Coffee (Preferred)
-                          </Button>
-                        </a>
+                          </a>
+                        </Button>
                         <div className="bg-white/10 p-3 rounded-lg">
                           <p className="text-sm font-medium mb-1">Direct Bank Transfer</p>
                           <p className="text-xs">BSB: 923100</p>
