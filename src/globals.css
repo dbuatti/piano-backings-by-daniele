@@ -20,7 +20,7 @@
     --secondary-foreground: 260 98% 18%; /* 1C0357 - Dark Purple */
 
     --muted: 258 35% 90%; /* Lighter version of D1AAF2 */
-    --muted-foreground: 261 97% 25%; /* Slightly darker 1C0357 */
+    --muted-foreground: 260 18% 42%; /* Muted violet: hints and placeholders must not read as filled-in values */
 
     --accent: 308 85% 59%; /* F538BC - Hot Pink */
     --accent-foreground: 0 0% 100%; /* White text on accent */

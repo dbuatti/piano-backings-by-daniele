@@ -7,6 +7,7 @@ import {
   SERVICE_LABELS,
   SERVICE_NOTES,
 } from "@/utils/pricing";
+import { Package } from "lucide-react";
 
 const PricingMatrix = () => {
   
@@ -25,31 +26,33 @@ const PricingMatrix = () => {
 
   return (
     <Card className="shadow-lg border-none rounded-[32px] overflow-hidden">
-      <CardHeader className="bg-primary text-white p-8">
+      <CardHeader className="bg-primary text-white p-6 md:p-8">
         <CardTitle className="text-3xl font-black">Pricing Matrix</CardTitle>
       </CardHeader>
-      <CardContent className="p-8">
-        <div className="overflow-x-auto border rounded-2xl">
+      <CardContent className="p-5 md:p-8">
+        <div className="border border-primary/15 rounded-2xl overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="bg-secondary/20">
-                <TableHead className="font-black text-primary py-6 px-6">Tier</TableHead>
-                <TableHead className="font-black text-primary py-6 px-6">Description</TableHead>
-                <TableHead className="text-right font-black text-primary py-6 px-6">Base Price</TableHead>
+              <TableRow className="bg-secondary/20 border-primary/15">
+                <TableHead className="font-black text-primary py-4 px-4 md:py-6 md:px-6">Tier</TableHead>
+                <TableHead className="font-black text-primary py-4 px-4 md:py-6 md:px-6">Description</TableHead>
+                <TableHead className="hidden sm:table-cell text-right font-black text-primary py-6 px-6">Base Price</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {tiers.map((tier) => (
-                <TableRow key={tier.id} className="hover:bg-secondary/10">
-                  <TableCell className="font-black capitalize py-6 px-6 text-primary">
+                <TableRow key={tier.id} className="border-primary/15 hover:bg-secondary/10">
+                  <TableCell className="font-black capitalize align-top sm:align-middle py-5 px-4 md:py-6 md:px-6 text-primary">
                     {tier.name}
+                    {/* The price column is off-screen on phones, so show it here instead. */}
+                    <span className="block sm:hidden mt-1 text-lg text-accent">${tier.price.toFixed(2)}</span>
                   </TableCell>
-                  <TableCell className="text-sm text-gray-600 py-6 px-6">
+                  <TableCell className="text-sm text-gray-600 py-5 px-4 md:py-6 md:px-6">
                     {tier.id === 'note-bash' && "A simple, one-pass recording with the melody 'bashed out'. Functional reference for learning notes."}
                     {tier.id === 'audition-ready' && "A detailed, comprehensive and expressive recording of a 16/32 bar cut. Performance quality."}
                     {tier.id === 'full-song' && "A concert-level, comprehensive performance of the complete piece. Fully voiced and dynamically shaped."}
                   </TableCell>
-                  <TableCell className="text-right font-black text-xl text-accent py-6 px-6">
+                  <TableCell className="hidden sm:table-cell text-right font-black text-xl text-accent py-6 px-6">
                     ${tier.price.toFixed(2)}
                   </TableCell>
                 </TableRow>
@@ -60,7 +63,7 @@ const PricingMatrix = () => {
         
         <div className="mt-12">
           <h3 className="text-xl font-black mb-6 text-primary uppercase tracking-widest">Additional Services</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {additionalServices.map((service) => (
               <Card key={service.id} className="border-2 border-gray-100 rounded-2xl shadow-sm">
                 <CardContent className="p-6">
@@ -77,13 +80,13 @@ const PricingMatrix = () => {
           </div>
         </div>
         
-        <div className="mt-12 p-8 bg-primary text-white rounded-[32px] shadow-xl">
+        <div className="mt-12 p-6 md:p-8 bg-primary text-white rounded-[24px] md:rounded-[32px] shadow-xl">
           <h3 className="font-black text-xl mb-4 flex items-center gap-2">
-            <Package className="text-accent" />
+            <Package className="text-accent shrink-0" aria-hidden="true" />
             Season Pack — $75
           </h3>
           <p className="text-white/70 font-medium mb-4">
-            Get 3 Audition Ready tracks and save $15. Mention this in special requests to redeem!
+            Get 3 Audition Ready tracks and save $15. Credits are added to your account, ready to apply on the request form.
           </p>
           <ul className="text-sm space-y-2 text-white/60 font-bold">
             <li>• Save $15.00 compared to individual orders</li>
@@ -95,11 +98,5 @@ const PricingMatrix = () => {
     </Card>
   );
 };
-
-const Package = ({ className }: { className?: string }) => (
-  <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />
-  </svg>
-);
 
 export default PricingMatrix;

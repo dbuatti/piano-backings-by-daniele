@@ -60,7 +60,7 @@ function App() {
       <div className="flex flex-col min-h-screen">
         <ImpersonationBanner />
         <UnreadIssueReportsNotice />
-        <div id="main-content" tabIndex={-1} className="flex-grow outline-none">
+        <div id="main-content" tabIndex={-1} className="flex-grow outline-none overflow-x-clip">
           <RouteErrorBoundary>
             <Suspense fallback={<PageFallback />}>
               <Routes>

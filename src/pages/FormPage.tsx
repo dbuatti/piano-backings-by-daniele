@@ -660,7 +660,7 @@ const FormPage = () => {
       
       <AuthOverlay isOpen={showAuthOverlay} onClose={() => setShowAuthOverlay(false)} redirectPath={location.pathname} />
 
-      <div className="max-w-4xl mx-auto pt-24 pb-36 px-4 sm:px-6 md:py-24">
+      <div className="max-w-4xl mx-auto pt-28 pb-36 px-4 sm:px-6 md:pt-36 md:pb-24">
         <header className="text-center mb-16">
           <Link to="/" className="inline-flex items-center text-sm font-black text-primary/40 hover:text-primary mb-8 transition-colors uppercase tracking-widest">
             <ArrowLeft size={14} className="mr-2" /> Back to Home
@@ -833,7 +833,7 @@ const FormPage = () => {
               </div>
             </div>
 
-            <Card className="rounded-[40px] p-10 md:p-16 space-y-16 shadow-xl border-none bg-white">
+            <Card className="rounded-[32px] md:rounded-[40px] p-6 sm:p-10 md:p-16 space-y-12 md:space-y-16 shadow-xl border-none bg-white">
               <TierSelection 
                 value={globalData.trackType}
                 onValueChange={handleTrackTypeChange}
@@ -896,14 +896,14 @@ const FormPage = () => {
               </div>
             </Card>
 
-            <div className="bg-primary text-white rounded-[40px] p-12 text-center shadow-2xl relative overflow-hidden">
+            <div className="bg-primary text-white rounded-[32px] md:rounded-[40px] px-5 py-10 md:p-12 text-center shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 glow-accent rounded-full" />
               <p className="text-xs font-black text-accent uppercase tracking-[0.2em] mb-4 relative z-10">Total Amount Due</p>
               <div className="flex items-baseline justify-center gap-2 relative z-10">
                 {promoDiscount > 0 && (
                   <span className="text-3xl md:text-4xl text-white/50 line-through font-black">${priceBreakdown.total.toFixed(2)}</span>
                 )}
-                <span className="text-7xl md:text-8xl font-black tracking-tighter">
+                <span className="text-6xl md:text-8xl font-black tracking-tighter">
                   ${Math.max(0, priceBreakdown.total - promoDiscount).toFixed(2)}
                 </span>
                 <span className="text-lg font-bold opacity-40 uppercase tracking-widest">AUD</span>
@@ -944,6 +944,7 @@ const FormPage = () => {
                     onChange={(e) => { setPromoCode(e.target.value.toUpperCase()); setPromoDiscount(0); }}
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleValidatePromo(); } }}
                     placeholder="Promo code"
+                    aria-label="Promo code"
                     className="pl-9 h-12 w-44 rounded-xl bg-white/10 border-white/20 text-white placeholder:text-white/40 font-mono text-sm font-bold uppercase"
                   />
                 </div>
@@ -953,7 +954,7 @@ const FormPage = () => {
                   size="sm"
                   onClick={handleValidatePromo}
                   disabled={!promoCode.trim() || isValidatingPromo}
-                  className="h-12 rounded-xl border-white/20 text-white hover:bg-white/10 hover:text-white font-bold"
+                  className="h-12 rounded-xl border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white font-bold"
                 >
                   {isValidatingPromo ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
                 </Button>

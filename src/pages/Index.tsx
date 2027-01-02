@@ -27,7 +27,6 @@ import {
   CreditCard, 
   ChevronRight, 
   Star,
-  Zap,
   CheckCircle2,
   ArrowDown,
   Sparkles,
@@ -88,7 +87,7 @@ const Index = () => {
               <span className="tracking-wide uppercase text-[10px]">Trusted by MT performers worldwide · Made in Melbourne</span>
             </motion.div>
 
-            <h1 className="text-6xl md:text-9xl font-black text-primary mb-10 tracking-tighter leading-[0.85]">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-primary mb-8 md:mb-10 tracking-tighter leading-[0.85]">
               Professional Piano <br />
               <span className="text-accent relative inline-block">
                 Backing Tracks
@@ -154,7 +153,7 @@ const Index = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.4 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none"
+          className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none"
         >
           <ArrowDown className="text-primary" size={32} />
         </motion.div>
@@ -162,31 +161,31 @@ const Index = () => {
 
       <KeyFactsStrip />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-48 pt-32 pb-48">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 md:space-y-48 pt-20 md:pt-32 pb-24 md:pb-48">
         
         {/* How it Works Section */}
         <motion.section {...fadeInUp} className="relative">
-          <div className="text-center mb-24">
+          <div className="text-center mb-12 md:mb-24">
             <h2 className="text-4xl md:text-6xl font-black text-primary mb-6 tracking-tighter">How it Works</h2>
             <p className="text-xl text-gray-600 font-medium">Getting your professional track is simple.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
             <div className="flex flex-col items-center text-center group">
-              <div className="w-24 h-24 bg-secondary/20 rounded-[36px] flex items-center justify-center text-primary mb-10 shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <div className="w-24 h-24 bg-secondary/20 rounded-[36px] flex items-center justify-center text-primary mb-6 md:mb-10 shadow-inner group-hover:scale-110 transition-transform duration-500">
                 <ClipboardList size={40} />
               </div>
               <h3 className="text-2xl font-black text-primary mb-4">1. Submit Request</h3>
               <p className="text-gray-600 font-medium leading-relaxed">Fill out the form with your song details, sheet music, and any specific notes.</p>
             </div>
             <div className="flex flex-col items-center text-center group">
-              <div className="w-24 h-24 bg-accent/10 rounded-[36px] flex items-center justify-center text-accent mb-10 shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <div className="w-24 h-24 bg-accent/10 rounded-[36px] flex items-center justify-center text-accent mb-6 md:mb-10 shadow-inner group-hover:scale-110 transition-transform duration-500">
                 <Music size={40} />
               </div>
               <h3 className="text-2xl font-black text-primary mb-4">2. Daniele Records</h3>
               <p className="text-gray-600 font-medium leading-relaxed">I'll record your track with professional equipment and expressive musicality.</p>
             </div>
             <div className="flex flex-col items-center text-center group">
-              <div className="w-24 h-24 bg-[#F1E14F]/20 rounded-[36px] flex items-center justify-center text-primary mb-10 shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <div className="w-24 h-24 bg-[#F1E14F]/20 rounded-[36px] flex items-center justify-center text-primary mb-6 md:mb-10 shadow-inner group-hover:scale-110 transition-transform duration-500">
                 <Download size={40} />
               </div>
               <h3 className="text-2xl font-black text-primary mb-4">3. Download & Sing</h3>
@@ -202,7 +201,7 @@ const Index = () => {
 
         {/* Pricing Tiers */}
         <motion.section {...fadeInUp} id="pricing">
-          <div className="text-center mb-24">
+          <div className="text-center mb-12 md:mb-24">
             <h2 className="text-4xl md:text-6xl font-black text-primary mb-6 tracking-tighter">Simple Pricing</h2>
             <p className="text-xl text-gray-600 font-medium">Choose the tier that fits your needs.</p>
           </div>
@@ -219,14 +218,14 @@ const Index = () => {
               <CardContent className="text-center text-gray-600 pb-14 px-10">
                 <p className="mb-10 font-medium leading-relaxed">A simple, one-pass recording with the melody "bashed out". Functional and easy.</p>
                 <ul className="space-y-5 font-bold text-sm">
-                  <li className="flex items-center justify-center gap-3 text-gray-400"><CheckCircle2 className="w-5 h-5" /> Melody Focused</li>
-                  <li className="flex items-center justify-center gap-3 text-gray-400"><CheckCircle2 className="w-5 h-5" /> Quick Reference</li>
-                  <li className="flex items-center justify-center gap-3 text-gray-400"><CheckCircle2 className="w-5 h-5" /> Not for Performance</li>
+                  <li className="flex items-center justify-center gap-3 text-gray-500"><CheckCircle2 className="w-5 h-5" /> Melody Focused</li>
+                  <li className="flex items-center justify-center gap-3 text-gray-500"><CheckCircle2 className="w-5 h-5" /> Quick Reference</li>
+                  <li className="flex items-center justify-center gap-3 text-gray-500"><CheckCircle2 className="w-5 h-5" /> Not for Performance</li>
                 </ul>
               </CardContent>
             </Card>
 
-            <Card className="shadow-2xl border-none bg-white rounded-[48px] overflow-hidden scale-105 z-10 border-2 border-secondary ring-[12px] ring-secondary/10">
+            <Card className="shadow-2xl border-none bg-white rounded-[48px] overflow-hidden md:scale-105 z-10 border-2 border-secondary ring-[12px] ring-secondary/10">
               <div className="h-3 bg-secondary" />
               <CardHeader className="text-center pt-14">
                 <div className="w-20 h-20 bg-secondary/20 rounded-[32px] flex items-center justify-center mx-auto mb-8 text-primary">
@@ -266,25 +265,25 @@ const Index = () => {
           </div>
 
           {/* Season Pack Callout */}
-          <motion.div {...fadeInUp} className="mt-24 max-w-5xl mx-auto">
-            <div className="bg-primary text-white rounded-[60px] p-12 md:p-20 shadow-2xl relative overflow-hidden">
+          <motion.div {...fadeInUp} className="mt-16 md:mt-24 max-w-5xl mx-auto">
+            <div className="bg-primary text-white rounded-[40px] md:rounded-[60px] p-8 md:p-20 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-96 h-96 glow-accent rounded-full -mr-48 -mt-48" />
-              <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+              <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                 <div>
                   <div className="h-20 w-20 bg-accent rounded-3xl flex items-center justify-center mb-8 shadow-lg">
                     <Package size={40} />
                   </div>
-                  <h3 className="text-5xl font-black mb-6 tracking-tight">Season Pack — $75</h3>
+                  <h3 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Season Pack — $75</h3>
                   <p className="text-xl text-white/80 font-medium leading-relaxed mb-10">
                     Get 3 Audition Ready tracks and save $15. Perfect for showcase prep or busy audition seasons.
                   </p>
-                  <Button asChild className="bg-white text-primary hover:bg-gray-100 font-black rounded-2xl px-12 py-7 text-xl shadow-xl transition-transform active:scale-95">
+                  <Button asChild className="bg-white text-primary hover:bg-gray-100 font-black rounded-2xl px-8 sm:px-12 py-7 text-lg sm:text-xl shadow-xl transition-transform active:scale-95">
                     <Link to="/shop" onClick={() => trackConversion('buy_click', { where: 'home_season_pack', what: 'season_pack' })}>
                       <ShoppingCart className="mr-3" /> Buy Pack in Shop
                     </Link>
                   </Button>
                 </div>
-                <div className="bg-white/10 rounded-[40px] p-10 border border-white/10">
+                <div className="bg-white/10 rounded-[32px] md:rounded-[40px] p-6 sm:p-10 border border-white/10">
                   <h4 className="text-sm font-black mb-8 uppercase tracking-[0.2em] text-accent">How to Redeem</h4>
                   <ul className="space-y-8">
                     <li className="flex items-start gap-5">
@@ -320,7 +319,7 @@ const Index = () => {
                   Run your cut with me playing live, the way it'll go in the room. Quick notes, then we run it again.
                 </p>
               </div>
-              <span className="shrink-0 inline-flex items-center rounded-2xl bg-primary px-8 py-4 text-lg font-black text-white group-hover:bg-accent transition-colors">
+              <span className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-primary px-8 py-4 text-lg font-black text-white group-hover:bg-accent transition-colors">
                 Book a playthrough
               </span>
             </a>
@@ -335,16 +334,16 @@ const Index = () => {
         {/* About Section */}
         <motion.section {...fadeInUp} id="about" className="relative">
           <div className="absolute -top-24 -right-24 w-96 h-96 glow-gold rounded-full pointer-events-none" />
-          <Card className="shadow-2xl bg-white/95 border border-white/50 rounded-[64px] overflow-hidden">
+          <Card className="shadow-2xl bg-white/95 border border-white/50 rounded-[40px] md:rounded-[64px] overflow-hidden">
             <div className="grid md:grid-cols-2">
-              <div className="p-16 md:p-24 flex flex-col justify-center">
+              <div className="p-8 md:p-12 lg:p-24 flex flex-col justify-center">
                 <div className="flex items-center gap-4 mb-10">
-                  <div className="w-16 h-16 rounded-3xl bg-primary flex items-center justify-center text-white shadow-lg">
+                  <div className="w-16 h-16 shrink-0 rounded-3xl bg-primary flex items-center justify-center text-white shadow-lg">
                     <Info size={32} />
                   </div>
                   <h2 className="text-4xl md:text-5xl font-black text-primary tracking-tighter">About Daniele</h2>
                 </div>
-                <div className="space-y-10 text-xl text-gray-700 font-medium leading-relaxed">
+                <div className="space-y-6 md:space-y-10 text-lg md:text-xl text-gray-700 font-medium leading-relaxed">
                   <p>
                     Since 2020, I've been creating high-quality piano backing tracks for performers preparing for auditions and shows. What started as a passion project has evolved into a professional offering for the arts community.
                   </p>
@@ -361,26 +360,26 @@ const Index = () => {
                   </p>
                 </div>
               </div>
-              <div className="bg-primary p-16 md:p-24 flex flex-col justify-center text-white relative overflow-hidden">
+              <div className="bg-primary p-8 md:p-12 lg:p-24 flex flex-col justify-center text-white relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-80 h-80 glow-accent rounded-full" />
-                <h3 className="text-3xl font-black mb-12 flex items-center gap-4 relative z-10">
+                <h3 className="text-3xl font-black mb-8 md:mb-12 flex items-center gap-4 relative z-10">
                   <CreditCard className="text-[#F1E14F] w-10 h-10" />
                   Optional Add-ons
                 </h3>
                 <div className="space-y-6 relative z-10">
-                  <div className="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                  <div className="flex items-center justify-between gap-4 p-5 md:p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
                     <span className="text-lg font-bold">Rush Order (24h)</span>
                     <span className="text-[#F1E14F] font-black text-xl">+$15</span>
                   </div>
-                  <div className="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                  <div className="flex items-center justify-between gap-4 p-5 md:p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
                     <span className="text-lg font-bold">Complex Score (Sondheim, JRB, Guettel)</span>
                     <span className="text-[#F1E14F] font-black text-xl">+$10</span>
                   </div>
-                  <div className="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                  <div className="flex items-center justify-between gap-4 p-5 md:p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
                     <span className="text-lg font-bold">Exclusive Ownership</span>
                     <span className="text-[#F1E14F] font-black text-xl">+$40</span>
                   </div>
-                  <div className="flex items-center justify-between p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                  <div className="flex items-center justify-between gap-4 p-5 md:p-6 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
                     <span className="text-lg font-bold">Custom Sheet Music (clean engraved cut)</span>
                     <span className="text-[#F1E14F] font-black text-xl">+$50</span>
                   </div>
@@ -392,28 +391,27 @@ const Index = () => {
 
         {/* Connect Section */}
         <motion.section {...fadeInUp} id="connect">
-          <div className="bg-primary rounded-[64px] p-16 md:p-32 text-center text-white relative overflow-hidden shadow-2xl">
+          <div className="bg-primary rounded-[40px] md:rounded-[64px] px-5 py-14 md:p-16 lg:p-24 text-center text-white relative overflow-hidden shadow-2xl">
             <div className="absolute inset-0 opacity-5 pointer-events-none">
               <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[radial-gradient(circle,white_1px,transparent_1px)] bg-[size:60px_60px]" />
             </div>
-            <h2 className="text-5xl md:text-8xl font-black mb-20 relative z-10 tracking-tighter">Connect & Share</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 relative z-10">
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-10 md:mb-16 relative z-10 tracking-tighter">Connect & Share</h2>
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6 relative z-10">
               {[
                 { icon: Youtube, label: "YouTube", color: "text-red-500", href: SOCIAL.youtube },
                 { icon: Instagram, label: "Instagram", color: "text-pink-400", href: SOCIAL.instagram },
                 { icon: Facebook, label: "Facebook", color: "text-blue-400", href: SOCIAL.facebook },
-                { icon: Tiktok, label: "TikTok", color: "text-black", href: SOCIAL.tiktok },
+                { icon: Tiktok, label: "TikTok", color: "text-white", href: SOCIAL.tiktok },
                 { icon: Mail, label: "Email", color: "text-gray-300", href: `mailto:${CONTACT_EMAIL}` }
-              ].map((social, i) => (
+              ].map((social) => (
                 <a 
-                  key={i}
+                  key={social.label}
                   href={social.href} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex flex-col items-center p-10 bg-white/10 hover:bg-white/15 rounded-[48px] transition-all duration-500 border border-white/10 group hover:-translate-y-3"
+                  {...(social.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  className="flex flex-col items-center w-[calc(50%-0.5rem)] sm:w-40 px-3 py-8 bg-white/10 hover:bg-white/15 rounded-[32px] transition-all duration-500 border border-white/10 group hover:-translate-y-2"
                 >
-                  <social.icon className={cn("h-14 w-14 mb-8 transition-transform group-hover:scale-110", social.color)} />
-                  <span className="font-black text-sm md:text-base tracking-[0.2em] uppercase">{social.label}</span>
+                  <social.icon className={cn("h-10 w-10 md:h-12 md:w-12 mb-5 transition-transform group-hover:scale-110", social.color)} />
+                  <span className="font-black text-xs md:text-sm tracking-[0.12em] uppercase">{social.label}</span>
                 </a>
               ))}
             </div>

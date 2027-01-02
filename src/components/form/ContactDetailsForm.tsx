@@ -4,6 +4,7 @@ import React from 'react';
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 import { User as UserIcon } from 'lucide-react';
 
 interface ContactDetailsFormProps {
@@ -25,7 +26,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
 }) => {
   const err = (k: string) => errors?.[k];
   return (
-    <Card className="rounded-3xl p-8">
+    <Card className="rounded-3xl border-2 border-gray-100 p-6 md:p-8">
       <h2 className="text-xl font-bold text-primary mb-6 flex items-center gap-2">
         <UserIcon size={20} /> Contact Details
       </h2>
@@ -35,6 +36,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
           <Input
             id="name"
             name="name"
+            autoComplete="name"
             value={name}
             onChange={onChange}
             placeholder="Your Name"
@@ -42,7 +44,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
             aria-required="true"
             aria-invalid={!!err('name')}
             aria-describedby={err('name') ? 'name-error' : undefined}
-            className={err('name') ? 'border-red-300 bg-red-50' : ''}
+            className={cn("h-11 rounded-xl border-gray-200", err('name') && 'border-red-300 bg-red-50')}
           />
           {err('name') && <p id="name-error" className="text-red-500 text-xs font-bold">{err('name')}</p>}
         </div>
@@ -51,6 +53,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
           <Input
             id="email"
             name="email"
+            autoComplete="email"
             type="email"
             value={email}
             onChange={onChange}
@@ -59,7 +62,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
             aria-required="true"
             aria-invalid={!!err('email')}
             aria-describedby={err('email') ? 'email-error' : undefined}
-            className={err('email') ? 'border-red-300 bg-red-50' : ''}
+            className={cn("h-11 rounded-xl border-gray-200", err('email') && 'border-red-300 bg-red-50')}
           />
           {err('email') && <p id="email-error" className="text-red-500 text-xs font-bold">{err('email')}</p>}
         </div>
@@ -76,7 +79,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({
               aria-required="true"
               aria-invalid={!!err('confirmEmail')}
               aria-describedby={err('confirmEmail') ? 'confirmEmail-error' : undefined}
-              className={err('confirmEmail') ? 'border-red-300 bg-red-50' : ''}
+              className={cn("h-11 rounded-xl border-gray-200", err('confirmEmail') && 'border-red-300 bg-red-50')}
             />
             {err('confirmEmail') && <p id="confirmEmail-error" className="text-red-500 text-xs font-bold">{err('confirmEmail')}</p>}
           </div>

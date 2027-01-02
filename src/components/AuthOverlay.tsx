@@ -4,7 +4,7 @@ import React from 'react';
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { ShieldCheck, History, ClipboardList, Sparkles, X } from 'lucide-react';
 import { SITE_URL } from '@/lib/site';
 
@@ -21,7 +21,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="w-[calc(100vw-1.5rem)] max-w-4xl max-h-[90dvh] p-0 rounded-[32px] bg-white shadow-2xl border-none overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
+      <DialogContent hideCloseButton className="w-[calc(100vw-1.5rem)] max-w-4xl max-h-[90dvh] p-0 rounded-[32px] bg-white shadow-2xl border-none overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
         <div className="grid grid-cols-1 md:grid-cols-12 md:min-h-[550px]">
           
           {/* Left Column: Value Proposition Sidebar (Hidden on mobile) */}
@@ -84,24 +84,24 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
 
           {/* Right Column: Unified Authentication Form */}
           <div className="col-span-1 md:col-span-7 p-8 md:p-12 flex flex-col justify-between relative bg-white">
-            {/* Close button for mobile */}
+            {/* Replaces the default dialog close button */}
             <button 
               type="button"
               onClick={onClose}
               aria-label="Close sign in dialog"
-              className="absolute top-4 right-4 p-1.5 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all"
+              className="absolute top-4 right-4 z-10 p-2.5 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all"
             >
               <X size={20} />
             </button>
 
             <div className="space-y-6 my-auto">
               <div className="space-y-1.5">
-                <h3 className="text-2xl md:text-3xl font-black text-primary tracking-tight">
+                <DialogTitle className="text-2xl md:text-3xl font-black text-primary tracking-tight">
                   Sign In or Sign Up
-                </h3>
-                <p className="text-sm text-gray-500 font-medium">
+                </DialogTitle>
+                <DialogDescription className="text-sm text-gray-500 font-medium">
                   Use Google for instant access, or enter your email details below.
-                </p>
+                </DialogDescription>
               </div>
 
               <div className="auth-container">
@@ -164,7 +164,7 @@ const AuthOverlay: React.FC<AuthOverlayProps> = ({ isOpen, onClose, redirectPath
               <button
                 type="button"
                 onClick={handleContinueAnonymously}
-                className="text-gray-400 hover:text-gray-600 text-xs font-bold tracking-wider uppercase transition-colors"
+                className="text-gray-500 hover:text-gray-700 py-2 text-xs font-bold tracking-wider uppercase transition-colors"
               >
                 Continue Anonymously
               </button>

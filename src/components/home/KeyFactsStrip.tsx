@@ -6,7 +6,7 @@ const KeyFactsStrip = () => (
     <ul className="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm md:text-base font-bold">
       {KEY_FACTS.map((fact, i) => (
         <li key={fact} className="flex items-center gap-4">
-          {i > 0 && <span className="text-accent" aria-hidden="true">·</span>}
+          {i > 0 && <span className="hidden lg:inline text-accent" aria-hidden="true">·</span>}
           {fact}
         </li>
       ))}

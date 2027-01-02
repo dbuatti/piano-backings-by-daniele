@@ -5,13 +5,25 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LucideIcon, UploadCloud, FileText, FileAudio, XCircle, Files } from 'lucide-react';
 
+// The file picker enforces `accept`, but dropped files bypass it.
+const matchesAccept = (file: File, accept?: string) => {
+  if (!accept) return true;
+  return accept.split(',').map(rule => rule.trim().toLowerCase()).filter(Boolean).some(rule => {
+    if (rule.startsWith('.')) return file.name.toLowerCase().endsWith(rule);
+    // Some systems report no type at all (e.g. for .m4a); don't reject those.
+    if (!file.type) return true;
+    if (rule.endsWith('/*')) return file.type.toLowerCase().startsWith(rule.slice(0, -1));
+    return file.type.toLowerCase() === rule;
+  });
+};
+
 interface FileInputProps {
   id: string;
   label: string;
   icon: LucideIcon;
   accept?: string;
   onChange: (files: File[] | null) => void;
-  value?: File[]; // Added value prop to make it controlled
+  value?: File[];
   required?: boolean;
   className?: string;
   note?: string;
@@ -43,7 +55,7 @@ const FileInput: React.FC<FileInputProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [internalFiles, setInternalFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
-  const [sizeError, setSizeError] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
 
   // Use prop value if provided, otherwise use internal state
   const files = value !== undefined ? value : internalFiles;
@@ -59,13 +71,17 @@ const FileInput: React.FC<FileInputProps> = ({
     }
 
     const maxBytes = maxSizeMB * 1024 * 1024;
-    const oversized = selectedFiles.filter(f => f.size > maxBytes);
-    const validFiles = selectedFiles.filter(f => f.size <= maxBytes);
-    if (oversized.length > 0) {
-      setSizeError(`File too large (max ${maxSizeMB}MB): ${oversized.map(f => f.name).join(', ')}`);
-    } else {
-      setSizeError(null);
+    const wrongType = selectedFiles.filter(f => !matchesAccept(f, accept));
+    const oversized = selectedFiles.filter(f => !wrongType.includes(f) && f.size > maxBytes);
+    const validFiles = selectedFiles.filter(f => !wrongType.includes(f) && f.size <= maxBytes);
+    const problems: string[] = [];
+    if (wrongType.length > 0) {
+      problems.push(`File type not supported (use ${accept}): ${wrongType.map(f => f.name).join(', ')}`);
     }
+    if (oversized.length > 0) {
+      problems.push(`File too large (max ${maxSizeMB}MB): ${oversized.map(f => f.name).join(', ')}`);
+    }
+    setFileError(problems.length > 0 ? problems.join('. ') : null);
     if (validFiles.length === 0 && selectedFiles.length > 0) {
       // nothing to add
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -188,7 +204,7 @@ const FileInput: React.FC<FileInputProps> = ({
                 onClick={handleButtonClick}
                 className="h-7 text-[10px] font-bold uppercase text-primary"
               >
-                Add More
+                {multiple ? 'Add More' : 'Replace'}
               </Button>
             </div>
             <div className="max-h-40 overflow-y-auto space-y-1 pr-1">
@@ -203,7 +219,8 @@ const FileInput: React.FC<FileInputProps> = ({
                     <button 
                       type="button"
                       onClick={(e) => handleRemoveFile(index, e)}
-                      className="text-gray-400 hover:text-red-500 transition-colors"
+                      aria-label={`Remove ${file.name}`}
+                      className="shrink-0 p-2 -m-1 text-gray-400 hover:text-red-500 transition-colors"
                     >
                       <XCircle size={16} />
                     </button>
@@ -214,9 +231,9 @@ const FileInput: React.FC<FileInputProps> = ({
           </div>
         )}
       </div>
-      {note && <p className="text-[10px] text-gray-400 mt-1 font-medium">{note}</p>}
-      {error && <p className="text-red-500 text-[10px] font-bold uppercase mt-1">{error}</p>}
-      {sizeError && <p className="text-red-500 text-[10px] font-bold uppercase mt-1">{sizeError}</p>}
+      {note && <p className="text-xs text-gray-500 mt-1 font-medium">{note}</p>}
+      {error && <p className="text-red-600 text-xs font-bold mt-1">{error}</p>}
+      {fileError && <p role="alert" className="text-red-600 text-xs font-bold mt-1 break-words">{fileError}</p>}
     </div>
   );
 };

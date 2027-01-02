@@ -120,7 +120,7 @@ const PurchaseConfirmation = () => {
       <div className="min-h-screen bg-[#FDFCF7]">
         <Seo title="Purchase Not Found | Piano Backings by Daniele" description="We couldn't find a matching order." noindex />
         <Header />
-        <main className="max-w-3xl mx-auto pt-24 pb-16 px-4">
+        <main className="max-w-3xl mx-auto pt-28 pb-16 px-4">
           <Card className="rounded-[40px] border-none shadow-2xl overflow-hidden bg-white">
             <CardContent className="p-12 text-center space-y-6">
               <div className="h-20 w-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto">
@@ -154,7 +154,7 @@ const PurchaseConfirmation = () => {
       <Seo title="Thank You! | Purchase Confirmed" description="Your purchase has been confirmed." noindex />
       <Header />
       
-      <main className="max-w-3xl mx-auto pt-24 pb-16 px-4">
+      <main className="max-w-3xl mx-auto pt-28 pb-16 px-4">
         <Card className="rounded-[40px] border-none shadow-2xl overflow-hidden bg-white">
           <div className="bg-green-500 p-12 text-center text-white">
             <div className="h-20 w-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">

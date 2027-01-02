@@ -9,18 +9,14 @@ import { motion } from 'framer-motion';
 import { 
   Music, 
   CheckCircle2, 
-  Info, 
   Mic, 
   Headphones, 
   Sparkles, 
-  Clock, 
   HelpCircle,
   ChevronRight,
   Heart,
   Cpu,
-  Star,
-  Download,
-  Zap
+  Star
 } from 'lucide-react';
 import { SITE_URL } from '@/lib/site';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,7 +48,7 @@ const AboutServices = () => {
       />
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 md:py-24">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 md:pt-36 md:pb-24">
         
         {/* Hero Section */}
         <motion.div 
@@ -111,7 +107,7 @@ const AboutServices = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
             </div>
-            <div className="absolute -bottom-8 -left-8 bg-white p-8 rounded-[40px] shadow-xl max-w-xs -rotate-3 border border-gray-100">
+            <div className="absolute -bottom-8 left-2 sm:-left-8 bg-white p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] shadow-xl max-w-xs -rotate-3 border border-gray-100">
               <p className="text-primary font-black italic text-lg leading-tight">
                 "Daniele is an exceptional teacher, leader, and encourager..."
               </p>
@@ -180,7 +176,7 @@ const AboutServices = () => {
             ].map((tier) => (
               <Card key={tier.id} className={cn(
                 "rounded-[40px] border-none shadow-xl overflow-hidden transition-all duration-500 hover:-translate-y-2",
-                tier.featured ? "ring-4 ring-secondary scale-105 z-10" : "bg-white"
+                tier.featured ? "ring-4 ring-secondary md:scale-105 z-10" : "bg-white"
               )}>
                 <div className={cn(
                   "h-3",
@@ -203,7 +199,7 @@ const AboutServices = () => {
                   <ul className="space-y-4">
                     {tier.features.map((f, i) => (
                       <li key={i} className="flex items-center gap-3 text-sm font-bold text-gray-500">
-                        <CheckCircle2 className={cn("w-5 h-5 flex-shrink-0", tier.featured ? "text-secondary" : "text-gray-200")} />
+                        <CheckCircle2 className={cn("w-5 h-5 flex-shrink-0", tier.featured ? "text-primary" : "text-gray-400")} />
                         {f}
                       </li>
                     ))}
@@ -216,7 +212,7 @@ const AboutServices = () => {
 
         {/* Other Services Grid */}
         <section className="mb-32">
-          <div className="bg-primary rounded-[60px] p-12 md:p-20 text-white relative overflow-hidden shadow-2xl">
+          <div className="bg-primary rounded-[40px] md:rounded-[60px] px-5 py-10 sm:p-12 md:p-20 text-white relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-96 h-96 glow-accent rounded-full -mr-48 -mt-48" />
             
             <div className="relative z-10">
@@ -271,8 +267,8 @@ const AboutServices = () => {
 
           <Accordion type="single" collapsible className="space-y-4">
             {aboutFaqs.map((item, i) => (
-              <AccordionItem key={i} value={`item-${i}`} className="border-none bg-white rounded-3xl px-8 shadow-sm">
-                <AccordionTrigger className="text-lg font-black text-primary hover:no-underline py-6">
+              <AccordionItem key={i} value={`item-${i}`} className="border-none bg-white rounded-3xl px-6 md:px-8 shadow-sm">
+                <AccordionTrigger className="text-lg text-left gap-4 font-black text-primary hover:no-underline py-6">
                   {item.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 font-medium pb-6 leading-relaxed">

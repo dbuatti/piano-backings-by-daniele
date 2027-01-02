@@ -51,9 +51,9 @@ const Header = () => {
   }, [location.pathname, location.search]);
 
   // Close if the viewport grows to desktop, otherwise the body stays locked
-  // while the md:hidden overlay disappears.
+  // while the lg:hidden overlay disappears.
   React.useEffect(() => {
-    const mql = window.matchMedia("(min-width: 768px)");
+    const mql = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
       if (mql.matches) setMobileMenuOpen(false);
     };
@@ -111,7 +111,8 @@ const Header = () => {
 
   const handleLogout = async () => {
     try {
-      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
       setMobileMenuOpen(false);
       toast({
         title: "Logged out",
@@ -144,7 +145,11 @@ const Header = () => {
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center group">
               <img 
-                loading="eager" decoding="async" fetchPriority="high" className={cn(
+                loading="eager"
+                decoding="async"
+                // React 18 only passes the lowercase spelling through to the DOM.
+                {...{ fetchpriority: "high" }}
+                className={cn(
                   "h-10 md:h-14 w-auto rounded-xl shadow-md transition-all duration-500",
                   isScrolled ? "scale-90" : "scale-100"
                 )} 
@@ -155,7 +160,7 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-1">
             <Button
               asChild
               className={cn(
@@ -292,7 +297,7 @@ const Header = () => {
           </nav>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center gap-1">
+          <div className="lg:hidden flex items-center gap-1">
             <CartButton className={cn("touch-manipulation", isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/20")} />
             <Button
               ref={menuButtonRef}
@@ -318,7 +323,7 @@ const Header = () => {
           Rendered in a body portal so it is not trapped by the header's
           stacking context or clipped to the header box on iOS Safari. */}
       {mobileMenuOpen && typeof document !== "undefined" && createPortal(
-        <div className="md:hidden fixed inset-0 z-[100]">
+        <div className="lg:hidden fixed inset-0 z-[100]">
           <div
             className="absolute inset-0 bg-black/60 transition-opacity duration-300"
             onClick={closeMobileMenu}
@@ -389,6 +394,7 @@ const Header = () => {
                   {user && (
                     <Link 
                       to="/user-dashboard"
+                      aria-current={isActive("/user-dashboard") ? "page" : undefined}
                       className={cn(
                         "flex items-center gap-4 p-4 rounded-2xl font-bold text-lg transition-colors",
                         isActive('/user-dashboard') ? "bg-white/10" : "hover:bg-white/5"
@@ -416,7 +422,7 @@ const Header = () => {
                   <Button 
                     onClick={handleLogout}
                     variant="outline" 
-                    className="w-full justify-center py-6 rounded-2xl border-white/20 text-white hover:bg-white/10 font-bold"
+                    className="w-full justify-center py-6 rounded-2xl border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white font-bold"
                   >
                     <LogOut className="mr-2 h-5 w-5" /> Logout
                   </Button>

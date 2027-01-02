@@ -14,11 +14,9 @@ import {
   Globe, 
   Heart, 
   Cpu,
-  ChevronRight,
-  HelpCircle
+  ChevronRight
 } from 'lucide-react';
 import { Tiktok } from '@/components/icons/Tiktok';
-import { cn } from '@/lib/utils';
 import { trackConversion } from '@/lib/analytics';
 import { Separator } from '@/components/ui/separator';
 import { CONTACT_EMAIL, GOOGLE_REVIEW_URL, SOCIAL, WHATSAPP_URL } from '@/lib/site';
@@ -35,7 +33,7 @@ const Footer = () => {
         { label: "Browse the Shop", path: "/shop" },
         { label: "About & FAQ", path: "/about" },
         { label: "My Tracks", path: "/user-dashboard" },
-        { label: "Pricing Matrix", path: "/pricing" }, // Updated path
+        { label: "Pricing Matrix", path: "/pricing" },
       ]
     },
     {
@@ -113,7 +111,7 @@ const Footer = () => {
                         to={link.path} 
                         className="text-white/70 hover:text-white text-sm font-bold flex items-center group transition-colors"
                       >
-                        <ChevronRight size={14} className="mr-2 text-accent opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                        <ChevronRight size={14} className="mr-2 text-accent opacity-0 -ml-[22px] group-hover:opacity-100 group-hover:ml-0 transition-all" />
                         {link.label}
                       </Link>
                     ) : (
@@ -148,7 +146,7 @@ const Footer = () => {
                   <Mail size={20} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/40">Email</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-white/60">Email</p>
                   <p className="text-sm font-bold break-all">{CONTACT_EMAIL}</p>
                 </div>
               </a>
@@ -156,11 +154,11 @@ const Footer = () => {
                 href="tel:+61424174067" 
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group"
               >
-                <div className="h-10 w-10 rounded-xl bg-[#F1E14F]/20 flex items-center justify-center text-[#F1E14F]">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-[#F1E14F]/20 flex items-center justify-center text-[#F1E14F]">
                   <Phone size={20} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/40">Phone</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-white/60">Phone</p>
                   <p className="text-sm font-bold">+61 424 174 067</p>
                 </div>
               </a>
@@ -175,7 +173,7 @@ const Footer = () => {
                   <MessageCircle size={20} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/40">WhatsApp (urgent)</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-white/60">WhatsApp (urgent)</p>
                   <p className="text-sm font-bold break-all">Message Daniele directly</p>
                 </div>
               </a>
@@ -185,11 +183,11 @@ const Footer = () => {
                 rel="noopener noreferrer" 
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group"
               >
-                <div className="h-10 w-10 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary">
                   <Globe size={20} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/40">Main Website</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-white/60">Main Website</p>
                   <p className="text-sm font-bold">danielebuatti.com</p>
                 </div>
               </a>
@@ -199,7 +197,7 @@ const Footer = () => {
 
         <Separator className="bg-white/10 mb-8" />
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-white/40 text-[10px] font-black uppercase tracking-[0.2em]">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-white/60 text-[10px] font-black uppercase tracking-[0.2em]">
           <p>© {currentYear} Daniele Buatti. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
             <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
